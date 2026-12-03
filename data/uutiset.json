@@ -1,10 +1,20 @@
 [
   {
     "pvm": "2026-12-03",
+    "tyyppi": "uutinen",
+    "vari": "violetti",
+    "otsikko": "Pelaaja-analyysi: kuusi pelaajaa, yksi kausi",
+    "teksti": "Sarjataulukko päivittyi: PK2 pelasi kierroksensa ja on kärjessä 25 pisteellä, ja Nekapool on toisena 24 pisteellä tappiottomana. Analyysissä on jokaisen pelaajan kausi pala palalta. Toni ja Sami ovat 18–0, Mikko on tappioton mutta kateissa, Arto voittaa isosti ja John piirtää sahalaitaa. Lisäksi kauden avainhavainto: kun John tai Arto voittaa, Nekapool voittaa.",
+    "linkki": "raportit/2026-12-03-pelaaja-analyysi.html",
+    "linkkiteksti": "Lue pelaaja-analyysi",
+    "julkaistu": "2026-12-03T21:12:27Z"
+  },
+  {
+    "pvm": "2026-12-03",
     "tyyppi": "raportti",
     "vari": "oranssi",
     "otsikko": "Vieraspeli hoidettu kotiin: Pete Pool kaatui 3–1",
-    "teksti": "Pete Pool kaatui vieraissa peleillä 3–1 ja erillä 7–14. Huonovointinen Johnny hävisi avauspelin 2–4, mutta se ei haitannut. Sami hoiti perus 4–1:n, ja Tonin vastustaja Miina oli elämänsä onnessa saatuaan erän rankingin ykköstä vastaan, ennen kuin Toni päätti 4–1. Lopuksi Arto sammutti valot samoin lukemin 4–1. Tappioton putki jatkuu kymmenenteen otteluun ja pisteitä on 24.",
+    "teksti": "Pete Pool kaatui vieraissa peleillä 3–1 ja erillä 7–14. Huonovointinen Johnny hävisi avauspelin 2–4, mutta se ei haitannut. Sami hoiti perus 4–1:n, ja Tonin vastustaja Niina oli elämänsä onnessa saatuaan erän rankingin ykköstä vastaan, ennen kuin Toni päätti 4–1. Lopuksi Arto sammutti valot samoin lukemin 4–1. Tappioton putki jatkuu kymmenenteen otteluun ja pisteitä on 24.",
     "linkki": "raportit/2026-12-03-pete-pool.html",
     "linkkiteksti": "Lue raportti ja leiki stressileluilla",
     "julkaistu": "2026-12-03T17:48:28Z"

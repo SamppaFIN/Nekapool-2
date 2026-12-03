@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nekapool 2">
+<meta property="og:title" content="Kuusi pelaajaa, yksi kausi – Nekapool 2 pelaaja-analyysi">
+<meta property="og:description" content="Jokaisen Nekapool 2 -pelaajan kausi: luvut, muoto ottelu ottelulta, vahvuudet ja odotukset loppukaudelle.">
+<meta property="og:image" content="https://samppafin.github.io/Nekapool-2/img/nekapool2-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><a href="../" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;background:#0b0d11;color:#ffd23f;border:2px solid #ffd23f;padding:8px 12px;font:600 13px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-radius:6px">← Nekapool 2</a><title>Kausi pelaajittain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+<style>
+/* Layout: kapea ottelujuliste kuten kauden avauksen raportissa. Rytmipalkit avaavat ja päättävät,
+   tulostaulu ylhäällä, sitten erät kuplamuovina, pelaajakortit stressileluineen ja lopuksi sarjatilanne.
+   Yksi tietoisesti tumma ilme kummassakin teemassa. */
+:root {
+  --bg: #12161d;
+  --panel: #1b212b;
+  --panel-2: #232a36;
+  --line: #2f3745;
+  --fg: #f2f4f8;
+  --muted: #a8b3c3;
+  --orange: #ff5a1f;
+  --cyan: #19c3d1;
+  --yellow: #ffd23f;
+  --pink: #e5338b;
+  --felt: #0f6b4f;
+  --felt-dark: #0a4a37;
+  --rail: #5a3418;
+  --on: #0b0d11;
+  --white: #f7f7f2;
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-inline: 16px;
+  padding-block: 20px 32px;
+}
+.wrap { max-width: 560px; margin-inline: auto; display: flex; flex-direction: column; gap: 32px; }
+section, header, footer { min-width: 0; }
+button { font-family: var(--font-body); -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* rytmipalkit */
+.bars { display: flex; gap: 4px; height: 76px; }
+.bars.top { align-items: flex-start; }
+.bars.bottom { align-items: flex-end; }
+.bars i { flex: 1; min-width: 0; display: block; animation: beat 1.8s ease-in-out infinite alternate; }
+.bars.top i { transform-origin: top; }
+.bars.bottom i { transform-origin: bottom; }
+@keyframes beat { from { transform: scaleY(1); } to { transform: scaleY(0.62); } }
+
+/* otsikko */
+.hero { display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--yellow); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(44px, 13vw, 70px); line-height: 0.92; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; }
+.date { margin: 0; color: var(--muted); font-size: 15px; }
+.lede { margin: 0; max-width: 60ch; }
+
+/* tulostaulu */
+.score { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+.team { min-width: 0; min-height: 156px; padding: 14px 14px 10px; color: var(--on); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.t-neka { background: var(--orange); }
+.t-pete { background: var(--cyan); text-align: right; }
+.tname { font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; overflow-wrap: anywhere; }
+.tnum { font-family: var(--font-display); font-weight: 900; font-size: 104px; line-height: 0.85; font-variant-numeric: tabular-nums; }
+.vs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: var(--bg); border: 2px solid var(--yellow); color: var(--yellow); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 20px; }
+.score-sub { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+.score-sub b { color: var(--fg); font-variant-numeric: tabular-nums; }
+
+h2 { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: 32px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; text-wrap: balance; }
+.sub { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.btn { font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; min-height: 44px; padding: 10px 16px; color: var(--fg); background: var(--panel-2); border: 2px solid var(--yellow); cursor: pointer; }
+.btn:hover { background: var(--line); }
+
+/* kuplamuovi */
+.wrapfoil { margin-top: 14px; padding: 14px; background: var(--panel); display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 8px; touch-action: manipulation; }
+.bub { aspect-ratio: 1; max-width: 100%; border-radius: 50%; border: 0; padding: 0; cursor: pointer; position: relative;
+  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.75) 0 12%, transparent 30%), var(--c);
+  box-shadow: inset -4px -6px 10px rgba(0, 0, 0, 0.3), 0 3px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s; }
+.bub:active { transform: scale(0.9); }
+.bub.popped { background: var(--panel-2); box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.5); cursor: default; }
+.bub.popped::after { content: ''; position: absolute; inset: 30%; border: 2px solid var(--c); border-radius: 50%; opacity: 0.45; clip-path: polygon(0 0, 60% 0, 40% 50%, 70% 100%, 0 100%); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend b { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.status { margin: 10px 0 0; font-size: 15px; min-height: 1.5em; }
+
+/* pelaajakortit */
+.cards { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+.card { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; background: var(--panel); padding: 16px; }
+.tile { width: 56px; height: 56px; background: var(--c); color: var(--on); font-family: var(--font-display); font-weight: 900; font-size: 40px; line-height: 56px; text-align: center; }
+.kick { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+h3 { margin: 2px 0 4px; font-family: var(--font-display); font-weight: 900; font-size: 34px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; }
+.vsline { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+.vsline b { color: var(--c); font-family: var(--font-display); font-size: 22px; font-weight: 900; margin-right: 6px; }
+.story { margin: 0; max-width: 62ch; }
+
+.card > .widget { grid-column: 1 / -1; }
+.widget { margin-top: 0; padding: 12px; background: var(--bg); border: 1px solid var(--line); }
+.wl { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.widget .btn { margin-top: 10px; }
+
+/* Johnin tiikerihäkki */
+.cage { position: relative; height: 150px; margin-top: 10px; display: grid; place-items: center; overflow: hidden; background: var(--panel-2); }
+.tiger { font-size: 64px; line-height: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); transform: scale(var(--s, 0.55)); }
+.cage.free .tiger { animation: roar 0.6s ease-in-out 2; }
+@keyframes roar { 50% { transform: scale(1.7) rotate(-6deg); } }
+.cbars { position: absolute; inset: 0; display: flex; justify-content: space-evenly; pointer-events: none; }
+.cbar { pointer-events: auto; width: 34px; border: 0; background: transparent; cursor: pointer; display: grid; justify-items: center; padding: 0; }
+.cbar::before { content: ''; width: 7px; height: 100%; background: linear-gradient(90deg, #6b7380, #c9d0da 45%, #59606b); border-radius: 4px; transition: transform 0.4s, opacity 0.4s; }
+.cbar span { position: absolute; bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); writing-mode: vertical-rl; transform: rotate(180deg); pointer-events: none; }
+.cbar.broken { pointer-events: none; }
+.cbar.broken::before { transform: translateY(120%) rotate(30deg); opacity: 0; }
+.cbar.broken span { opacity: 0; }
+
+/* Samin hermopallo */
+.squeeze { display: grid; place-items: center; height: 150px; margin-top: 10px; background: var(--panel-2); touch-action: none; -webkit-user-select: none; user-select: none; }
+.ball8 { width: 96px; height: 96px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #5a5f69 0 10%, #111317 46%); box-shadow: 0 10px 18px rgba(0, 0, 0, 0.5);
+  transition: transform 0.18s cubic-bezier(0.3, 1.8, 0.5, 1), border-radius 0.18s; touch-action: none; }
+.ball8 span { width: 40px; height: 40px; border-radius: 50%; background: var(--white); color: var(--on); font-family: var(--font-display); font-weight: 900; font-size: 26px; line-height: 40px; }
+.ball8.squeezed { transform: scale(1.22, 0.74); border-radius: 46% 46% 40% 40%; transition-duration: 0.08s; }
+.meter { height: 14px; margin: 10px 0 6px; background: var(--panel-2); overflow: hidden; }
+.fill { height: 100%; width: 92%; background: var(--pink); transition: width 0.5s cubic-bezier(0.3, 0.7, 0.2, 1), background-color 0.5s; }
+
+/* Mikon liidutus */
+.chalkpad { position: relative; height: 150px; margin-top: 10px; background: var(--panel-2); touch-action: none; overflow: hidden; display: grid; place-items: center; cursor: grab; }
+.cue { width: 78%; height: 22px; display: flex; align-items: center; pointer-events: none; }
+.cue .shaft { flex: 1; height: 14px; background: linear-gradient(180deg, #f1dcb4, #c99c5c); border-radius: 7px 0 0 7px; }
+.cue .ferrule { width: 14px; height: 14px; background: var(--white); }
+.cue .tip { width: 14px; height: 14px; border-radius: 0 7px 7px 0; background: color-mix(in srgb, #3b6fd1 calc(var(--chalk, 0) * 1%), #8a5a34); }
+.chalkpad .hint { position: absolute; bottom: 8px; font-size: 13px; color: var(--muted); pointer-events: none; }
+.dust { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #5c8ce6; pointer-events: none; animation: dust 0.8s ease-out forwards; }
+@keyframes dust { to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+
+/* Arton ysi */
+.frames { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 2px; align-items: center; }
+.fr { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 900; font-size: 15px; color: var(--on); }
+.fr.w { background: var(--orange); }
+.fr.l { background: var(--cyan); }
+.fr-cap { width: 100%; font-size: 13px; color: var(--muted); }
+.tablewrap { margin-top: 10px; background: var(--rail); padding: 8px; touch-action: none; border-radius: 4px; }
+canvas { display: block; width: 100%; max-width: 100%; height: auto; background: var(--felt); cursor: crosshair; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 10px; }
+.row .btn { margin-top: 0; }
+
+/* sarjatilanne */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.stat { background: var(--c); color: var(--on); padding: 12px 10px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.stat b { font-family: var(--font-display); font-weight: 900; font-size: 50px; line-height: 0.85; font-variant-numeric: tabular-nums; }
+.stat b.sm { font-size: clamp(30px, 9vw, 50px); white-space: nowrap; }
+.stat span { font-size: 13px; font-weight: 600; line-height: 1.2; }
+.ptable-wrap { overflow-x: auto; margin-top: 14px; background: var(--panel); }
+.ptable { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ptable th, .ptable td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ptable th { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.ptable th:first-child, .ptable td:first-child { text-align: left; }
+.ptable tr:last-child td { border-bottom: 0; }
+.note { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+
+/* jako */
+.share { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.share textarea { width: 100%; min-height: 120px; padding: 10px; background: var(--panel); color: var(--fg); border: 1px solid var(--line); font: inherit; font-size: 15px; resize: vertical; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+
+@media (max-width: 380px) {
+  .tnum { font-size: 88px; }
+  .tname { font-size: 19px; }
+  .card { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 14px; }
+  .tile { width: 44px; height: 44px; font-size: 32px; line-height: 44px; }
+  .stat b { font-size: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bars i, .cage.free .tiger, .dust { animation: none; }
+  .fill, .tiger, .ball8, .bub, .cbar::before { transition: none; }
+}
+
+/* pelaaja-analyysi */
+.fbars { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; background: var(--panel); padding: 14px; }
+.fb { display: grid; grid-template-columns: 64px minmax(0, 1fr) 54px; gap: 10px; align-items: center; cursor: pointer; background: none; border: 0; padding: 0; color: var(--fg); text-align: left; font: inherit; }
+.fb .n { font-family: var(--font-display); font-weight: 800; font-size: 18px; text-transform: uppercase; }
+.fb .tr { position: relative; height: 22px; background: var(--panel-2); }
+.fb .tr i { position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--c); border-radius: 0 4px 4px 0; transition: width .8s cubic-bezier(.3,.7,.2,1); }
+.fb .tr .half { position: absolute; top: -4px; bottom: -4px; left: 50%; width: 0; border-left: 1px dashed var(--muted); }
+.fb .v { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.fb:hover .tr, .fb.on .tr { outline: 2px solid var(--fg); }
+.pcard { background: var(--panel); padding: 16px; display: flex; flex-direction: column; gap: 12px; border-top: 6px solid var(--c); scroll-margin-top: 12px; }
+.ph { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.ph .tile { width: 64px; height: 64px; line-height: 64px; font-size: 44px; }
+.ph h3 { margin: 0; }
+.ph .kick { margin: 0; }
+.grade { font-family: var(--font-display); font-weight: 900; font-size: 46px; line-height: .9; color: var(--c); text-align: center; }
+.grade small { display: block; font: 600 10px var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.mini { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.mini div { background: var(--bg); padding: 8px 6px; text-align: center; min-width: 0; }
+.mini b { display: block; font-family: var(--font-display); font-weight: 900; font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
+.mini span { font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.form { display: flex; gap: 6px; flex-wrap: wrap; }
+.fm { width: 46px; border: 0; padding: 6px 0 5px; cursor: pointer; display: grid; gap: 2px; justify-items: center; font: 800 15px var(--font-display); color: var(--on); background: var(--cyan); font-variant-numeric: tabular-nums; }
+.fm.w { background: var(--orange); }
+.fm.x { background: var(--panel-2); color: var(--muted); cursor: default; }
+.fm small { font: 600 10px var(--font-body); }
+.fm.on { outline: 3px solid var(--fg); outline-offset: 2px; }
+.fminfo { margin: 0; font-size: 14px; color: var(--muted); min-height: 1.5em; }
+.fminfo b { color: var(--fg); }
+.pcard h4 { margin: 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.pcard p.t { margin: 0; }
+.pcard ul { margin: 0; padding-left: 18px; }
+.pcard li { margin: 4px 0; }
+.nextup { background: var(--bg); border-left: 4px solid var(--yellow); padding: 10px 12px; font-size: 15px; }
+.keys { display: grid; gap: 8px; margin-top: 14px; }
+.key { background: var(--panel); padding: 12px 14px; border-left: 4px solid var(--c); }
+.key b { font-family: var(--font-display); font-size: 20px; font-weight: 900; text-transform: uppercase; display: block; }
+</style>
+<div class="wrap">
+  <div class="bars top" id="barsTop" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="eyebrow">Analyysi · 3. divisioona · 10/21 ottelua</p>
+    <h1>Kuusi pelaajaa, yksi kausi</h1>
+    <p class="date">Torstai 3.12.2026 · Nekapool 2:n pelaajat puolivälin kynnyksellä</p>
+    <p class="lede">Kymmenen ottelua, 40 peliä ja 213 erää. Nekapool on toisena 24 pisteellä, pisteen PK2:n perässä, ja on edelleen sarjan ainoa tappioton joukkue. Tässä jokaisen pelaajan kausi pala palalta: luvut, muoto, vahvuudet ja odotukset loppukaudelle.</p>
+  </header>
+
+  <section aria-labelledby="fbH">
+    <div class="head"><div><h2 id="fbH">Erävoitto-%</h2><p class="sub">Voitetut erät kaikista pelatuista. Napauta pelaajaa siirtyäksesi analyysiin.</p></div></div>
+    <div class="fbars" id="fbars"></div>
+    <p class="note">Katkoviiva on 50 %. Rankingsija on divisioonan virallinen pelaajaranking 3.12.2026.</p>
+  </section>
+
+  <section aria-labelledby="kH">
+    <div class="head"><div><h2 id="kH">Kolme avainhavaintoa</h2></div></div>
+    <div class="keys">
+      <div class="key" style="--c: var(--orange)"><b>18–0 kärjessä</b>Toni ja Sami eivät ole hävinneet yhtään peliä, ja he ovat divisioonan rankingin ykkönen ja kakkonen. Kun molemmat pelaavat, ottelu alkaa käytännössä 2–0-johdosta.</div>
+      <div class="key" style="--c: var(--yellow)"><b>Kun John tai Arto voittaa, Nekapool voittaa</b>Jokainen ottelu, jossa ainakin toinen heistä on voittanut pelinsä, on päättynyt Nekapoolin voittoon. Kaikki kolme tasapeliä tulivat iltoina, jolloin kumpikaan ei voittanut.</div>
+      <div class="key" style="--c: var(--cyan)"><b>Ratkaisuerät 4–4</b>3–3-tilanteista on voitettu neljä (Sami kaksi, John ja Mikko yksi kumpikin) ja hävitty neljä (Arto kaksi, John ja Jussi yksi kumpikin). Pikku Peteä ja ByP:tä vastaan yksi pallo toiseen suuntaan olisi muuttanut tasapelin voitoksi.</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="plH">
+    <div class="head"><div><h2 id="plH">Pelaajat</h2><p class="sub">Muotorivissä oranssi on voitto ja syaani tappio. Napauta peliä nähdäksesi vastustajan.</p></div></div>
+    <div class="cards" id="pcards"></div>
+  </section>
+
+  <section class="share" aria-labelledby="shH">
+    <h2 id="shH">Jaa ryhmään</h2>
+    <button class="btn" type="button" id="copyBtn">Kopioi tiivistelmä</button>
+    <p class="note" id="copyNote" aria-live="polite"></p>
+    <textarea id="shareText" hidden readonly></textarea>
+  </section>
+
+  <div class="bars bottom" id="barsBottom" aria-hidden="true"></div>
+  <footer class="foot">Analyysi · Raportoi Infinite · Lähde: pirkanmaanpool.fi 3.12.2026 · Pirkanmaan poolliiga 2026–27</footer>
+</div>
+
+<script>
+(function () {
+  var COLORS = ['var(--orange)', 'var(--cyan)', 'var(--yellow)', 'var(--pink)'];
+  function $(id) { return document.getElementById(id); }
+  function h(tag, cls, html, parent) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; }
+  function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* ei värinää */ } }
+  function bars(id, seed) {
+    var el = $(id), x = seed;
+    function rnd() { x = (x * 1664525 + 1013904223) % 4294967296; return x / 4294967296; }
+    for (var i = 0; i < 19; i++) {
+      var b = document.createElement('i');
+      b.style.height = (24 + Math.round(rnd() * 46)) + 'px';
+      b.style.background = COLORS[i % 4];
+      b.style.animationDelay = '-' + (rnd() * 1.8).toFixed(2) + 's';
+      el.appendChild(b);
+    }
+  }
+  bars('barsTop', 1203);
+  bars('barsBottom', 3012);
+
+  /* Liiton pöytäkirjat: [pvm, vastustaja, koti/vieras, ottelun pelit, {pelaaja: [omat erät, vastustajan erät, vastustajan nimi]}] */
+  var M = [
+    ['1.10', 'Pub Kivitasku Tohloppi', 'koti', '4–0', { Mikko: [4, 0, 'Edris Ebrahimi'], Sami: [4, 0, 'Jari Lehtinen'], Toni: [4, 0, 'Tomppa Mäki'], Arto: [4, 1, 'Sami Ritoniemi'] }],
+    ['6.10', 'Pikku Pete Pool', 'koti', '2–2', { Mikko: [4, 1, 'Martti Malinen'], John: [3, 4, 'Mikael Venesvirta'], Arto: [3, 4, 'Tapio Mäennenä'], Sami: [4, 3, 'Marko Palmi'] }],
+    ['14.10', 'Jamo Racing', 'vieras', '3–1', { Mikko: [4, 2, 'Rauno Leppänen'], Toni: [4, 1, 'Laura Kovanen'], Sami: [4, 1, 'Juuso Niemi'], Jussi: [3, 4, 'Pertti Anttila'] }],
+    ['20.10', 'Pub Kivitasku 2', 'koti', '4–0', { Arto: [4, 0, 'Jonne Axen'], Toni: [4, 1, 'Janne Mäenpää'], John: [4, 3, 'Orlando Paz'], Sami: [4, 0, 'Rabiah Elmur'] }],
+    ['27.10', 'Pub Don Pepe', 'vieras', '2–2', { John: [1, 4, 'Eduardo Vasquez'], Mikko: [4, 3, 'Jussi Kuusisto'], Arto: [2, 4, 'Tino Heikkinen'], Toni: [4, 2, 'Jani Kyllönen'] }],
+    ['3.11', "Team Walter's 2", 'koti', '4–0', { Toni: [4, 0, 'Aki Rautiainen'], John: [4, 1, 'Teemu Savolainen'], Sami: [4, 3, 'Samu Vähämäki'], Mikko: [4, 1, 'Juuso Koivisto'] }],
+    ['12.11', 'Nekala Pool', 'vieras', '4–0', { Toni: [4, 1, 'Tero Ahoniemi'], Sami: [4, 1, 'Sami Maunuaho'], John: [4, 1, 'Tommi Paju'], Arto: [4, 0, 'Manu Tuura'] }],
+    ['17.11', 'ByP Backyard Pool', 'koti', '2–2', { Sami: [4, 2, 'Jesse Lehtimäki'], Toni: [4, 0, 'Jimi Högman'], John: [1, 4, 'Heikki Sundell'], Arto: [3, 4, 'Aleksi Valjakka'] }],
+    ['24.11', 'Pispalan Köö', 'vieras', '4–0', { Sami: [4, 1, 'Seni Vidgren'], John: [4, 1, 'Pekka Vidgren'], Arto: [4, 0, 'Henry Soini'], Toni: [4, 2, 'Pekka Tamminen'] }],
+    ['3.12', 'Pete Pool', 'vieras', '3–1', { John: [2, 4, 'Teemu Simola'], Sami: [4, 1, 'Roni Mehto'], Toni: [4, 1, 'Niina Jokinen'], Arto: [4, 1, 'Jyrki Mehto'] }]
+  ];
+
+  var P = [
+    { id: 'Toni', nimi: 'Toni Karppanen', rank: 1, c: 'var(--yellow)', grade: '10', kick: 'Ranking #1 · Kone',
+      t: 'Kauden täydellisin suoritus. Yhdeksän peliä ja yhdeksän voittoa, eikä yksikään vastustaja ole saanut enempää kuin kaksi erää. Kolme nollapeliä. Vastustaja saa häneltä keskimäärin alle yhden erän per peli.',
+      plus: ['Tasainen taso jokaisena iltana, ei yhtään huonoa peliä', 'Kylmät hermot: vaikea aloitustyhjennys Köössä 1–2-tilanteesta', 'Voitti pelinsä molempina tasapeli-iltoina, joina pelasi'],
+      miinus: ['Puuttui Pikku Pete ‑illasta, ja sekin päättyi tasan'],
+      next: 'Odotus: tappiottomana ainakin PK3-otteluun 26.1. asti. Siellä tulee kauden kovin testi.' },
+    { id: 'Sami', nimi: 'Sami Räisänen', rank: 2, c: 'var(--pink)', grade: '10−', kick: 'Ranking #2 · Paineen alla paras',
+      t: 'Yhdeksän voittoa yhdeksästä ja pelasi kaikissa otteluissa paitsi Don Pepeä vastaan. Joukkueen paras ratkaisuerissä: kaksi 4–3-voittoa (Marko Palmi ja Samu Vähämäki). Lisäksi Sami on pitänyt lähes jokaisen illan live-pöytäkirjaa.',
+      plus: ['Ratkaisuerät 2–0', 'Ei ole jäänyt yhdessäkään ottelussa ilman voittoa', 'Pelaa ja kirjaa yhtä aikaa'],
+      miinus: ['Lopettamisen vaikeudet: ByP:tä vastaan 3–0-johdosta 4–2, ja poikkasysi meni tolppaan'],
+      next: 'Odotus: rankingkärki ratkeaa Tonin ja Samin välillä. Erät ovat nyt Toni 36–8 ja Sami 36–12, joten Sami tarvitsee pari nollapeliä.' },
+    { id: 'Mikko', nimi: 'Mikko Salmi', rank: 19, c: 'var(--cyan)', grade: '9½', kick: 'Tappioton · Kateissa',
+      t: 'Viisi peliä, viisi voittoa, ja sitten Mikko katosi. Viimeisin peli oli 3.11 Walter\'sia vastaan, jolloin hän tuli kiireellä ja naulasi 4–1:n. Don Pepeä vastaan tuli 4–3-voitto ratkaisuerästä. Rankingsija 19 johtuu vain pelimäärästä, sillä erävoitto-% on lähes Samin tasoa.',
+      plus: ['5–0 ja erät 20–7', 'Ratkaisuerä 1–0', 'Pelasi kuudesta ensimmäisestä ottelusta viidessä'],
+      miinus: ['Läsnäolo: ei peliä neljään viimeiseen otteluun'],
+      next: 'Odotus: kun Mikko palaa, kokoonpanossa on kolme tappiotonta. Kotiottelu Breikkiä vastaan 8.12 olisi hyvä paluupaikka.' },
+    { id: 'Arto', nimi: 'Arto Eskola', rank: 29, c: 'var(--orange)', grade: '8+', kick: 'Nouseva kunto',
+      t: 'Kun Arto voittaa, hän voittaa isosti. Viidestä voitosta kolme on nollapelejä ja kaksi 4–1-voittoja, eli voittojen erät ovat 20–2. Tappiot taas ovat olleet tiukkoja: kaksi 3–4-tappiota ratkaisuerässä ja 2–4 Don Pepeä vastaan. Kolme nollapeliä on joukkueen jaettu ennätys Tonin kanssa, ja erävoitto 67 % kertoo, että taso on parempi kuin 5–3-saldo. Nyt takana on kaksi voittoa putkeen erin 8–1.',
+      plus: ['Kolme nollapeliä', 'Voittojen erät 20–2', 'Hoitaa illan päätöspelin rauhallisesti'],
+      miinus: ['Ratkaisuerät 0–2', 'ByP:n vastustaja särki jään karalla, bänkillä ja kyydillä, eikä Comeback Kid saanut sitä murrettua'],
+      next: 'Odotus: Comeback on jo käynnissä. Kun ratkaisuerät alkavat kääntyä, loppukausi voi olla 9–3 tai parempi.' },
+    { id: 'John', nimi: 'John Berglund', rank: 49, c: '#9d8cff', grade: '7½', kick: 'Sahalaita',
+      t: 'Kauden kiinnostavin käyrä: tappio, voitto, tappio, voitto, voitto, tappio, voitto, tappio. Kun John on hyvä, hän on todella hyvä: hän voitti Orlando Pazin 4–3 ja Walter\'sin, Nekalan ja Köön pelaajat 4–1. Tappioille on löytynyt selityksiä: ylikierrokset ByP:tä vastaan ja huonovointisuus Pete Poolissa.',
+      plus: ['Isot voitot kovia vastaan: PK2:n Orlando 4–3', 'Kolme 4–1-voittoa', 'Pelannut kahdeksassa ottelussa kymmenestä'],
+      miinus: ['Hermot: kun peli kiristyy, kierrokset nousevat', 'Kaikki kolme tasapeli-iltaa olivat Johnin tappioita'],
+      next: 'Odotus: sahalaidan mukaan seuraavaksi on vuorossa voitto. Breikki tulee kotiin 8.12, joten näytä sille, John.' },
+    { id: 'Jussi', nimi: 'Jussi Mäkirinta', rank: 144, c: '#a8b3c3', grade: 'H', kick: 'Varamies · Hyväksytty',
+      t: 'Yksi peli, Jamo Racingia vastaan, ja tappio 3–4 ratkaisuerässä. Jussi hyppäsi kehiin, kun tarvittiin, ja ottelu voitettiin silti 3–1. Kolme erää jo ensimmäisessä liigapelissä.',
+      plus: ['Valmis pelaamaan lyhyelläkin varoitusajalla', '3–4 on lähempänä voittoa kuin moni luulee'],
+      miinus: ['Pelimäärä: yksi'],
+      next: 'Odotus: seuraavalla kerralla ratkaisuerä kääntyy.' }
+  ];
+
+  P.forEach(function (p) {
+    p.games = []; p.v = 0; p.hv = 0; p.ep = 0; p.em = 0; p.zero = 0;
+    M.forEach(function (m) {
+      var g = m[4][p.id];
+      if (!g) { p.games.push(null); return; }
+      var w = g[0] === 4; p.games.push({ pvm: m[0], vs: m[1], kv: m[2], ott: m[3], a: g[0], b: g[1], opp: g[2], w: w });
+      if (w) p.v++; else p.hv++; p.ep += g[0]; p.em += g[1]; if (w && g[1] === 0) p.zero++;
+    });
+    p.pct = p.ep / (p.ep + p.em);
+  });
+  function pc(x) { return Math.round(x * 1000) / 10; }
+  function fi(x) { return String(x).replace('.', ','); }
+
+  /* erävoitto-% palkit */
+  var fb = $('fbars');
+  P.slice().sort(function (a, b) { return b.pct - a.pct; }).forEach(function (p) {
+    var b = h('button', 'fb', '<span class="n">' + p.id + '</span><span class="tr"><i style="--c: var(--orange); --w: 0%"></i><span class="half"></span></span><span class="v">' + fi(pc(p.pct)) + ' %</span>', fb);
+    b.type = 'button'; b.setAttribute('aria-label', p.id + ': erävoitto ' + fi(pc(p.pct)) + ' prosenttia, erät ' + p.ep + '–' + p.em + '. Siirry analyysiin.');
+    var bar = b.querySelector('i');
+    requestAnimationFrame(function () { setTimeout(function () { bar.style.setProperty('--w', (p.pct * 100) + '%'); }, 60); });
+    b.addEventListener('click', function () { var el = $('p-' + p.id); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); buzz(8); });
+  });
+
+  /* pelaajakortit */
+  var cards = $('pcards');
+  P.forEach(function (p) {
+    var c = h('article', 'pcard', null, cards); c.id = 'p-' + p.id; c.style.setProperty('--c', p.c);
+    h('div', 'ph', '<div class="tile" aria-hidden="true">' + p.id.charAt(0) + '</div><div><p class="kick">' + p.kick + '</p><h3>' + p.id + '</h3><p class="vsline">' + p.nimi + ' · ranking #' + p.rank + '</p></div><div class="grade">' + p.grade + '<small>Arvosana</small></div>', c);
+    h('div', 'mini', '<div><b>' + p.v + '–' + p.hv + '</b><span>Pelit</span></div><div><b>' + p.ep + '–' + p.em + '</b><span>Erät</span></div><div><b>' + Math.round(p.pct * 100) + '%</b><span>Erä-%</span></div><div><b>' + p.zero + '</b><span>Nollapelit</span></div>', c);
+    h('h4', null, 'Muoto ottelu ottelulta', c);
+    var form = h('div', 'form', null, c), info = h('p', 'fminfo', 'Napauta peliä.', c), btns = [];
+    info.setAttribute('aria-live', 'polite');
+    p.games.forEach(function (g, i) {
+      var m = M[i];
+      var b = h('button', 'fm ' + (g ? (g.w ? 'w' : 'l') : 'x'), g ? g.a + '–' + g.b + '<small>' + m[0] + '</small>' : '–<small>' + m[0] + '</small>', form);
+      b.type = 'button';
+      b.setAttribute('aria-label', g ? m[0] + ' ' + m[1] + ', ' + g.opp + ', ' + g.a + '–' + g.b : m[0] + ' ' + m[1] + ', ei pelannut');
+      btns.push(b);
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); buzz(8);
+        info.innerHTML = g ? '<b>' + m[0] + ' ' + m[1] + '</b> (' + m[2] + ') · vastassa ' + g.opp + ' · ' + (g.w ? 'voitto ' : 'tappio ') + g.a + '–' + g.b + ' · ottelu ' + m[3]
+          : '<b>' + m[0] + ' ' + m[1] + '</b> · ei pelannut · ottelu ' + m[3];
+      });
+    });
+    h('p', 't', p.t, c);
+    h('h4', null, 'Vahvuudet', c);
+    h('ul', null, p.plus.map(function (x) { return '<li>' + x + '</li>'; }).join(''), c);
+    h('h4', null, 'Kehitettävää', c);
+    h('ul', null, p.miinus.map(function (x) { return '<li>' + x + '</li>'; }).join(''), c);
+    h('div', 'nextup', p.next, c);
+  });
+
+  /* jako */
+  var MSG = 'Nekapool 2, pelaaja-analyysi 3.12.2026 (10/21 ottelua, 2. sija 24 p)\n' + P.map(function (p) { return p.id + ' ' + p.v + '–' + p.hv + ', erät ' + p.ep + '–' + p.em + ' (' + Math.round(p.pct * 100) + ' %), arvosana ' + p.grade; }).join('\n') + '\nKun John tai Arto voittaa, Nekapool voittaa.';
+  var copyBtn = $('copyBtn'), copyNote = $('copyNote'), shareText = $('shareText');
+  function showFallback() { shareText.value = MSG; shareText.hidden = false; shareText.focus(); shareText.select(); copyNote.textContent = 'Valitse teksti ja kopioi se itse.'; }
+  copyBtn.addEventListener('click', function () {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(MSG).then(function () { copyNote.textContent = 'Kopioitu.'; }, showFallback);
+      else showFallback();
+    } catch (er) { showFallback(); }
+  });
+})();
+</script>
+</body></html>

@@ -262,7 +262,7 @@ canvas { display: block; width: 100%; max-width: 100%; height: auto; background:
 .punch:active { transform: translateY(3px); border-bottom-width: 3px; }
 .punch .d { font-size: 34px; font-variant-numeric: tabular-nums; color: var(--yellow); }
 
-/* Miinan onnenhetki */
+/* Niinan onnenhetki */
 .joy { position: relative; margin-top: 10px; background: var(--panel-2); padding: 12px; overflow: hidden; min-height: 190px; }
 .joy .who { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; text-align: center; }
 .joy .p { font-family: var(--font-display); font-weight: 900; font-size: 22px; text-transform: uppercase; }
@@ -373,8 +373,8 @@ canvas { display: block; width: 100%; max-width: 100%; height: auto; background:
         <div>
           <p class="kick">Peli 3 · Rankingin ykkönen</p>
           <h3>Toni</h3>
-          <p class="vsline"><b>4–1</b>vs Miina</p>
-          <p class="story">Tonin vastustaja Miina sai rankingin ykköstä vastaan yhden erän ja oli siitä elämänsä onnessa. Ilo oli aitoa ja ansaittua, mutta sen jälkeen Karpo hoiti kaksi viimeistä erää ja voitti 4–1. Kauden saldo on 9–0.</p>
+          <p class="vsline"><b>4–1</b>vs Niina</p>
+          <p class="story">Tonin vastustaja Niina sai rankingin ykköstä vastaan yhden erän ja oli siitä elämänsä onnessa. Ilo oli aitoa ja ansaittua, mutta sen jälkeen Karpo hoiti kaksi viimeistä erää ja voitti 4–1. Kauden saldo on 9–0.</p>
         </div>
         <div class="widget">
           <p class="wl">Onnenhetki · pelaa erä kerrallaan</p>
@@ -382,9 +382,9 @@ canvas { display: block; width: 100%; max-width: 100%; height: auto; background:
             <div class="who">
               <div class="p">Toni<small>Ranking #1</small></div>
               <div class="sc"><span class="t" id="tS">0</span>–<span class="m" id="mS">0</span></div>
-              <div class="p">Miina<small>Pete Pool</small></div>
+              <div class="p">Niina<small>Pete Pool</small></div>
             </div>
-            <div class="jm"><div class="lbl">Miinan onnimittari</div><div class="track"><i id="joyBar"></i></div></div>
+            <div class="jm"><div class="lbl">Niinan onnimittari</div><div class="track"><i id="joyBar"></i></div></div>
           </div>
           <button class="btn" type="button" id="joyBtn">Seuraava erä</button>
           <p class="status" id="joyText" aria-live="polite">Vastassa on divisioonan rankingin ykkönen.</p>
@@ -461,7 +461,7 @@ canvas { display: block; width: 100%; max-width: 100%; height: auto; background:
   var GAMES = [
     { n: 1, k: 'John', v: 'Teemu', h: 'kvvvkv' },
     { n: 2, k: 'Sami', v: 'Roni', h: 'kvkkk' },
-    { n: 3, k: 'Toni', v: 'Miina', h: 'kkvkk' },
+    { n: 3, k: 'Toni', v: 'Niina', h: 'kkvkk' },
     { n: 4, k: 'Arto', v: 'Jyrki', h: 'kkvkk' }
   ];
   var mom = $('mom'), momText = $('momText'), x = 14, BW = 20, GAP = 3, GG = 16, base = 112, barsEls = [];
@@ -526,9 +526,9 @@ canvas { display: block; width: 100%; max-width: 100%; height: auto; background:
   });
   resetCard();
 
-  /* Toni: Miinan onnenhetki */
+  /* Toni: Niinan onnenhetki */
   var TF = 'ttmtt', joy = $('joy'), joyBtn = $('joyBtn'), joyText = $('joyText'), joyBar = $('joyBar'), tS = $('tS'), mS = $('mS'), ti = 0, ta = 0, tb = 0;
-  var JT = ['Toni vei avauserän. Miina hymyilee silti.', 'Toni 2–0. Ranking näyttää, miksi se on ranking.', 'MIINA VOITTI ERÄN! Rankingin ykköstä vastaan! Elämän onnenhetki!', 'Toni 3–1. Miina on edelleen onnensa kukkuloilla.', 'Toni voitti 4–1. Miinalle jäi erä ja ilta, jota ei unohdeta. Napauta aloittaaksesi alusta.'];
+  var JT = ['Toni vei avauserän. Niina hymyilee silti.', 'Toni 2–0. Ranking näyttää, miksi se on ranking.', 'NIINA VOITTI ERÄN! Rankingin ykköstä vastaan! Elämän onnenhetki!', 'Toni 3–1. Niina on edelleen onnensa kukkuloilla.', 'Toni voitti 4–1. Niinalle jäi erä ja ilta, jota ei unohdeta. Napauta aloittaaksesi alusta.'];
   function hearts() {
     if (reduce) return;
     var EM = ['💖', '🎉', '✨', '🥳', '💙'];
