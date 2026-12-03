@@ -425,6 +425,34 @@
    "id": "mwv4khrhkw1vtg",
    "t": 1795550770925,
    "kuka": "sami"
+  },
+  {
+   "typ": "veto",
+   "kysymys": "John voittaa vielä 1-3 takaa",
+   "vaihtoehdot": [
+    "Kyllä",
+    "Ei"
+   ],
+   "id": "mx7r46rrqc0hie",
+   "t": 1796314235463,
+   "kuka": "sami"
+  },
+  {
+   "typ": "panos",
+   "veto": "mx7r46rrqc0hie",
+   "valinta": 0,
+   "maara": 35,
+   "id": "mx7r4c3z62mk4n",
+   "t": 1796314242383,
+   "kuka": "sami"
+  },
+  {
+   "typ": "ratkaisu",
+   "veto": "mx7r46rrqc0hie",
+   "voittaja": 1,
+   "id": "mx7sqvhtjb0rdi",
+   "t": 1796316973554,
+   "kuka": "sami"
   }
  ]
 }
