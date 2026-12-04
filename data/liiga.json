@@ -1,5 +1,5 @@
 {
- "paivitetty": "2026-12-03T21:09:10+00:00",
+ "paivitetty": "2026-12-04T14:54:41+00:00",
  "joukkue": "Nekapool 2",
  "sarja": "3divari2026",
  "sarjataulukko": {
@@ -46,6 +46,19 @@
    },
    {
     "sija": 4,
+    "joukkue": "Pub Kivitasku 3",
+    "o": 9,
+    "v": 7,
+    "t": 0,
+    "h": 2,
+    "pp": 26,
+    "pm": 10,
+    "ep": 119,
+    "em": 65,
+    "p": 21
+   },
+   {
+    "sija": 5,
     "joukkue": "Akateeminen Breikki",
     "o": 10,
     "v": 6,
@@ -58,7 +71,7 @@
     "p": 21
    },
    {
-    "sija": 5,
+    "sija": 6,
     "joukkue": "Team Walter's 2",
     "o": 10,
     "v": 6,
@@ -71,7 +84,7 @@
     "p": 20
    },
    {
-    "sija": 6,
+    "sija": 7,
     "joukkue": "Pool Room Poolers",
     "o": 10,
     "v": 6,
@@ -82,19 +95,6 @@
     "ep": 123,
     "em": 105,
     "p": 19
-   },
-   {
-    "sija": 7,
-    "joukkue": "Pub Kivitasku 3",
-    "o": 8,
-    "v": 6,
-    "t": 0,
-    "h": 2,
-    "pp": 22,
-    "pm": 10,
-    "ep": 103,
-    "em": 62,
-    "p": 18
    },
    {
     "sija": 8,
@@ -150,6 +150,19 @@
    },
    {
     "sija": 12,
+    "joukkue": "Nekala Pool",
+    "o": 10,
+    "v": 2,
+    "t": 6,
+    "h": 2,
+    "pp": 20,
+    "pm": 20,
+    "ep": 109,
+    "em": 111,
+    "p": 12
+   },
+   {
+    "sija": 13,
     "joukkue": "Pete Pool",
     "o": 10,
     "v": 3,
@@ -159,19 +172,6 @@
     "pm": 21,
     "ep": 108,
     "em": 119,
-    "p": 11
-   },
-   {
-    "sija": 13,
-    "joukkue": "Nekala Pool",
-    "o": 9,
-    "v": 2,
-    "t": 5,
-    "h": 2,
-    "pp": 18,
-    "pm": 18,
-    "ep": 99,
-    "em": 97,
     "p": 11
    },
    {
@@ -203,14 +203,14 @@
    {
     "sija": 16,
     "joukkue": "Pub Kivitasku 1",
-    "o": 9,
+    "o": 10,
     "v": 1,
     "t": 5,
-    "h": 3,
+    "h": 4,
     "pp": 15,
-    "pm": 21,
-    "ep": 94,
-    "em": 106,
+    "pm": 25,
+    "ep": 97,
+    "em": 122,
     "p": 8
    },
    {
@@ -242,15 +242,15 @@
    {
     "sija": 19,
     "joukkue": "Renny Breakers *",
-    "o": 9,
+    "o": 10,
     "v": 1,
-    "t": 1,
+    "t": 2,
     "h": 7,
-    "pp": 9,
-    "pm": 27,
-    "ep": 72,
-    "em": 127,
-    "p": 4
+    "pp": 11,
+    "pm": 29,
+    "ep": 86,
+    "em": 137,
+    "p": 5
    },
    {
     "sija": 20,
@@ -335,7 +335,7 @@
    "p": 15
   },
   {
-   "ranking": 49,
+   "ranking": 50,
    "nimi": "Berglund John",
    "o": 8,
    "v": 4,
@@ -345,7 +345,7 @@
    "p": 12
   },
   {
-   "ranking": 144,
+   "ranking": 146,
    "nimi": "Mäkirinta Jussi",
    "o": 1,
    "v": 0,
