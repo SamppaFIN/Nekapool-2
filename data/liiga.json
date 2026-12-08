@@ -1,74 +1,74 @@
 {
- "paivitetty": "2026-12-04T14:54:41+00:00",
+ "paivitetty": "2026-12-08T19:55:24+00:00",
  "joukkue": "Nekapool 2",
  "sarja": "3divari2026",
  "sarjataulukko": {
-  "otsikko": "3. divisioonan  sarjataulukko 03.12.2026",
+  "otsikko": "3. divisioonan  sarjataulukko 08.12.2026",
   "rivit": [
    {
     "sija": 1,
     "joukkue": "Pub Kivitasku 2",
-    "o": 10,
+    "o": 11,
     "v": 8,
-    "t": 1,
+    "t": 2,
     "h": 1,
-    "pp": 29,
-    "pm": 11,
-    "ep": 133,
-    "em": 85,
-    "p": 25
+    "pp": 31,
+    "pm": 13,
+    "ep": 144,
+    "em": 95,
+    "p": 26
    },
    {
     "sija": 2,
     "joukkue": "Nekapool 2",
-    "o": 10,
+    "o": 11,
     "v": 7,
-    "t": 3,
+    "t": 4,
     "h": 0,
-    "pp": 32,
-    "pm": 8,
-    "ep": 146,
-    "em": 67,
-    "p": 24
+    "pp": 34,
+    "pm": 10,
+    "ep": 158,
+    "em": 80,
+    "p": 25
    },
    {
     "sija": 3,
     "joukkue": "Pispalan Köö",
-    "o": 10,
+    "o": 11,
     "v": 7,
-    "t": 1,
+    "t": 2,
     "h": 2,
-    "pp": 25,
-    "pm": 15,
-    "ep": 124,
-    "em": 107,
-    "p": 22
+    "pp": 27,
+    "pm": 17,
+    "ep": 135,
+    "em": 119,
+    "p": 23
    },
    {
     "sija": 4,
     "joukkue": "Pub Kivitasku 3",
-    "o": 9,
+    "o": 10,
     "v": 7,
-    "t": 0,
+    "t": 1,
     "h": 2,
-    "pp": 26,
-    "pm": 10,
-    "ep": 119,
-    "em": 65,
-    "p": 21
+    "pp": 28,
+    "pm": 12,
+    "ep": 129,
+    "em": 76,
+    "p": 22
    },
    {
     "sija": 5,
     "joukkue": "Akateeminen Breikki",
-    "o": 10,
+    "o": 11,
     "v": 6,
-    "t": 3,
+    "t": 4,
     "h": 1,
-    "pp": 27,
-    "pm": 13,
-    "ep": 132,
-    "em": 90,
-    "p": 21
+    "pp": 29,
+    "pm": 15,
+    "ep": 145,
+    "em": 102,
+    "p": 22
    },
    {
     "sija": 6,
@@ -99,15 +99,15 @@
    {
     "sija": 8,
     "joukkue": "Players Inn 1",
-    "o": 10,
+    "o": 11,
     "v": 5,
-    "t": 3,
+    "t": 4,
     "h": 2,
-    "pp": 24,
-    "pm": 16,
-    "ep": 125,
-    "em": 104,
-    "p": 18
+    "pp": 26,
+    "pm": 18,
+    "ep": 137,
+    "em": 115,
+    "p": 19
    },
    {
     "sija": 9,
@@ -125,18 +125,44 @@
    {
     "sija": 10,
     "joukkue": "Pub Kivitasku Tohloppi *",
-    "o": 10,
+    "o": 11,
     "v": 5,
-    "t": 0,
+    "t": 1,
     "h": 5,
-    "pp": 19,
-    "pm": 21,
-    "ep": 94,
-    "em": 118,
-    "p": 15
+    "pp": 21,
+    "pm": 23,
+    "ep": 105,
+    "em": 129,
+    "p": 16
    },
    {
     "sija": 11,
+    "joukkue": "Nekala Pool",
+    "o": 11,
+    "v": 2,
+    "t": 7,
+    "h": 2,
+    "pp": 22,
+    "pm": 22,
+    "ep": 120,
+    "em": 122,
+    "p": 13
+   },
+   {
+    "sija": 12,
+    "joukkue": "Pete Pool",
+    "o": 11,
+    "v": 3,
+    "t": 3,
+    "h": 5,
+    "pp": 21,
+    "pm": 23,
+    "ep": 122,
+    "em": 131,
+    "p": 12
+   },
+   {
+    "sija": 13,
     "joukkue": "Pub Don Pepe",
     "o": 10,
     "v": 2,
@@ -147,32 +173,6 @@
     "ep": 119,
     "em": 114,
     "p": 12
-   },
-   {
-    "sija": 12,
-    "joukkue": "Nekala Pool",
-    "o": 10,
-    "v": 2,
-    "t": 6,
-    "h": 2,
-    "pp": 20,
-    "pm": 20,
-    "ep": 109,
-    "em": 111,
-    "p": 12
-   },
-   {
-    "sija": 13,
-    "joukkue": "Pete Pool",
-    "o": 10,
-    "v": 3,
-    "t": 2,
-    "h": 5,
-    "pp": 19,
-    "pm": 21,
-    "ep": 108,
-    "em": 119,
-    "p": 11
    },
    {
     "sija": 14,
@@ -190,15 +190,15 @@
    {
     "sija": 15,
     "joukkue": "PP Pahat",
-    "o": 10,
+    "o": 11,
     "v": 2,
-    "t": 2,
+    "t": 3,
     "h": 6,
-    "pp": 16,
-    "pm": 24,
-    "ep": 102,
-    "em": 119,
-    "p": 8
+    "pp": 18,
+    "pm": 26,
+    "ep": 114,
+    "em": 133,
+    "p": 9
    },
    {
     "sija": 16,
@@ -297,25 +297,25 @@
   {
    "ranking": 1,
    "nimi": "Karppanen Toni",
-   "o": 9,
-   "v": 9,
+   "o": 10,
+   "v": 10,
    "h": 0,
-   "ep": 36,
-   "em": 8,
-   "p": 27
+   "ep": 40,
+   "em": 11,
+   "p": 30
   },
   {
    "ranking": 2,
    "nimi": "Räisänen Sami",
-   "o": 9,
-   "v": 9,
+   "o": 10,
+   "v": 10,
    "h": 0,
-   "ep": 36,
-   "em": 12,
-   "p": 27
+   "ep": 40,
+   "em": 14,
+   "p": 30
   },
   {
-   "ranking": 19,
+   "ranking": 20,
    "nimi": "Salmi Mikko",
    "o": 5,
    "v": 5,
@@ -325,27 +325,27 @@
    "p": 15
   },
   {
-   "ranking": 29,
+   "ranking": 32,
    "nimi": "Eskola Arto",
-   "o": 8,
+   "o": 9,
    "v": 5,
-   "h": 3,
-   "ep": 28,
-   "em": 14,
+   "h": 4,
+   "ep": 30,
+   "em": 18,
    "p": 15
   },
   {
-   "ranking": 50,
+   "ranking": 53,
    "nimi": "Berglund John",
-   "o": 8,
+   "o": 9,
    "v": 4,
-   "h": 4,
-   "ep": 23,
-   "em": 22,
+   "h": 5,
+   "ep": 25,
+   "em": 26,
    "p": 12
   },
   {
-   "ranking": 146,
+   "ranking": 149,
    "nimi": "Mäkirinta Jussi",
    "o": 1,
    "v": 0,
@@ -840,9 +840,49 @@
    "pvm": "2026-12-08",
    "koti": "Nekapool 2",
    "vieras": "Akateeminen Breikki",
-   "pelit": null,
-   "erat": null,
-   "linkki": null
+   "pelit": [
+    2,
+    2
+   ],
+   "erat": [
+    12,
+    13
+   ],
+   "linkki": "https://www.pirkanmaanpool.fi/cgi-bin/sarjapeli.cgi?sarja=3divari2026&lohko=&koti=Nekapool+2&vieras=Akateeminen+Breikki",
+   "pelit_erittely": [
+    {
+     "koti": "Eskola Arto",
+     "vieras": "Vanonen Miika",
+     "tulos": [
+      2,
+      4
+     ]
+    },
+    {
+     "koti": "Berglund John",
+     "vieras": "Aapola Volter",
+     "tulos": [
+      2,
+      4
+     ]
+    },
+    {
+     "koti": "Karppanen Toni",
+     "vieras": "Rajainmäki Matti",
+     "tulos": [
+      4,
+      3
+     ]
+    },
+    {
+     "koti": "Räisänen Sami",
+     "vieras": "Hautakanas Veikko",
+     "tulos": [
+      4,
+      2
+     ]
+    }
+   ]
   },
   {
    "pvm": "2026-12-15",
