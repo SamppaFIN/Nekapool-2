@@ -99,6 +99,20 @@
   var LS_KIRJAAJA = 'nekapool2:kirjaaja';
   var AKTIIVINEN_MS = 16 * 3600 * 1000; // julkaistu ottelu näkyy 16 h
 
+  /* Oma pelijärjestys: Arto aloittaa, Toni päättää, muut väliin (arvonnassa sekoitettuina). */
+  var ENSIN = 'arto', VIIMEKSI = 'toni';
+  function onNimi(n, x) { return String(n || '').trim().toLowerCase().split(' ')[0] === x; }
+  function omaJarjestys(lista, sekoita) {
+    var eka = lista.filter(function (n) { return onNimi(n, ENSIN); }).slice(0, 1);
+    var vika = lista.filter(function (n) { return onNimi(n, VIIMEKSI); }).slice(0, 1);
+    var muut = lista.filter(function (n) { return eka.indexOf(n) < 0 && vika.indexOf(n) < 0; });
+    if (sekoita) muut = shuffle(muut);
+    // tyhjät paikat jäävät keskelle, jotta Toni pysyy viimeisenä
+    var tyhjat = muut.filter(function (n) { return !n; });
+    muut = muut.filter(function (n) { return n; }).concat(tyhjat);
+    return eka.concat(muut, vika);
+  }
+
   var live = null;
   var remote = null;   // viimeisin julkaistu tila
   var draft = null;    // oma kokoonpanoluonnos
@@ -128,7 +142,7 @@
     var o = seuraavaOttelu();
     var koti = o ? o.koti : ME;
     var vieras = o ? o.vieras : 'Vastustaja';
-    var omat = omatEtunimet();
+    var omat = omaJarjestys(omatEtunimet().slice(0, PELEJA), false);
     var pelit = [];
     for (var i = 0; i < PELEJA; i++) {
       var oma = omat[i] || '';
@@ -262,14 +276,107 @@
       r.sides.push({ txt: txt, inp: inp, marks: marks });
       r.row.appendChild(s);
       if (side === 0) {
+        var midBox = el('div', 'g-midbox');
         r.mid = el('div', 'g-mid', '0–0');
-        r.row.appendChild(r.mid);
+        r.grip = el('button', 'g-grip', '⠿');
+        r.grip.type = 'button';
+        r.grip.setAttribute('aria-label', 'Siirrä peliä ' + (i + 1) + ' (raahaa tai käytä nuolinäppäimiä)');
+        r.grip.title = 'Raahaa muuttaaksesi pelijärjestystä';
+        midBox.appendChild(r.mid);
+        midBox.appendChild(r.grip);
+        r.row.appendChild(midBox);
+        kytkeRaahaus(r);
       }
     });
     r.act = el('div', 'g-act');
     r.row.appendChild(r.act);
     box.appendChild(r.row);
     return r;
+  }
+
+  /* Pelijärjestys kuin kanban-taululla: tartu kahvaan ja raahaa peli uuteen kohtaan. */
+  function saaJarjestaa() {
+    if (mode === 'kokoonpano') return kirjautunut();
+    return mode === 'live' && olenKirjaaja() && !editNames;
+  }
+  function siirraPelit(jarjestys) {
+    if (jarjestys.every(function (x, i) { return x === i; })) return;
+    var uudet = jarjestys.map(function (x) { return rows[x].prev; });
+    rows.forEach(function (r, i) { r.prev = uudet[i]; }); // ei turhaa välähdystä
+    picking = -1;
+    muokkaa(function (st) {
+      var vanhat = st.pelit.slice();
+      st.pelit = jarjestys.map(function (x) { return vanhat[x]; });
+    });
+    if (navigator.vibrate) { try { navigator.vibrate([15, 30, 15]); } catch (e) { /* ei värinää */ } }
+  }
+  function kytkeRaahaus(r) {
+    var grip = r.grip, drag = null;
+    function riviJarjestys() {
+      return Array.prototype.filter.call($('pGames').children, function (n) { return n.classList.contains('g-row'); })
+        .map(function (n) { return rows.filter(function (x) { return x.row === n; })[0].i; });
+    }
+    function palauta() {
+      var box = $('pGames'), dl = $('nimilista');
+      rows.forEach(function (x) { box.insertBefore(x.row, dl); x.row.style.transform = ''; });
+    }
+    grip.addEventListener('pointerdown', function (e) {
+      if (!saaJarjestaa() || (e.button && e.button !== 0)) return;
+      e.preventDefault();
+      // kuunnellaan koko ikkunaa: rivin siirto DOMissa katkaisisi elementin osoitinkaappauksen
+      window.addEventListener('pointermove', liike, { passive: false });
+      window.addEventListener('pointerup', loppu);
+      window.addEventListener('pointercancel', loppu);
+      var rect = r.row.getBoundingClientRect();
+      drag = { id: e.pointerId, alku: e.clientY, top: rect.top, t: 0 };
+      r.row.classList.add('dragging');
+      $('pGames').classList.add('sorting');
+      if (navigator.vibrate) { try { navigator.vibrate(12); } catch (er) { /* ei värinää */ } }
+    });
+    function liike(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      e.preventDefault();
+      var box = $('pGames');
+      var muut = rows.filter(function (x) { return x !== r; });
+      var y = e.clientY, ennen = null;
+      for (var j = 0; j < muut.length; j++) {
+        var b = muut[j].row.getBoundingClientRect();
+        if (y < b.top + b.height / 2) { ennen = muut[j].row; break; }
+      }
+      // järjestetään DOM vain silloin, kun paikka oikeasti vaihtuu
+      var kohde = ennen || $('nimilista');
+      if (kohde !== r.row && kohde !== r.row.nextElementSibling) {
+        box.insertBefore(r.row, kohde);
+        if (navigator.vibrate) { try { navigator.vibrate(8); } catch (er) { /* ei värinää */ } }
+      }
+      // rivi seuraa sormea uudesta paikastaan käsin
+      var paikka = r.row.getBoundingClientRect().top - drag.t;
+      drag.t = y - drag.alku + drag.top - paikka;
+      r.row.style.transform = 'translateY(' + drag.t + 'px)';
+    }
+    function loppu(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      drag = null;
+      window.removeEventListener('pointermove', liike);
+      window.removeEventListener('pointerup', loppu);
+      window.removeEventListener('pointercancel', loppu);
+      var jarjestys = riviJarjestys();
+      r.row.classList.remove('dragging');
+      $('pGames').classList.remove('sorting');
+      palauta();
+      siirraPelit(jarjestys);
+    }
+    grip.addEventListener('keydown', function (e) {
+      if (!saaJarjestaa()) return;
+      var d = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
+      var j = r.i + d;
+      if (!d || j < 0 || j >= PELEJA) return;
+      e.preventDefault();
+      var jarjestys = rows.map(function (x) { return x.i; });
+      jarjestys[r.i] = j; jarjestys[j] = r.i;
+      siirraPelit(jarjestys);
+      rows[j].grip.focus();
+    });
   }
 
   function actButton(cls, text, onClick, label) {
@@ -326,6 +433,7 @@
     var paper = $('paper');
     paper.classList.toggle('setup', setup);
     paper.classList.toggle('names-edit', namesEditable);
+    paper.classList.toggle('can-sort', saaJarjestaa());
     $('live').setAttribute('data-mode', mode);
 
     $('pDate').textContent = fmtDate(s.pvm, true);
@@ -485,9 +593,12 @@
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var kotiN = draft.pelit.map(function (g) { return g.k; });
     var vierasN = draft.pelit.map(function (g) { return g.v; });
+    var omaKoti = draft.koti === ME || (draft.vieras !== ME && kotiN.some(function (n) { return onNimi(n, ENSIN) || onNimi(n, VIIMEKSI); }));
     var kierros = 0, kierroksia = reduce ? 1 : 10;
     (function pyorita() {
-      var k = shuffle(kotiN), v = shuffle(vierasN);
+      // omat pelaajat: Arto ensin ja Toni viimeisenä, vastustajat täysin sattumanvaraisesti
+      var k = omaKoti ? omaJarjestys(kotiN, true) : shuffle(kotiN);
+      var v = omaKoti ? shuffle(vierasN) : omaJarjestys(vierasN, true);
       draft.pelit = k.map(function (n, i) { return { k: n, v: v[i], h: '', p: false }; });
       render(false);
       if (++kierros < kierroksia) { setTimeout(pyorita, 90); return; }

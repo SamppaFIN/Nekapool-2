@@ -555,3 +555,13 @@ h3 { margin: 0; font-family: var(--font-poster); font-weight: 400; font-size: 28
   .ticker-run { animation: none; padding-left: 0; }
   .poll-bar span { transition: none; }
 }
+
+/* pelijärjestyksen raahaus (kanban) */
+.g-midbox { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.g-grip { display: none; width: 44px; height: 34px; border: 2px dashed rgba(31, 55, 150, 0.45); border-radius: 8px; background: rgba(255, 255, 255, 0.6); color: var(--ink); font-size: 22px; line-height: 1; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; padding: 0; }
+.g-grip:focus-visible { outline: 3px solid var(--pink-deep); outline-offset: 2px; }
+.paper.can-sort .g-grip { display: block; }
+.g-row.dragging { position: relative; z-index: 5; background: #fffbe6; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); transform-origin: center; transition: none; border-radius: 6px; }
+.g-row.dragging .g-grip { cursor: grabbing; background: var(--pink-deep); color: #fff; border-style: solid; }
+.p-games.sorting { -webkit-user-select: none; user-select: none; }
+.p-games.sorting .g-row:not(.dragging) { transition: background-color 0.4s; opacity: 0.85; }
