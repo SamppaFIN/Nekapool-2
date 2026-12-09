@@ -1,5 +1,5 @@
 {
- "paivitetty": "2026-12-08T19:55:24+00:00",
+ "paivitetty": "2026-12-09T05:51:01+00:00",
  "joukkue": "Nekapool 2",
  "sarja": "3divari2026",
  "sarjataulukko": {
@@ -216,18 +216,31 @@
    {
     "sija": 17,
     "joukkue": "Mestarin Pool",
-    "o": 10,
+    "o": 11,
     "v": 1,
     "t": 4,
-    "h": 5,
-    "pp": 16,
-    "pm": 24,
-    "ep": 99,
-    "em": 124,
+    "h": 6,
+    "pp": 17,
+    "pm": 27,
+    "ep": 109,
+    "em": 137,
     "p": 7
    },
    {
     "sija": 18,
+    "joukkue": "Tampereen A-Kilta",
+    "o": 11,
+    "v": 1,
+    "t": 4,
+    "h": 6,
+    "pp": 13,
+    "pm": 31,
+    "ep": 104,
+    "em": 146,
+    "p": 7
+   },
+   {
+    "sija": 19,
     "joukkue": "Vastavirta Pool",
     "o": 10,
     "v": 0,
@@ -240,7 +253,7 @@
     "p": 7
    },
    {
-    "sija": 19,
+    "sija": 20,
     "joukkue": "Renny Breakers *",
     "o": 10,
     "v": 1,
@@ -253,7 +266,7 @@
     "p": 5
    },
    {
-    "sija": 20,
+    "sija": 21,
     "joukkue": "Mestarin Ysi",
     "o": 10,
     "v": 0,
@@ -263,19 +276,6 @@
     "pm": 28,
     "ep": 94,
     "em": 137,
-    "p": 4
-   },
-   {
-    "sija": 21,
-    "joukkue": "Tampereen A-Kilta",
-    "o": 10,
-    "v": 0,
-    "t": 4,
-    "h": 6,
-    "pp": 10,
-    "pm": 30,
-    "ep": 91,
-    "em": 136,
     "p": 4
    },
    {
@@ -345,7 +345,7 @@
    "p": 12
   },
   {
-   "ranking": 149,
+   "ranking": 152,
    "nimi": "Mäkirinta Jussi",
    "o": 1,
    "v": 0,
