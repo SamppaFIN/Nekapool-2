@@ -1,9 +1,9 @@
 {
- "paivitetty": "2026-12-09T21:07:23+00:00",
+ "paivitetty": "2026-12-11T05:54:53+00:00",
  "joukkue": "Nekapool 2",
  "sarja": "3divari2026",
  "sarjataulukko": {
-  "otsikko": "3. divisioonan  sarjataulukko 08.12.2026",
+  "otsikko": "3. divisioonan  sarjataulukko 10.12.2026",
   "rivit": [
    {
     "sija": 1,
@@ -59,6 +59,19 @@
    },
    {
     "sija": 5,
+    "joukkue": "Pool Room Poolers",
+    "o": 11,
+    "v": 7,
+    "t": 1,
+    "h": 3,
+    "pp": 26,
+    "pm": 18,
+    "ep": 138,
+    "em": 115,
+    "p": 22
+   },
+   {
+    "sija": 6,
     "joukkue": "Akateeminen Breikki",
     "o": 11,
     "v": 6,
@@ -71,7 +84,7 @@
     "p": 22
    },
    {
-    "sija": 6,
+    "sija": 7,
     "joukkue": "Team Walter's 2",
     "o": 10,
     "v": 6,
@@ -82,19 +95,6 @@
     "ep": 128,
     "em": 106,
     "p": 20
-   },
-   {
-    "sija": 7,
-    "joukkue": "Pool Room Poolers",
-    "o": 10,
-    "v": 6,
-    "t": 1,
-    "h": 3,
-    "pp": 23,
-    "pm": 17,
-    "ep": 123,
-    "em": 105,
-    "p": 19
    },
    {
     "sija": 8,
@@ -112,15 +112,15 @@
    {
     "sija": 9,
     "joukkue": "ByP Backyard Pool",
-    "o": 10,
+    "o": 11,
     "v": 4,
-    "t": 5,
+    "t": 6,
     "h": 1,
-    "pp": 22,
-    "pm": 18,
-    "ep": 119,
-    "em": 109,
-    "p": 17
+    "pp": 24,
+    "pm": 20,
+    "ep": 130,
+    "em": 119,
+    "p": 18
    },
    {
     "sija": 10,
@@ -137,6 +137,19 @@
    },
    {
     "sija": 11,
+    "joukkue": "Pub Don Pepe",
+    "o": 11,
+    "v": 3,
+    "t": 6,
+    "h": 2,
+    "pp": 23,
+    "pm": 21,
+    "ep": 132,
+    "em": 121,
+    "p": 15
+   },
+   {
+    "sija": 12,
     "joukkue": "Nekala Pool",
     "o": 11,
     "v": 2,
@@ -149,7 +162,7 @@
     "p": 13
    },
    {
-    "sija": 12,
+    "sija": 13,
     "joukkue": "Pete Pool",
     "o": 11,
     "v": 3,
@@ -159,19 +172,6 @@
     "pm": 23,
     "ep": 122,
     "em": 131,
-    "p": 12
-   },
-   {
-    "sija": 13,
-    "joukkue": "Pub Don Pepe",
-    "o": 10,
-    "v": 2,
-    "t": 6,
-    "h": 2,
-    "pp": 20,
-    "pm": 20,
-    "ep": 119,
-    "em": 114,
     "p": 12
    },
    {
@@ -203,18 +203,31 @@
    {
     "sija": 16,
     "joukkue": "Pub Kivitasku 1",
-    "o": 10,
+    "o": 11,
     "v": 1,
-    "t": 5,
+    "t": 6,
     "h": 4,
-    "pp": 15,
-    "pm": 25,
-    "ep": 97,
-    "em": 122,
-    "p": 8
+    "pp": 17,
+    "pm": 27,
+    "ep": 110,
+    "em": 135,
+    "p": 9
    },
    {
     "sija": 17,
+    "joukkue": "Vastavirta Pool",
+    "o": 11,
+    "v": 0,
+    "t": 8,
+    "h": 3,
+    "pp": 18,
+    "pm": 26,
+    "ep": 114,
+    "em": 137,
+    "p": 8
+   },
+   {
+    "sija": 18,
     "joukkue": "Mestarin Pool",
     "o": 11,
     "v": 1,
@@ -227,7 +240,7 @@
     "p": 7
    },
    {
-    "sija": 18,
+    "sija": 19,
     "joukkue": "Tampereen A-Kilta",
     "o": 11,
     "v": 1,
@@ -240,55 +253,42 @@
     "p": 7
    },
    {
-    "sija": 19,
-    "joukkue": "Vastavirta Pool",
-    "o": 10,
-    "v": 0,
-    "t": 7,
-    "h": 3,
-    "pp": 16,
-    "pm": 24,
-    "ep": 101,
-    "em": 124,
-    "p": 7
-   },
-   {
     "sija": 20,
     "joukkue": "Renny Breakers *",
-    "o": 10,
+    "o": 11,
     "v": 1,
-    "t": 2,
+    "t": 3,
     "h": 7,
-    "pp": 11,
-    "pm": 29,
-    "ep": 86,
-    "em": 137,
-    "p": 5
+    "pp": 13,
+    "pm": 31,
+    "ep": 96,
+    "em": 148,
+    "p": 6
    },
    {
     "sija": 21,
     "joukkue": "Mestarin Ysi",
-    "o": 10,
+    "o": 11,
     "v": 0,
     "t": 4,
-    "h": 6,
-    "pp": 12,
-    "pm": 28,
-    "ep": 94,
-    "em": 137,
+    "h": 7,
+    "pp": 13,
+    "pm": 31,
+    "ep": 104,
+    "em": 152,
     "p": 4
    },
    {
     "sija": 22,
     "joukkue": "Jamo Racing",
-    "o": 9,
+    "o": 10,
     "v": 0,
     "t": 2,
-    "h": 7,
-    "pp": 10,
-    "pm": 26,
-    "ep": 75,
-    "em": 122,
+    "h": 8,
+    "pp": 11,
+    "pm": 29,
+    "ep": 82,
+    "em": 135,
     "p": 2
    }
   ]
@@ -315,7 +315,7 @@
    "p": 30
   },
   {
-   "ranking": 20,
+   "ranking": 23,
    "nimi": "Salmi Mikko",
    "o": 5,
    "v": 5,
@@ -325,7 +325,7 @@
    "p": 15
   },
   {
-   "ranking": 32,
+   "ranking": 34,
    "nimi": "Eskola Arto",
    "o": 9,
    "v": 5,
@@ -335,7 +335,7 @@
    "p": 15
   },
   {
-   "ranking": 53,
+   "ranking": 56,
    "nimi": "Berglund John",
    "o": 9,
    "v": 4,
@@ -345,7 +345,7 @@
    "p": 12
   },
   {
-   "ranking": 152,
+   "ranking": 153,
    "nimi": "Mäkirinta Jussi",
    "o": 1,
    "v": 0,
