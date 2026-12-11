@@ -1,5 +1,5 @@
 {
- "paivitetty": "2026-12-11T05:54:53+00:00",
+ "paivitetty": "2026-12-11T23:36:04+00:00",
  "joukkue": "Nekapool 2",
  "sarja": "3divari2026",
  "sarjataulukko": {
@@ -33,6 +33,19 @@
    },
    {
     "sija": 3,
+    "joukkue": "Team Walter's 2",
+    "o": 11,
+    "v": 7,
+    "t": 2,
+    "h": 2,
+    "pp": 28,
+    "pm": 16,
+    "ep": 142,
+    "em": 114,
+    "p": 23
+   },
+   {
+    "sija": 4,
     "joukkue": "Pispalan Köö",
     "o": 11,
     "v": 7,
@@ -45,7 +58,7 @@
     "p": 23
    },
    {
-    "sija": 4,
+    "sija": 5,
     "joukkue": "Pub Kivitasku 3",
     "o": 10,
     "v": 7,
@@ -58,7 +71,7 @@
     "p": 22
    },
    {
-    "sija": 5,
+    "sija": 6,
     "joukkue": "Pool Room Poolers",
     "o": 11,
     "v": 7,
@@ -71,7 +84,7 @@
     "p": 22
    },
    {
-    "sija": 6,
+    "sija": 7,
     "joukkue": "Akateeminen Breikki",
     "o": 11,
     "v": 6,
@@ -82,19 +95,6 @@
     "ep": 145,
     "em": 102,
     "p": 22
-   },
-   {
-    "sija": 7,
-    "joukkue": "Team Walter's 2",
-    "o": 10,
-    "v": 6,
-    "t": 2,
-    "h": 2,
-    "pp": 25,
-    "pm": 15,
-    "ep": 128,
-    "em": 106,
-    "p": 20
    },
    {
     "sija": 8,
@@ -177,14 +177,14 @@
    {
     "sija": 14,
     "joukkue": "Pikku Pete Pool",
-    "o": 10,
+    "o": 11,
     "v": 2,
     "t": 5,
-    "h": 3,
-    "pp": 19,
-    "pm": 21,
-    "ep": 111,
-    "em": 114,
+    "h": 4,
+    "pp": 20,
+    "pm": 24,
+    "ep": 119,
+    "em": 128,
     "p": 11
    },
    {
@@ -315,7 +315,7 @@
    "p": 30
   },
   {
-   "ranking": 23,
+   "ranking": 25,
    "nimi": "Salmi Mikko",
    "o": 5,
    "v": 5,
@@ -335,7 +335,7 @@
    "p": 15
   },
   {
-   "ranking": 56,
+   "ranking": 55,
    "nimi": "Berglund John",
    "o": 9,
    "v": 4,
