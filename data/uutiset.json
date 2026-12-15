@@ -1,10 +1,20 @@
 [
   {
     "pvm": "2026-12-15",
+    "tyyppi": "uutinen",
+    "vari": "kulta",
+    "otsikko": "👑 Erikoisjulkaisu: Nekapool kärjessä",
+    "teksti": "Liiton taulukossa Nekapool 2 on nyt sarjan ykkönen 28 pisteellä. Joukkue on ainoa tappioton, sillä on sarjan parhaat pelit (38–10) ja eniten voitettuja eriä, ja se on päästänyt vähiten eriä. Erikoisjulkaisussa jokainen saa kunniamaininnan: Toni on kauden kone, Sami pelaava pöytäkirjuri, Arto nollapelien kuningas, John kauden kehittyjä, Mikko täydellinen viisikko ja Jussi rohkein vaihtomies.",
+    "linkki": "raportit/2026-12-15-karjessa.html",
+    "linkkiteksti": "Lue erikoisjulkaisu ja anna aplodit",
+    "julkaistu": "2026-12-15T21:12:44Z"
+  },
+  {
+    "pvm": "2026-12-15",
     "tyyppi": "raportti",
     "vari": "oranssi",
     "otsikko": "Audilla järven yli: Mestarin Pool kaatui 4–0",
-    "teksti": "Talvisessa maisemassa ajettiin Audilla järven toiselle puolelle, ja kotiin tuotiin täysi potti: pelit 4–0 ja erät 16–3. Arto avasi nollapelillä, John osaa nykyään pitkätkin lyönnit ja voitti 4–2, Sami kikkaili onnistuneesti 4–1:een ja Toni naulasi taas vakuuttavasti 4–1. Tappioton putki jatkuu kahteentoista otteluun.",
+    "teksti": "Talvisessa maisemassa ajettiin Audilla järven toiselle puolelle, ja kotiin tuotiin täysi potti: pelit 4–0 ja erät 16–4. Arto avasi nollapelillä, John osaa nykyään pitkätkin lyönnit ja voitti 4–2, Sami kikkaili onnistuneesti 4–1:een ja Toni naulasi taas vakuuttavasti 4–1. Tappioton putki jatkuu kahteentoista otteluun.",
     "linkki": "raportit/2026-12-15-mestarin-pool.html",
     "linkkiteksti": "Lue raportti ja leiki stressileluilla",
     "julkaistu": "2026-12-15T19:37:28Z"
