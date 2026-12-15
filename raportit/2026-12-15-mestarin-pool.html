@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nekapool 2">
+<meta property="og:title" content="Audilla järven yli – Mestarin Pool 0–4 Nekapool 2">
+<meta property="og:description" content="Talvinen vierasvoitto 4–0 (erät 16–3). Arto 4–0, John 4–2, Sami 4–1, Toni 4–1. Stressilelut mukana.">
+<meta property="og:image" content="https://samppafin.github.io/Nekapool-2/img/nekapool2-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><a href="../" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;background:#0b0d11;color:#ffd23f;border:2px solid #ffd23f;padding:8px 12px;font:600 13px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-radius:6px">← Nekapool 2</a><title>Audilla järven yli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+<style>/* Layout: kapea ottelujuliste kuten kauden avauksen raportissa. Rytmipalkit avaavat ja päättävät,
+   tulostaulu ylhäällä, sitten erät kuplamuovina, pelaajakortit stressileluineen ja lopuksi sarjatilanne.
+   Yksi tietoisesti tumma ilme kummassakin teemassa. */
+:root {
+  --bg: #12161d;
+  --panel: #1b212b;
+  --panel-2: #232a36;
+  --line: #2f3745;
+  --fg: #f2f4f8;
+  --muted: #a8b3c3;
+  --orange: #ff5a1f;
+  --cyan: #19c3d1;
+  --yellow: #ffd23f;
+  --pink: #e5338b;
+  --felt: #0f6b4f;
+  --felt-dark: #0a4a37;
+  --rail: #5a3418;
+  --on: #0b0d11;
+  --white: #f7f7f2;
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-inline: 16px;
+  padding-block: 20px 32px;
+}
+.wrap { max-width: 560px; margin-inline: auto; display: flex; flex-direction: column; gap: 32px; }
+section, header, footer { min-width: 0; }
+button { font-family: var(--font-body); -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* rytmipalkit */
+.bars { display: flex; gap: 4px; height: 76px; }
+.bars.top { align-items: flex-start; }
+.bars.bottom { align-items: flex-end; }
+.bars i { flex: 1; min-width: 0; display: block; animation: beat 1.8s ease-in-out infinite alternate; }
+.bars.top i { transform-origin: top; }
+.bars.bottom i { transform-origin: bottom; }
+@keyframes beat { from { transform: scaleY(1); } to { transform: scaleY(0.62); } }
+
+/* otsikko */
+.hero { display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--yellow); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(44px, 13vw, 70px); line-height: 0.92; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; }
+.date { margin: 0; color: var(--muted); font-size: 15px; }
+.lede { margin: 0; max-width: 60ch; }
+
+/* tulostaulu */
+.score { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+.team { min-width: 0; min-height: 156px; padding: 14px 14px 10px; color: var(--on); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.t-neka { background: var(--orange); }
+.t-pete { background: var(--cyan); text-align: right; }
+.tname { font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; overflow-wrap: anywhere; }
+.tnum { font-family: var(--font-display); font-weight: 900; font-size: 104px; line-height: 0.85; font-variant-numeric: tabular-nums; }
+.vs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: var(--bg); border: 2px solid var(--yellow); color: var(--yellow); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 20px; }
+.score-sub { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+.score-sub b { color: var(--fg); font-variant-numeric: tabular-nums; }
+
+h2 { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: 32px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; text-wrap: balance; }
+.sub { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.btn { font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; min-height: 44px; padding: 10px 16px; color: var(--fg); background: var(--panel-2); border: 2px solid var(--yellow); cursor: pointer; }
+.btn:hover { background: var(--line); }
+
+/* kuplamuovi */
+.wrapfoil { margin-top: 14px; padding: 14px; background: var(--panel); display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 8px; touch-action: manipulation; }
+.bub { aspect-ratio: 1; max-width: 100%; border-radius: 50%; border: 0; padding: 0; cursor: pointer; position: relative;
+  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.75) 0 12%, transparent 30%), var(--c);
+  box-shadow: inset -4px -6px 10px rgba(0, 0, 0, 0.3), 0 3px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s; }
+.bub:active { transform: scale(0.9); }
+.bub.popped { background: var(--panel-2); box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.5); cursor: default; }
+.bub.popped::after { content: ''; position: absolute; inset: 30%; border: 2px solid var(--c); border-radius: 50%; opacity: 0.45; clip-path: polygon(0 0, 60% 0, 40% 50%, 70% 100%, 0 100%); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend b { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.status { margin: 10px 0 0; font-size: 15px; min-height: 1.5em; }
+
+/* pelaajakortit */
+.cards { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+.card { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; background: var(--panel); padding: 16px; }
+.tile { width: 56px; height: 56px; background: var(--c); color: var(--on); font-family: var(--font-display); font-weight: 900; font-size: 40px; line-height: 56px; text-align: center; }
+.kick { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+h3 { margin: 2px 0 4px; font-family: var(--font-display); font-weight: 900; font-size: 34px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; }
+.vsline { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+.vsline b { color: var(--c); font-family: var(--font-display); font-size: 22px; font-weight: 900; margin-right: 6px; }
+.story { margin: 0; max-width: 62ch; }
+
+.card > .widget { grid-column: 1 / -1; }
+.widget { margin-top: 0; padding: 12px; background: var(--bg); border: 1px solid var(--line); }
+.wl { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.widget .btn { margin-top: 10px; }
+
+/* Johnin tiikerihäkki */
+.cage { position: relative; height: 150px; margin-top: 10px; display: grid; place-items: center; overflow: hidden; background: var(--panel-2); }
+.tiger { font-size: 64px; line-height: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); transform: scale(var(--s, 0.55)); }
+.cage.free .tiger { animation: roar 0.6s ease-in-out 2; }
+@keyframes roar { 50% { transform: scale(1.7) rotate(-6deg); } }
+.cbars { position: absolute; inset: 0; display: flex; justify-content: space-evenly; pointer-events: none; }
+.cbar { pointer-events: auto; width: 34px; border: 0; background: transparent; cursor: pointer; display: grid; justify-items: center; padding: 0; }
+.cbar::before { content: ''; width: 7px; height: 100%; background: linear-gradient(90deg, #6b7380, #c9d0da 45%, #59606b); border-radius: 4px; transition: transform 0.4s, opacity 0.4s; }
+.cbar span { position: absolute; bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); writing-mode: vertical-rl; transform: rotate(180deg); pointer-events: none; }
+.cbar.broken { pointer-events: none; }
+.cbar.broken::before { transform: translateY(120%) rotate(30deg); opacity: 0; }
+.cbar.broken span { opacity: 0; }
+
+/* Samin hermopallo */
+.squeeze { display: grid; place-items: center; height: 150px; margin-top: 10px; background: var(--panel-2); touch-action: none; -webkit-user-select: none; user-select: none; }
+.ball8 { width: 96px; height: 96px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #5a5f69 0 10%, #111317 46%); box-shadow: 0 10px 18px rgba(0, 0, 0, 0.5);
+  transition: transform 0.18s cubic-bezier(0.3, 1.8, 0.5, 1), border-radius 0.18s; touch-action: none; }
+.ball8 span { width: 40px; height: 40px; border-radius: 50%; background: var(--white); color: var(--on); font-family: var(--font-display); font-weight: 900; font-size: 26px; line-height: 40px; }
+.ball8.squeezed { transform: scale(1.22, 0.74); border-radius: 46% 46% 40% 40%; transition-duration: 0.08s; }
+.meter { height: 14px; margin: 10px 0 6px; background: var(--panel-2); overflow: hidden; }
+.fill { height: 100%; width: 92%; background: var(--pink); transition: width 0.5s cubic-bezier(0.3, 0.7, 0.2, 1), background-color 0.5s; }
+
+/* Mikon liidutus */
+.chalkpad { position: relative; height: 150px; margin-top: 10px; background: var(--panel-2); touch-action: none; overflow: hidden; display: grid; place-items: center; cursor: grab; }
+.cue { width: 78%; height: 22px; display: flex; align-items: center; pointer-events: none; }
+.cue .shaft { flex: 1; height: 14px; background: linear-gradient(180deg, #f1dcb4, #c99c5c); border-radius: 7px 0 0 7px; }
+.cue .ferrule { width: 14px; height: 14px; background: var(--white); }
+.cue .tip { width: 14px; height: 14px; border-radius: 0 7px 7px 0; background: color-mix(in srgb, #3b6fd1 calc(var(--chalk, 0) * 1%), #8a5a34); }
+.chalkpad .hint { position: absolute; bottom: 8px; font-size: 13px; color: var(--muted); pointer-events: none; }
+.dust { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #5c8ce6; pointer-events: none; animation: dust 0.8s ease-out forwards; }
+@keyframes dust { to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+
+/* Arton ysi */
+.frames { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 2px; align-items: center; }
+.fr { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 900; font-size: 15px; color: var(--on); }
+.fr.w { background: var(--orange); }
+.fr.l { background: var(--cyan); }
+.fr-cap { width: 100%; font-size: 13px; color: var(--muted); }
+.tablewrap { margin-top: 10px; background: var(--rail); padding: 8px; touch-action: none; border-radius: 4px; }
+canvas { display: block; width: 100%; max-width: 100%; height: auto; background: var(--felt); cursor: crosshair; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 10px; }
+.row .btn { margin-top: 0; }
+
+/* sarjatilanne */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.stat { background: var(--c); color: var(--on); padding: 12px 10px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.stat b { font-family: var(--font-display); font-weight: 900; font-size: 50px; line-height: 0.85; font-variant-numeric: tabular-nums; }
+.stat b.sm { font-size: clamp(30px, 9vw, 50px); white-space: nowrap; }
+.stat span { font-size: 13px; font-weight: 600; line-height: 1.2; }
+.ptable-wrap { overflow-x: auto; margin-top: 14px; background: var(--panel); }
+.ptable { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ptable th, .ptable td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ptable th { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.ptable th:first-child, .ptable td:first-child { text-align: left; }
+.ptable tr:last-child td { border-bottom: 0; }
+.note { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+
+/* jako */
+.share { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.share textarea { width: 100%; min-height: 120px; padding: 10px; background: var(--panel); color: var(--fg); border: 1px solid var(--line); font: inherit; font-size: 15px; resize: vertical; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+
+@media (max-width: 380px) {
+  .tnum { font-size: 88px; }
+  .tname { font-size: 19px; }
+  .card { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 14px; }
+  .tile { width: 44px; height: 44px; font-size: 32px; line-height: 44px; }
+  .stat b { font-size: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bars i, .cage.free .tiger, .dust { animation: none; }
+  .fill, .tiger, .ball8, .bub, .cbar::before { transition: none; }
+}
+
+
+/* erä erältä -kaavio */
+.mom { display: block; width: 100%; height: auto; margin-top: 12px; background: var(--panel); }
+.mom .grid { stroke: var(--line); }
+.mom .axis { fill: var(--muted); font: 600 11px var(--font-body); }
+.mom .glab { fill: var(--muted); font: 700 11px var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+.mom .bar { cursor: pointer; }
+.mom .bar.k { fill: var(--orange); }
+.mom .bar.v { fill: var(--cyan); }
+.mom .bar.on { stroke: var(--fg); stroke-width: 2; }
+
+/* Sami: vakauta */
+.steady { position: relative; height: 150px; margin-top: 10px; background: #0f6b4f; border: 8px solid #5a3418; border-radius: 6px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.steady .pk { position: absolute; right: -14px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; background: #050607; }
+.steady .ob { position: absolute; right: 44px; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 14%, transparent 15%), #e23a2e; transition: right .5s ease-in, opacity .3s; }
+.steady .ob.in { right: -10px; opacity: 0; }
+.steady .cue { position: absolute; left: 10px; top: 50%; height: 8px; width: 55%; margin-top: -4px; border-radius: 4px; background: linear-gradient(90deg, #8a5a34, #f1dcb4 85%, #f7f7f2 85%); transform-origin: right center; }
+.steady .ring { position: absolute; left: 50%; bottom: 8px; width: 120px; height: 8px; margin-left: -60px; background: rgba(0,0,0,.3); border-radius: 4px; overflow: hidden; }
+.steady .ring i { display: block; height: 100%; width: 0; background: var(--yellow); }
+
+/* Toni: synttärirotaatio */
+.cake { position: relative; margin-top: 10px; padding: 12px; background: #0f6b4f; border: 8px solid #5a3418; border-radius: 6px; }
+.cake .rack9 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 220px; margin-inline: auto; }
+.cake .b9 { aspect-ratio: 1; max-width: 100%; border-radius: 50%; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.6) 0 10%, transparent 30%), var(--b); box-shadow: inset -3px -4px 8px rgba(0,0,0,.35); transition: transform .2s, opacity .2s; }
+.cake .b9 span { width: 46%; aspect-ratio: 1; border-radius: 50%; background: #f7f7f2; color: #0b0d11; display: grid; place-items: center; font: 900 16px var(--font-display); }
+.cake .b9.gone { transform: scale(0); opacity: 0; }
+.cake .b9.miss { animation: miss .3s; }
+@keyframes miss { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.candles { display: flex; justify-content: center; gap: 4px; margin-bottom: 8px; font-size: 20px; }
+.confetti { position: absolute; width: 8px; height: 12px; pointer-events: none; animation: conf 1.4s ease-out forwards; }
+@keyframes conf { to { transform: translate(var(--dx), var(--dy)) rotate(540deg); opacity: 0; } }
+
+/* John: lahjat */
+.gifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.gift { min-height: 86px; border: 0; border-radius: 8px; cursor: pointer; font: 600 13px/1.25 var(--font-body); color: var(--on); padding: 8px; position: relative; overflow: hidden;
+  background: repeating-linear-gradient(90deg, transparent 0 42%, rgba(255,255,255,.55) 42% 58%, transparent 58%), var(--c); }
+.gift b { display: block; font-size: 30px; line-height: 1; }
+.gift.open { background: var(--panel-2); color: var(--fg); }
+.jface { font-size: 44px; text-align: center; margin-top: 8px; transition: transform .3s; }
+
+/* Arto: Audi-rullailu */
+.road { position: relative; height: 120px; margin-top: 10px; overflow: hidden; border-radius: 6px; background: linear-gradient(180deg, #2a2f38 0 70%, #3a3f48 70%); touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.road .lane { position: absolute; left: 0; right: 0; top: 64px; height: 4px; background: repeating-linear-gradient(90deg, #f7f7f2 0 30px, transparent 30px 60px); background-position-x: var(--off, 0px); }
+.road .car { position: absolute; left: 20px; top: 34px; width: 92px; height: 34px; }
+.road .flagpost { position: absolute; top: 20px; width: 3px; height: 60px; background: var(--yellow); }
+.road .flagpost::after { content: attr(data-n); position: absolute; top: -2px; left: 3px; background: var(--yellow); color: var(--on); font: 900 12px var(--font-display); padding: 1px 4px; }
+.speedo { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.speedo b { font: 900 28px var(--font-display); }
+@media (prefers-reduced-motion: reduce) { .cake .b9, .steady .ob { transition: none; } .confetti, .cake .b9.miss { animation: none; } }
+/* talvi */
+.hero { position: relative; }
+.snow { position: absolute; inset: -20px -16px 0; pointer-events: none; overflow: hidden; }
+.snow i { position: absolute; top: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .8; animation: fall var(--d) linear infinite; animation-delay: var(--dl); }
+@keyframes fall { to { transform: translate(var(--dx), 420px); } }
+
+/* Arton jäätie */
+.lake { position: relative; margin-top: 10px; height: 170px; overflow: hidden; touch-action: none; cursor: pointer; -webkit-user-select: none; user-select: none;
+  background: linear-gradient(180deg, #1d2a3d 0 22%, #f3f8fc 22% 30%, #bcd9ec 30% 78%, #f3f8fc 78%); }
+.lake .shore { position: absolute; top: 18%; font-size: 26px; line-height: 1; }
+.lake .ice-road { position: absolute; left: 6%; right: 6%; top: 54%; border-top: 3px dashed rgba(20, 40, 70, .35); }
+.lake .pole { position: absolute; top: calc(54% - 30px); width: 4px; height: 30px; background: #ff5a1f; transform: translateX(-2px); }
+.lake .pole::after { content: attr(data-n); position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font: 800 12px var(--font-display); color: var(--on); }
+.lake .pole.lit { background: var(--yellow); box-shadow: 0 0 12px var(--yellow); }
+.lake .car { position: absolute; top: calc(54% - 22px); font-size: 34px; line-height: 1; transform: translateX(-50%) scaleX(-1); transition: none; }
+.lake .goal { position: absolute; right: 2%; top: calc(54% - 30px); font-size: 30px; }
+.lake .flake { position: absolute; top: -6px; width: 4px; height: 4px; border-radius: 50%; background: #fff; animation: fall 3s linear infinite; }
+
+/* Johnin pitkä lyönti */
+.longt { position: relative; margin-top: 10px; height: 92px; background: var(--felt); border: 8px solid var(--rail); border-radius: 6px; overflow: hidden; }
+.longt .cb2, .longt .ob2 { position: absolute; top: calc(50% - 11px); width: 22px; height: 22px; border-radius: 50%; }
+.longt .cb2 { left: 12px; background: radial-gradient(circle at 35% 30%, #fff 0 25%, #dcdcd2 70%); }
+.longt .ob2 { right: 40px; background: radial-gradient(circle at 35% 30%, #fff8 0 15%, transparent 35%), #2c59d8; }
+.longt .pk2 { position: absolute; right: -12px; top: calc(50% - 15px); width: 30px; height: 30px; border-radius: 50%; background: #050608; }
+.pmeter { position: relative; height: 18px; margin-top: 10px; background: var(--panel-2); overflow: hidden; }
+.pmeter .band { position: absolute; top: 0; bottom: 0; left: 70%; width: 15%; background: rgba(78, 240, 138, .35); border-left: 2px solid #4ef08a; border-right: 2px solid #4ef08a; }
+.pmeter .pw { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--yellow); opacity: .85; }
+.hold { width: 100%; min-height: 52px; margin-top: 10px; font: 800 18px var(--font-display); letter-spacing: .06em; text-transform: uppercase; background: var(--panel-2); color: var(--fg); border: 2px solid var(--yellow); cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
+.hold.on { background: var(--yellow); color: var(--on); }
+
+/* Samin kikat */
+.trick { display: block; width: 100%; height: auto; margin-top: 10px; background: var(--felt); border: 8px solid var(--rail); border-radius: 6px; }
+.trick .path { fill: none; stroke: rgba(255, 255, 255, .7); stroke-width: 2; stroke-dasharray: 5 6; }
+.trick .tb { fill: #f7f7f2; }
+.trick .tob { fill: #e23a2e; }
+.trick .tpk { fill: #050608; }
+.tricks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.tricks button { min-height: 46px; background: var(--panel-2); color: var(--fg); border: 2px solid var(--pink); font: 600 14px var(--font-body); cursor: pointer; }
+.tricks button:disabled { opacity: .35; cursor: default; }
+.tricks button.done { background: var(--pink); color: var(--on); opacity: 1; }
+
+/* Tonin naula */
+.nailbox { position: relative; margin-top: 10px; height: 150px; background: var(--panel-2); cursor: pointer; overflow: hidden; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.plank { position: absolute; left: 10%; right: 10%; bottom: 18px; height: 36px; background: repeating-linear-gradient(90deg, #a8743f 0 40px, #9a6a38 40px 80px); border-radius: 4px; }
+.nail { position: absolute; left: 50%; bottom: 54px; width: 6px; height: var(--nh, 60px); transform: translateX(-50%); background: linear-gradient(90deg, #8d939c, #d9dde3 45%, #7b818a); transition: height .12s cubic-bezier(.3, 1.6, .5, 1); }
+.nail::before { content: ''; position: absolute; top: -5px; left: -7px; width: 20px; height: 6px; border-radius: 2px; background: #b7bcc4; }
+.hammer { position: absolute; left: calc(50% + 2px); top: 8px; font-size: 46px; line-height: 1; transform-origin: 80% 80%; transform: rotate(20deg); transition: transform .1s; }
+.nailbox.hit .hammer { transform: rotate(-35deg) translate(-6px, 10px); }
+.nailbox.bounce .nail { animation: boing .4s; }
+@keyframes boing { 30% { transform: translateX(-50%) rotate(14deg); } 60% { transform: translateX(-50%) rotate(-10deg); } }
+@media (prefers-reduced-motion: reduce) { .snow i, .lake .flake, .nailbox.bounce .nail { animation: none; } .nail, .hammer { transition: none; } }
+.ascore { font-family: var(--font-display); font-weight: 900; font-size: 30px; font-variant-numeric: tabular-nums; }
+</style>
+<div class="wrap">
+  <div class="bars top" id="barsTop" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="snow" id="snow" aria-hidden="true"></div>
+    <p class="eyebrow">Pirkanmaan poolliiga · 3. divisioona · 12. kierros</p>
+    <h1>Audilla järven yli</h1>
+    <p class="date">Tiistai 15.12.2026 · Mestarin Pool – Nekapool 2 · vierasottelu</p>
+    <p class="lede">Talvisessa maisemassa ajettiin Audilla järven toiselle puolelle, ja kotiin tultiin täyden potin kanssa: pelit 4–0 ja erät 16–3. Arto avasi nollapelillä, John osaa nykyään pitkätkin lyönnit, Sami kikkaili onnistuneesti ja Toni naulasi taas vakuuttavasti. Tappioton putki jatkuu kahteentoista otteluun.</p>
+  </header>
+
+  <section aria-label="Lopputulos">
+    <div class="score">
+      <div class="team t-pete" style="text-align:left">
+        <span class="tname">Mestarin Pool</span>
+        <span class="tnum">0</span>
+      </div>
+      <div class="vs" aria-hidden="true">VS</div>
+      <div class="team t-neka" style="text-align:right">
+        <span class="tname">Nekapool 2</span>
+        <span class="tnum">4</span>
+      </div>
+    </div>
+    <p class="score-sub"><span>Pelit <b>0–4</b></span><span>Erät <b>3–16</b></span></p>
+  </section>
+
+  <section aria-labelledby="momH">
+    <h2 id="momH">Erä erältä</h2>
+    <p class="sub">Illan 19 erää pelijärjestyksessä Samin live-pöytäkirjasta. Napauta palkkia nähdäksesi erän.</p>
+    <svg class="mom" id="mom" viewBox="0 0 480 180" role="img" aria-label="Erät pelijärjestyksessä: Nekapool voitti 16, Mestarin Pool 3."></svg>
+    <ul class="legend"><li><b style="background: var(--orange)"></b>Nekapool 2</li><li><b style="background: var(--cyan)"></b>Mestarin Pool</li></ul>
+    <p class="status" id="momText" aria-live="polite">Valitse erä.</p>
+  </section>
+
+  <section aria-labelledby="plH">
+    <h2 id="plH">Pelaajat</h2>
+    <p class="sub">Neljä peliä ja neljä talvista stressilelua</p>
+    <div class="cards">
+      <article class="card" style="--c: var(--orange)">
+        <div class="tile" aria-hidden="true">A</div>
+        <div>
+          <p class="kick">Peli 1 · Jäätie</p>
+          <h3>Arto</h3>
+          <p class="vsline"><b>4–0</b>vs Mika</p>
+          <p class="story">Arto otti avauspelin ja nyt 4–0. Mika ei päässyt erälle, ja Audi kulki järven yli kuin jäätiellä kuuluukin. Kauden neljäs nollapeli on joukkueen uusi ennätys. Kauden saldo on 6–4.</p>
+        </div>
+        <div class="widget">
+          <p class="wl">Jäätie · pidä sormi pohjassa ja aja järven yli</p>
+          <div class="lake" id="lake" role="button" tabindex="0" aria-label="Pidä pohjassa ajaaksesi">
+            <div class="shore" style="left: 3%">🌲🌲</div><div class="shore" style="right: 3%">🌲🌲</div>
+            <div class="ice-road"></div>
+            <div class="goal" aria-hidden="true">🏠</div>
+            <div class="car" id="car" aria-hidden="true">🚘</div>
+          </div>
+          <div class="row"><span class="ascore" id="lScore">0–0</span><span class="note" id="lKm">0 km/h</span></div>
+          <p class="status" id="lakeText" aria-live="polite">Jokainen heijastintolppa on Arton erä. Mestarin Pool odottaa järven toisella puolella.</p>
+        </div>
+      </article>
+
+      <article class="card" style="--c: #9d8cff">
+        <div class="tile" aria-hidden="true">J</div>
+        <div>
+          <p class="kick">Peli 2 · Pitkät lyönnit</p>
+          <h3>John</h3>
+          <p class="vsline"><b>4–2</b>vs Gyntai</p>
+          <p class="story">John osaa nykyään jo pitkätkin lyönnit. Erät menivät aluksi vuorotellen 2–2:een asti, ja sitten John vei kaksi viimeistä pitkän pöydän kautta. Sahalaita kääntyi taas voiton puolelle. Kauden saldo on 5–5.</p>
+        </div>
+        <div class="widget">
+          <p class="wl">Pitkä lyönti · lataa ja päästä vihreällä alueella</p>
+          <div class="longt" id="longt"><div class="cb2" id="cb2"></div><div class="ob2" id="ob2"></div><div class="pk2"></div></div>
+          <div class="pmeter"><div class="band"></div><div class="pw" id="pw"></div></div>
+          <button class="hold" type="button" id="holdBtn">Pidä pohjassa: lataa</button>
+          <div class="row"><span class="ascore" id="jScore">0–0</span></div>
+          <p class="status" id="longText" aria-live="polite">Pöydän koko pituus, sininen pallo pitkän päädyn pussiin.</p>
+        </div>
+      </article>
+
+      <article class="card" style="--c: var(--pink)">
+        <div class="tile" aria-hidden="true">S</div>
+        <div>
+          <p class="kick">Peli 3 · Kikkailija</p>
+          <h3>Sami</h3>
+          <p class="vsline"><b>4–1</b>vs Hannu</p>
+          <p class="story">Sami kikkaili onnistuneesti. Kaksi erää alkuun, Hannu otti yhden väliin, ja sitten taas kaksi Samille. Kauden saldo on 11–0.</p>
+        </div>
+        <div class="widget">
+          <p class="wl">Kikkalyönnit · valitse temppu</p>
+          <svg class="trick" id="trick" viewBox="0 0 300 150" role="img" aria-label="Pöytä, jolla kikkalyönti piirtyy"></svg>
+          <div class="tricks" id="tricks"></div>
+          <div class="row"><span class="ascore" id="sScore">0–0</span></div>
+          <p class="status" id="trickText" aria-live="polite">Neljä temppua, neljä erää.</p>
+        </div>
+      </article>
+
+      <article class="card" style="--c: var(--yellow)">
+        <div class="tile" aria-hidden="true">T</div>
+        <div>
+          <p class="kick">Peli 4 · Naulattu</p>
+          <h3>Toni</h3>
+          <p class="vsline"><b>4–1</b>vs Jesse</p>
+          <p class="story">Toni naulasi taas vakuuttavasti. Jesse sai toisen erän, mutta sen jälkeen naula meni kolmella iskulla pintaan. Rankingin ykkönen on nyt 11–0.</p>
+        </div>
+        <div class="widget">
+          <p class="wl">Naulaa · napauta vasaralla</p>
+          <div class="nailbox" id="nailbox" role="button" tabindex="0" aria-label="Lyö naulaa">
+            <div class="plank"></div><div class="nail" id="nail"></div><div class="hammer" aria-hidden="true">🔨</div>
+          </div>
+          <div class="row"><span class="ascore" id="tScore">0–0</span></div>
+          <p class="status" id="nailText" aria-live="polite">Jokainen isku on erä.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="stH">
+    <h2 id="stH">Tilanne sarjassa</h2>
+    <p class="sub">Kahdentoista ottelun jälkeen. Virallinen taulukko päivittyy, kun liitto kirjaa tuloksen.</p>
+    <div class="stats">
+      <div class="stat" style="--c: var(--orange)"><b>28</b><span>pistettä, 8 voittoa ja 4 tasapeliä</span></div>
+      <div class="stat" style="--c: var(--cyan)"><b class="sm">174–83</b><span>erät, sarjan paras</span></div>
+      <div class="stat" style="--c: var(--yellow)"><b>0</b><span>tappiota, ainoana sarjassa</span></div>
+    </div>
+    <p class="note">Ennen kierrosta Pub Kivitasku 2 johti 26 pisteellä ja Nekapool oli toisena 25 pisteellä yhtä monesta ottelusta. Voitolla Nekapool nousee 28 pisteeseen. PK2 pysyy edellä vain, jos se voitti oman kierroksensa ottelun. Toni ja Sami ovat nyt 11–0. Seuraavaksi kotona tiistaina 22.12 Mestarin Ysi, ja sitten joulutauko.</p>
+  </section>
+
+  <section class="share" aria-labelledby="shH">
+    <h2 id="shH">Jaa ryhmään</h2>
+    <button class="btn" type="button" id="copyBtn">Kopioi tiivistelmä</button>
+    <p class="note" id="copyNote" aria-live="polite"></p>
+    <textarea id="shareText" hidden readonly></textarea>
+  </section>
+
+  <div class="bars bottom" id="barsBottom" aria-hidden="true"></div>
+  <footer class="foot">Raportoi Infinite · Pöytäkirjan piti Sami · Pirkanmaan poolliiga 2026–27</footer>
+</div>
+
+<script>
+
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COLORS = ['var(--orange)', 'var(--cyan)', 'var(--yellow)', 'var(--pink)'];
+  var NS = 'http://www.w3.org/2000/svg';
+  function $(id) { return document.getElementById(id); }
+  function s(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* ei värinää */ } }
+  function bars(id, seed) {
+    var el = $(id), x = seed;
+    function rnd() { x = (x * 1664525 + 1013904223) % 4294967296; return x / 4294967296; }
+    for (var i = 0; i < 19; i++) {
+      var b = document.createElement('i');
+      b.style.height = (24 + Math.round(rnd() * 46)) + 'px';
+      b.style.background = COLORS[i % 4];
+      b.style.animationDelay = '-' + (rnd() * 1.8).toFixed(2) + 's';
+      el.appendChild(b);
+    }
+  }
+  bars('barsTop', 1512);
+  bars('barsBottom', 2012);
+
+  /* Erä erältä (k = Nekapool, v = Mestarin Pool), live-pöytäkirjasta 15.12.2026 */
+  var GAMES = [
+    { n: 1, k: 'Arto', v: 'Mika', h: 'kkkk' },
+    { n: 2, k: 'John', v: 'Gyntai', h: 'kvkvkk' },
+    { n: 3, k: 'Sami', v: 'Hannu', h: 'kkvkk' },
+    { n: 4, k: 'Toni', v: 'Jesse', h: 'kvkkk' }
+  ];
+  var mom = $('mom'), momText = $('momText'), x = 14, BW = 20, GAP = 3, GG = 16, base = 112, barsEls = [];
+  GAMES.forEach(function (g) {
+    var a = 0, b = 0, x0 = x;
+    g.h.split('').forEach(function (c, i) {
+      if (c === 'k') a++; else b++;
+      var hgt = c === 'k' ? 70 : 34, y = c === 'k' ? base - hgt : base;
+      var r = s('rect', { x: x, y: y, width: BW, height: hgt, rx: 3, class: 'bar ' + c, tabindex: 0, role: 'button',
+        'aria-label': 'Peli ' + g.n + ' erä ' + (i + 1) + ': ' + (c === 'k' ? g.k : g.v) + ' voitti, ' + a + '–' + b }, mom);
+      (function (a, b, i, c) {
+        function pick() { barsEls.forEach(function (e) { e.classList.remove('on'); }); r.classList.add('on'); momText.textContent = 'Peli ' + g.n + ', erä ' + (i + 1) + ': ' + (c === 'k' ? g.k : g.v) + ' voitti. ' + g.k + ' ' + a + '–' + b + '.'; buzz(10); }
+        r.addEventListener('click', pick); r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      })(a, b, i, c);
+      barsEls.push(r);
+      x += BW + GAP;
+    });
+    var t = s('text', { x: (x0 + x - GAP) / 2, y: base + 56, 'text-anchor': 'middle', class: 'glab' }, mom); t.textContent = g.k + ' ' + a + '–' + b;
+    x += GG;
+  });
+  s('line', { x1: 8, x2: x - GG + 6, y1: base, y2: base, class: 'grid' }, mom);
+  mom.setAttribute('viewBox', '0 0 ' + (x - GG + 14) + ' 180');
+
+  /* lumisade otsikossa */
+  (function () {
+    if (reduce) return;
+    var sn = $('snow');
+    for (var i = 0; i < 40; i++) {
+      var f = document.createElement('i');
+      f.style.left = (Math.random() * 100) + '%';
+      f.style.setProperty('--s', (2 + Math.random() * 4) + 'px');
+      f.style.setProperty('--d', (5 + Math.random() * 6) + 's');
+      f.style.setProperty('--dl', '-' + (Math.random() * 10) + 's');
+      f.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+      sn.appendChild(f);
+    }
+  })();
+
+  /* Arto: jäätie järven yli */
+  var lake = $('lake'), car = $('car'), lScore = $('lScore'), lKm = $('lKm'), lakeText = $('lakeText');
+  var POLES = [24, 40, 56, 72], poleEls = [], cx = 6, cv = 0, gas = false, af = 0, arrived = false;
+  POLES.forEach(function (x, i) { var p = document.createElement('div'); p.className = 'pole'; p.style.left = x + '%'; p.setAttribute('data-n', i + 1); lake.appendChild(p); poleEls.push(p); });
+  for (var fl = 0; fl < 14; fl++) { var ff = document.createElement('i'); ff.className = 'flake'; ff.style.left = (Math.random() * 100) + '%'; ff.style.animationDelay = '-' + (Math.random() * 3) + 's'; ff.style.setProperty('--dx', (Math.random() * 30 - 15) + 'px'); if (!reduce) lake.appendChild(ff); }
+  function lakeReset() { cx = 6; cv = 0; af = 0; arrived = false; poleEls.forEach(function (p) { p.classList.remove('lit'); }); lScore.textContent = '0–0'; lakeText.textContent = 'Jokainen heijastintolppa on Arton erä. Mestarin Pool odottaa järven toisella puolella.'; }
+  function drive() {
+    cv = gas && !arrived ? Math.min(0.5, cv + 0.012) : Math.max(0, cv - 0.015);
+    cx = Math.min(90, cx + cv);
+    car.style.left = cx + '%';
+    lKm.textContent = Math.round(cv * 160) + ' km/h';
+    while (af < 4 && cx >= POLES[af]) { poleEls[af].classList.add('lit'); af++; lScore.textContent = af + '–0'; buzz(25); lakeText.textContent = af === 4 ? 'Neljäs tolppa! 4–0, ja Mestarin Pool näkyy jo.' : 'Erä ' + af + ' Artolle. Jää kantaa.'; }
+    if (!arrived && cx >= 88) { arrived = true; buzz([40, 60, 160]); lakeText.textContent = 'Perillä järven toisella puolella. Arto 4–0, kauden neljäs nollapeli. Napauta aloittaaksesi alusta.'; }
+    requestAnimationFrame(drive);
+  }
+  function gasOn(e) { if (e) e.preventDefault(); if (arrived && cv === 0) { lakeReset(); return; } gas = true; }
+  function gasOff() { gas = false; }
+  lake.addEventListener('pointerdown', gasOn); lake.addEventListener('pointerup', gasOff); lake.addEventListener('pointerleave', gasOff); lake.addEventListener('pointercancel', gasOff);
+  lake.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); gasOn(); } });
+  lake.addEventListener('keyup', gasOff);
+  lakeReset(); requestAnimationFrame(drive);
+
+  /* John: pitkä lyönti */
+  var holdBtn = $('holdBtn'), pw = $('pw'), cb2 = $('cb2'), ob2 = $('ob2'), longt = $('longt'), jScore = $('jScore'), longText = $('longText');
+  var SEQ = 'jgjgjj', jHits = 0, jSeq = 0, ja = 0, jb = 0, charging = false, power = 0, pdir = 1, rolling = false;
+  function jReset() { jHits = 0; jSeq = 0; ja = 0; jb = 0; jScore.textContent = '0–0'; cb2.style.transition = 'none'; cb2.style.left = '12px'; ob2.style.transition = 'none'; ob2.style.right = '40px'; ob2.style.opacity = '1'; longText.textContent = 'Pöydän koko pituus, sininen pallo pitkän päädyn pussiin.'; holdBtn.textContent = 'Pidä pohjassa: lataa'; }
+  function charge() {
+    if (!charging) return;
+    power += pdir * 1.6; if (power >= 100) { power = 100; pdir = -1; } if (power <= 0) { power = 0; pdir = 1; }
+    pw.style.width = power + '%';
+    requestAnimationFrame(charge);
+  }
+  function startCharge(e) {
+    if (e) e.preventDefault();
+    if (rolling) return;
+    if (ja === 4) { jReset(); return; }
+    charging = true; power = 0; pdir = 1; holdBtn.classList.add('on'); holdBtn.textContent = 'Päästä vihreällä'; charge();
+  }
+  function shootLong() {
+    if (!charging) return;
+    charging = false; holdBtn.classList.remove('on'); rolling = true;
+    var w = longt.clientWidth, good = power >= 70 && power <= 85;
+    var target = power < 70 ? 12 + (w - 110) * power / 70 : w - 80;
+    cb2.style.transition = 'left .7s cubic-bezier(.2,.7,.3,1)'; cb2.style.left = target + 'px';
+    setTimeout(function () {
+      if (good) {
+        ob2.style.transition = 'right .25s ease-in, opacity .25s'; ob2.style.right = '-10px'; ob2.style.opacity = '0';
+        // John voittaa erän; jos todellisessa järjestyksessä Gyntain erä tulee väliin, se lisätään
+        while (SEQ[jSeq] === 'g') { jb++; jSeq++; }
+        ja++; jSeq++; buzz([20, 30, 60]);
+        longText.textContent = ja === 4 ? 'Pitkä lyönti pussiin! John voitti 4–2. Pitkät lyönnit ovat nyt Johnin aseita. Napauta aloittaaksesi alusta.' : 'Pitkä lyönti pussiin! ' + ja + '–' + jb + (SEQ[jSeq] === 'g' ? '. Gyntai vastaa seuraavassa erässä.' : '.');
+        if (SEQ[jSeq] === 'g' && ja < 4) { jb++; jSeq++; }
+      } else {
+        buzz(60);
+        longText.textContent = power < 70 ? 'Liian pehmeä, valkoinen jäi matkalle. Uusi yritys.' : 'Liian kova, pallo rämisi suulta. Uusi yritys.';
+      }
+      jScore.textContent = ja + '–' + jb;
+      setTimeout(function () {
+        cb2.style.transition = 'none'; cb2.style.left = '12px';
+        if (ja < 4) { ob2.style.transition = 'none'; ob2.style.right = '40px'; ob2.style.opacity = '1'; holdBtn.textContent = 'Pidä pohjassa: lataa'; }
+        else holdBtn.textContent = 'Uudestaan';
+        pw.style.width = '0'; rolling = false;
+      }, 700);
+    }, 720);
+  }
+  holdBtn.addEventListener('pointerdown', startCharge);
+  holdBtn.addEventListener('pointerup', shootLong); holdBtn.addEventListener('pointerleave', shootLong); holdBtn.addEventListener('pointercancel', shootLong);
+  holdBtn.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !charging) { e.preventDefault(); startCharge(); } });
+  holdBtn.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') shootLong(); });
+  jReset();
+
+  /* Sami: kikkalyönnit */
+  var trick = $('trick'), tricksBox = $('tricks'), sScore = $('sScore'), trickText = $('trickText');
+  var TR = [
+    ['Massé', 'M 40 120 C 120 140, 200 20, 150 40 S 240 30, 282 12', 'Valkoinen kaarsi massélla kahdeksikon ohi.'],
+    ['Hyppylyönti', 'M 40 110 Q 110 40, 170 90 T 282 138', 'Hyppy esteen yli ja pallo pussiin.'],
+    ['Kombinaatio', 'M 40 75 L 150 75 L 220 110 L 282 138', 'Kolmonen kahdeksikon kautta kulmaan.'],
+    ['Kolme vallia', 'M 40 120 L 120 12 L 200 138 L 282 12', 'Kolmen vallin kautta, Hannu katsoi suu auki.']
+  ];
+  var done = 0, sa = 0, sb = 0, animT = 0;
+  [[150, -6], [294, -6], [6, -6], [150, 156], [294, 156], [6, 156]].forEach(function (p) { s('circle', { cx: p[0], cy: p[1], r: 13, class: 'tpk' }, trick); });
+  var pathEl = s('path', { d: '', class: 'path' }, trick);
+  var ballEl = s('circle', { cx: 40, cy: 120, r: 7, class: 'tb' }, trick);
+  function buildTricks() {
+    tricksBox.textContent = ''; done = 0; sa = 0; sb = 0; sScore.textContent = '0–0'; pathEl.setAttribute('d', ''); ballEl.setAttribute('cx', 40); ballEl.setAttribute('cy', 120);
+    trickText.textContent = 'Neljä temppua, neljä erää.';
+    TR.forEach(function (t) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = t[0];
+      b.addEventListener('click', function () {
+        if (b.disabled) return;
+        b.disabled = true; b.classList.add('done'); pathEl.setAttribute('d', t[1]);
+        var L = pathEl.getTotalLength(), t0 = performance.now(), dur = reduce ? 1 : 900;
+        cancelAnimationFrame(animT);
+        (function step(now) {
+          var k = Math.min(1, (now - t0) / dur), pt = pathEl.getPointAtLength(L * k);
+          ballEl.setAttribute('cx', pt.x); ballEl.setAttribute('cy', pt.y);
+          if (k < 1) { animT = requestAnimationFrame(step); return; }
+          done++; sa++; buzz([15, 25, 40]);
+          var msg = t[2] + ' ' + sa + '–' + sb + '.';
+          if (done === 2) { sb = 1; msg += ' Hannu otti erän väliin: 2–1.'; }
+          if (sa === 4) msg = t[2] + ' Sami voitti 4–1, ja kauden saldo on 11–0. Napauta pöytää aloittaaksesi alusta.';
+          sScore.textContent = sa + '–' + sb; trickText.textContent = msg;
+        })(t0);
+      });
+      tricksBox.appendChild(b);
+    });
+  }
+  trick.addEventListener('click', function () { if (sa === 4) buildTricks(); });
+  buildTricks();
+
+  /* Toni: naulaa */
+  var nailbox = $('nailbox'), nail = $('nail'), tScore = $('tScore'), nailText = $('nailText');
+  var NSEQ = 'tjttt', ni = 0, ta = 0, tb = 0, nh = 60, nLock = false;
+  function nailReset() { ni = 0; ta = 0; tb = 0; nh = 60; nail.style.setProperty('--nh', nh + 'px'); tScore.textContent = '0–0'; nailText.textContent = 'Jokainen isku on erä.'; }
+  function strike() {
+    if (nLock) return;
+    if (ni >= NSEQ.length) { nailReset(); return; }
+    nLock = true; nailbox.classList.add('hit'); setTimeout(function () { nailbox.classList.remove('hit'); nLock = false; }, 140);
+    var c = NSEQ[ni++];
+    if (c === 't') { ta++; nh = 60 - ta * 14; nail.style.setProperty('--nh', Math.max(4, nh) + 'px'); buzz(35); }
+    else { tb++; nailbox.classList.remove('bounce'); void nailbox.offsetWidth; nailbox.classList.add('bounce'); buzz([10, 40, 10]); }
+    tScore.textContent = ta + '–' + tb;
+    nailText.textContent = c === 'j' ? 'Naula notkahti: Jesse vei erän. Toni ei hätkähdä.' : ta === 4 ? 'Naulattu pintaan! Toni 4–1, kauden saldo 11–0. Napauta aloittaaksesi alusta.' : 'Kops! ' + ta + '–' + tb + '.';
+    if (ta === 4) buzz([40, 60, 200]);
+  }
+  nailbox.addEventListener('click', strike);
+  nailbox.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); strike(); } });
+  nailReset();
+
+  /* jako */
+  var MSG = 'Pirkanmaan poolliiga, tiistai 15.12.2026\nMestarin Pool – Nekapool 2 0–4 (erät 3–16)\nArto 4–0, John 4–2, Sami 4–1, Toni 4–1\nAudilla järven yli ja täysi potti kotiin. Tappioton putki jatkuu kahteentoista otteluun, 28 pistettä.';
+  var copyBtn = $('copyBtn'), copyNote = $('copyNote'), shareText = $('shareText');
+  function showFallback() { shareText.value = MSG; shareText.hidden = false; shareText.focus(); shareText.select(); copyNote.textContent = 'Valitse teksti ja kopioi se itse.'; }
+  copyBtn.addEventListener('click', function () {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(MSG).then(function () { copyNote.textContent = 'Kopioitu.'; }, showFallback);
+      else showFallback();
+    } catch (er) { showFallback(); }
+  });
+})();
+</script>
+</body></html>
