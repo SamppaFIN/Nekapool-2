@@ -1,9 +1,9 @@
 {
- "paivitetty": "2026-12-15T21:10:29+00:00",
+ "paivitetty": "2026-12-17T19:46:00+00:00",
  "joukkue": "Nekapool 2",
  "sarja": "3divari2026",
  "sarjataulukko": {
-  "otsikko": "3. divisioonan  sarjataulukko 15.12.2026",
+  "otsikko": "3. divisioonan  sarjataulukko 17.12.2026",
   "rivit": [
    {
     "sija": 1,
@@ -46,6 +46,19 @@
    },
    {
     "sija": 4,
+    "joukkue": "Pispalan Köö",
+    "o": 12,
+    "v": 8,
+    "t": 2,
+    "h": 2,
+    "pp": 30,
+    "pm": 18,
+    "ep": 150,
+    "em": 125,
+    "p": 26
+   },
+   {
+    "sija": 5,
     "joukkue": "Pub Kivitasku 3",
     "o": 11,
     "v": 8,
@@ -56,19 +69,6 @@
     "ep": 143,
     "em": 87,
     "p": 25
-   },
-   {
-    "sija": 5,
-    "joukkue": "Pispalan Köö",
-    "o": 11,
-    "v": 7,
-    "t": 2,
-    "h": 2,
-    "pp": 27,
-    "pm": 17,
-    "ep": 135,
-    "em": 119,
-    "p": 23
    },
    {
     "sija": 6,
@@ -112,14 +112,14 @@
    {
     "sija": 9,
     "joukkue": "Players Inn 1",
-    "o": 11,
+    "o": 12,
     "v": 5,
     "t": 4,
-    "h": 2,
-    "pp": 26,
-    "pm": 18,
-    "ep": 137,
-    "em": 115,
+    "h": 3,
+    "pp": 27,
+    "pm": 21,
+    "ep": 142,
+    "em": 127,
     "p": 19
    },
    {
@@ -150,42 +150,42 @@
    },
    {
     "sija": 12,
-    "joukkue": "Nekala Pool",
-    "o": 11,
-    "v": 2,
-    "t": 7,
-    "h": 2,
-    "pp": 22,
-    "pm": 22,
-    "ep": 120,
-    "em": 122,
-    "p": 13
+    "joukkue": "Pete Pool",
+    "o": 12,
+    "v": 4,
+    "t": 3,
+    "h": 5,
+    "pp": 24,
+    "pm": 24,
+    "ep": 134,
+    "em": 136,
+    "p": 15
    },
    {
     "sija": 13,
-    "joukkue": "Pete Pool",
-    "o": 11,
-    "v": 3,
-    "t": 3,
-    "h": 5,
-    "pp": 21,
-    "pm": 23,
-    "ep": 122,
-    "em": 131,
-    "p": 12
+    "joukkue": "Nekala Pool",
+    "o": 12,
+    "v": 2,
+    "t": 8,
+    "h": 2,
+    "pp": 24,
+    "pm": 24,
+    "ep": 130,
+    "em": 133,
+    "p": 14
    },
    {
     "sija": 14,
     "joukkue": "Pikku Pete Pool",
-    "o": 11,
+    "o": 12,
     "v": 2,
-    "t": 5,
+    "t": 6,
     "h": 4,
-    "pp": 20,
-    "pm": 24,
-    "ep": 119,
-    "em": 128,
-    "p": 11
+    "pp": 22,
+    "pm": 26,
+    "ep": 130,
+    "em": 138,
+    "p": 12
    },
    {
     "sija": 15,
@@ -255,14 +255,14 @@
    {
     "sija": 20,
     "joukkue": "Renny Breakers *",
-    "o": 11,
+    "o": 12,
     "v": 1,
     "t": 3,
-    "h": 7,
-    "pp": 13,
-    "pm": 31,
-    "ep": 96,
-    "em": 148,
+    "h": 8,
+    "pp": 14,
+    "pm": 34,
+    "ep": 102,
+    "em": 163,
     "p": 6
    },
    {
@@ -315,7 +315,7 @@
    "p": 33
   },
   {
-   "ranking": 22,
+   "ranking": 23,
    "nimi": "Eskola Arto",
    "o": 10,
    "v": 6,
@@ -325,7 +325,7 @@
    "p": 18
   },
   {
-   "ranking": 30,
+   "ranking": 31,
    "nimi": "Salmi Mikko",
    "o": 5,
    "v": 5,
@@ -335,7 +335,7 @@
    "p": 15
   },
   {
-   "ranking": 42,
+   "ranking": 44,
    "nimi": "Berglund John",
    "o": 10,
    "v": 5,
@@ -345,7 +345,7 @@
    "p": 15
   },
   {
-   "ranking": 156,
+   "ranking": 157,
    "nimi": "Mäkirinta Jussi",
    "o": 1,
    "v": 0,
