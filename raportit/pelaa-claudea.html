@@ -68,6 +68,20 @@ canvas { display: block; touch-action: none; border-radius: 14px; cursor: crossh
 .offer .big { display: block; margin: 6px 0 12px; font-family: var(--font-display); font-weight: 900; font-size: 44px; line-height: 1; color: var(--yellow); }
 .offer .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 @media (prefers-reduced-motion: reduce) { .mid .stake.bump { animation: none; } }
+.spinrow { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; }
+.cueface { position: relative; width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #fff 0 30%, #e8e8e0 60%, #b9b9ae 100%); box-shadow: inset -4px -6px 10px rgba(0, 0, 0, .25), 0 0 0 3px var(--line); touch-action: none; cursor: crosshair; }
+.cueface::before, .cueface::after { content: ''; position: absolute; background: rgba(0, 0, 0, .12); }
+.cueface::before { left: 50%; top: 10%; bottom: 10%; width: 1px; }
+.cueface::after { top: 50%; left: 10%; right: 10%; height: 1px; }
+.cueface .tip { position: absolute; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: #2a6fd6; box-shadow: 0 0 0 3px rgba(42, 111, 214, .35); pointer-events: none; }
+.spininfo { display: grid; gap: 4px; }
+.spininfo .lab { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.spininfo .val { font-size: 15px; font-weight: 600; line-height: 1.25; min-height: 2.5em; }
+.spininfo .el { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.spininfo .el input { height: 30px; accent-color: var(--cyan); }
+.spininfo .el b { color: var(--fg); min-width: 2.6em; text-align: right; }
+.spininfo .presets { display: flex; flex-wrap: wrap; gap: 4px; }
+.spininfo .presets .chip { min-height: 32px; padding: 2px 9px; font-size: 13px; }
 .hint { margin: 4px 0 0; font-size: 13px; color: var(--muted); text-align: center; min-height: 1.5em; }
 
 .ctrl { display: grid; gap: 8px; margin-top: 6px; }
@@ -132,18 +146,27 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
       <button class="chip" type="button" id="hMove" aria-pressed="true">Siirrä valkoista</button>
       <button class="chip" type="button" id="hAim" aria-pressed="false">Tähtää</button>
     </div>
-    <div class="chips" role="group" aria-label="Kierre">
-      <span class="lab">Kierre</span>
-      <button class="chip" type="button" data-spin="-0.8" aria-pressed="false">Veto</button>
-      <button class="chip" type="button" data-spin="0" aria-pressed="false">Stoppi</button>
-      <button class="chip" type="button" data-spin="0.3" aria-pressed="true">Normaali</button>
-      <button class="chip" type="button" data-spin="0.8" aria-pressed="false">Jatko</button>
-    </div>
     <div class="shootrow">
       <button class="fine" type="button" id="aimL" aria-label="Käännä tähtäystä vasemmalle">◀</button>
-      <label class="pw" for="pow">Voima <b id="powV">45</b><input type="range" id="pow" min="5" max="100" value="45"></label>
+      <label class="pw" for="pow">Voima <b id="powV">30</b><input type="range" id="pow" min="1" max="100" value="30"></label>
       <button class="fine" type="button" id="aimR" aria-label="Käännä tähtäystä oikealle">▶</button>
       <button class="shoot" type="button" id="shoot">Lyö</button>
+    </div>
+    <div class="spinrow">
+      <div class="cueface" id="cueface" role="slider" tabindex="0" aria-label="Osumapiste valkoisessa: nuolinäppäimet siirtävät" aria-valuetext="Keskelle"><span class="tip" id="tip"></span></div>
+      <div class="spininfo">
+        <span class="lab">Kierre · napauta osumapiste</span>
+        <span class="val" id="spinTxt">Keskelle</span>
+        <label class="el" for="elev">Kepin kulma <input type="range" id="elev" min="0" max="70" value="0"><b id="elevV">0°</b></label>
+        <div class="presets">
+          <button class="chip" type="button" data-pre="0,-0.85">Alapallo</button>
+          <button class="chip" type="button" data-pre="0,0.8">Jatko</button>
+          <button class="chip" type="button" data-pre="-0.75,0">Vasen</button>
+          <button class="chip" type="button" data-pre="0.75,0">Oikea</button>
+          <button class="chip" type="button" data-pre="0.8,0,60">Massé</button>
+          <button class="chip" type="button" data-pre="0,0,0">Nollaa</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -162,6 +185,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     <h2 id="ruH">Säännöt lyhyesti</h2>
     <ul>
       <li><b>Tähtää</b> raahaamalla sormea pöydällä. Valkoinen lyödään sormea kohti. Hienosäädä nuolilla. Kepin takaa -kuvassa tähtäys kääntyy vetämällä sivuttain.</li>
+      <li><b>Kierre:</b> napauta valkoisen kuvasta, mihin kohtaan keppi osuu. Alapallo vetää valkoisen takaisin, yläkierre jatkaa eteenpäin ja sivukierre muuttaa kimmoketta valleista. Kun nostat kepin kulmaa ja lyöt sivuun, valkoinen kaartaa (massé).</li>
       <li><b>Kuvakulma</b> vaihtuu pöydän kulman napista: 3D, kepin takaa tai ylhäältä.</li>
       <li><b>Lyö ensin pienintä numeroa.</b> Muut pallot saa pussittaa samalla lyönnillä.</li>
       <li>Kun pussitat pallon sääntöjen mukaan, <b>jatkat vuoroa</b>.</li>
@@ -178,7 +202,8 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
 {
   /* ---------- vakiot ---------- */
   const W = 500, H = 1000, R = 14, RAIL = 34;
-  const MAXV = 2700, FRIC = 430, ROLLK = 0.12, CUSH = 0.76, BALLE = 0.96, DT = 1 / 240;
+  // lyöntinopeus: vanha maksimi (2700) on nyt minimi, uusi maksimi on tuplasti kovempi. Kitkaa kevennetty.
+  const MINV = 2700, MAXV = 5400, FRIC = 280, ROLLK = 0.085, CUSH = 0.76, BALLE = 0.96, DT = 1 / 480, SIMCAP = 25 * 480;
   const HEAD = 750, FOOT = { x: 250, y: 250 }, RACE = 4;
   // pussien sieppauspisteet (x, y, säde) ja tekoälyn tähtäyspisteet (ax, ay)
   const POCKETS = [
@@ -222,7 +247,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   let level = 1; try { const l = localStorage.getItem('nekapool2:claude-taso'); if (l === '0' || l === '1' || l === '2') level = Number(l); } catch (e) { /* ei tallennusta */ }
 
   let balls = [], score = { u: 0, c: 0 }, turn = 'u', breaker = 'u', phase = 'aim';
-  let inHand = false, kitchen = false, isBreak = false, aim = -Math.PI / 2, spin = 0.3, scale = 1;
+  let inHand = false, kitchen = false, isBreak = false, aim = -Math.PI / 2, scale = 1;
   let sim = null, shotInfo = null, claudeAim = null, dragging = null, handMode = 'move', lastPX = 0, stake = 1, offered = false;
 
   function rackBalls() {
@@ -247,12 +272,19 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   function clone(b) { return b.map(o => ({ n: o.n, x: o.x, y: o.y, vx: o.vx, vy: o.vy, on: o.on })); }
 
   /* ---------- fysiikka ---------- */
-  function newSim(b, ang, power, sp) {
-    const c = b[0], v = power * MAXV;
-    c.vx = Math.cos(ang) * v; c.vy = Math.sin(ang) * v;
-    return { b, first: null, pots: [], spin: sp, spun: false, steps: 0 };
+  // side = sivukierre −1…1 (oikea +), elev = kepin kulma asteina (massé)
+  function newSim(b, ang, power, sp, side, elev) {
+    side = side || 0; elev = elev || 0;
+    const e = Math.sin(elev * Math.PI / 180);
+    let v = Math.max(MINV, Math.min(MAXV, power * MAXV)) * (1 - 0.35 * e);
+    // squirt: sivukierre kääntää valkoista hieman vastakkaiseen suuntaan
+    const a = ang - side * (0.012 + 0.03 * e);
+    const c = b[0];
+    c.vx = Math.cos(a) * v; c.vy = Math.sin(a) * v;
+    return { b, first: null, pots: [], spin: sp, spun: false, steps: 0, eng: side * (1 - 0.5 * e), curve: side * e * 4500 };
   }
-  function cushion(o) {
+  function cushion(o, st) {
+    const vx0 = o.vx, vy0 = o.vy, x0 = o.x, y0 = o.y;
     const nearX = o.x < 50 || o.x > W - 50, nearY = o.y < 50 || o.y > H - 50;
     const sideMouth = Math.abs(o.y - H / 2) < 31;
     const mouthLR = (nearX && nearY) || sideMouth, mouthTB = nearX && nearY;
@@ -260,6 +292,12 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     if (o.x > W - R && (!mouthLR || o.x > W + 20)) { if (mouthLR) { o.x = W + 20; o.vx = -Math.abs(o.vx) * 0.45; } else { o.x = 2 * (W - R) - o.x; o.vx = -o.vx * CUSH; } }
     if (o.y < R && (!mouthTB || o.y < -20)) { if (mouthTB) { o.y = -20; o.vy = Math.abs(o.vy) * 0.45; } else { o.y = 2 * R - o.y; o.vy = -o.vy * CUSH; } }
     if (o.y > H - R && (!mouthTB || o.y > H + 20)) { if (mouthTB) { o.y = H + 20; o.vy = -Math.abs(o.vy) * 0.45; } else { o.y = 2 * (H - R) - o.y; o.vy = -o.vy * CUSH; } }
+    // sivukierre valleissa: kimmoke kääntyy kierteen puolelle (kulkusuunnasta katsottuna)
+    if (st && o.n === 0 && st.eng) {
+      const s0 = Math.hypot(vx0, vy0) || 1, bx = Math.sign(vx0) !== Math.sign(o.vx) && o.x !== x0 && !(o.x < -19 || o.x > W + 19), by = Math.sign(vy0) !== Math.sign(o.vy) && o.y !== y0 && !(o.y < -19 || o.y > H + 19);
+      if (bx) { o.vy += st.eng * 0.45 * Math.abs(vx0) * (vx0 / s0); st.eng *= 0.5; }
+      if (by) { o.vx -= st.eng * 0.45 * Math.abs(vy0) * (vy0 / s0); st.eng *= 0.5; }
+    }
   }
   function pot(st, o) { o.on = false; o.vx = o.vy = 0; st.pots.push(o.n); }
   function step(st) {
@@ -269,8 +307,15 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
       if (!o.on || (o.vx === 0 && o.vy === 0)) continue;
       const s = Math.hypot(o.vx, o.vy), ns = s - (FRIC + ROLLK * s) * DT;
       if (ns < 4) { o.vx = o.vy = 0; } else { o.vx *= ns / s; o.vy *= ns / s; }
+      // massé: valkoinen kaartaa kierteen puolelle, kaarre hiipuu
+      if (o.n === 0 && st.curve) {
+        const sp = Math.hypot(o.vx, o.vy);
+        if (sp > 0) { const rx = -o.vy / sp, ry = o.vx / sp; o.vx += rx * st.curve * DT; o.vy += ry * st.curve * DT; }
+        st.curve *= 1 - 1.8 * DT; if (Math.abs(st.curve) < 5) st.curve = 0;
+      }
+      if (o.n === 0 && st.eng) st.eng *= 1 - 0.35 * DT;
       o.x += o.vx * DT; o.y += o.vy * DT;
-      cushion(o);
+      cushion(o, st);
       for (const p of POCKETS) if ((o.x - p.x) ** 2 + (o.y - p.y) ** 2 < p.r * p.r) { pot(st, o); break; }
       // pussin suulle pysähtynyt pallo putoaa
       if (o.on && o.vx === 0 && o.vy === 0 && (o.x < R - 1 || o.x > W - R + 1 || o.y < R - 1 || o.y > H - R + 1)) pot(st, o);
@@ -298,7 +343,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     }
   }
   const moving = st => st.b.some(o => o.on && (o.vx !== 0 || o.vy !== 0));
-  function runToEnd(st) { while (moving(st) && st.steps < 240 * 25) step(st); return st; }
+  function runToEnd(st) { while (moving(st) && st.steps < SIMCAP) step(st); return st; }
 
   /* ---------- säännöt ---------- */
   function judge(st, low0) {
@@ -449,10 +494,10 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   }
   function aimAt(o) { const c = cueBall(); aim = Math.atan2(o.y - c.y, o.x - c.x); }
 
-  function shoot(ang, power, sp) {
+  function shoot(ang, power, sp, side, elev) {
     shotInfo = { who: turn, low0: lowestOf(balls), brk: isBreak };
     inHand = false; kitchen = false; isBreak = false; claudeAim = null;
-    sim = newSim(balls, ang, power, sp);
+    sim = newSim(balls, ang, power, sp, side, elev);
     phase = 'moving'; setHint();
   }
   function afterShot() {
@@ -610,6 +655,8 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   $('hAim').addEventListener('click', () => { handMode = 'aim'; setHint(); });
 
   const pow = $('pow');
+  // liukusäädin 1–100 → nopeus MINV…MAXV (osuutena MAXV:stä)
+  const sliderPow = () => (MINV + (pow.value - 1) / 99 * (MAXV - MINV)) / MAXV;
   pow.addEventListener('input', () => { $('powV').textContent = pow.value; });
   function fineTurn(dir) { if (phase === 'aim' && turn === 'u') aim += dir * 0.0035; }
   let rep = null;
@@ -620,7 +667,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fineTurn(dir); } });
   });
   document.addEventListener('keydown', e => {
-    if (e.target === pow) return;
+    if (e.target === pow || e.target === $('elev') || e.target === $('cueface')) return;
     if (e.key === 'ArrowLeft') { fineTurn(e.shiftKey ? -4 : -1); e.preventDefault(); }
     if (e.key === 'ArrowRight') { fineTurn(e.shiftKey ? 4 : 1); e.preventDefault(); }
   });
@@ -628,12 +675,42 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     if (phase !== 'aim' || turn !== 'u') return;
     if (kitchen && cueBall().y < HEAD) return;
     try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) { /* ei värinää */ }
-    shoot(aim, pow.value / 100, spin);
+    shoot(aim, sliderPow(), spinFromHit(), hit.x, Number($('elev').value));
   });
-  document.querySelectorAll('[data-spin]').forEach(b => b.addEventListener('click', () => {
-    spin = Number(b.dataset.spin);
-    document.querySelectorAll('[data-spin]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  }));
+  /* osumapiste: hit.x = sivukierre (oikea +), hit.y = pystykierre (ylös + = jatko, alas − = alapallo) */
+  const hit = { x: 0, y: 0 };
+  const spinFromHit = () => hit.y >= 0 ? 0.1 + 0.7 * hit.y : 0.1 + 1.0 * hit.y;
+  function setHit(x, y, el) {
+    const L = Math.hypot(x, y); if (L > 0.85) { x *= 0.85 / L; y *= 0.85 / L; }
+    hit.x = x; hit.y = y;
+    $('tip').style.left = (50 + x * 50) + '%'; $('tip').style.top = (50 - y * 50) + '%';
+    if (el !== undefined) { $('elev').value = el; }
+    const ev = Number($('elev').value);
+    $('elevV').textContent = ev + '°';
+    const v = y < -0.2 ? (y < -0.6 ? 'Vahva alapallo' : 'Alapallo') : y > 0.25 ? (y > 0.6 ? 'Vahva jatko' : 'Yläkierre') : 'Keskelle';
+    const sd = x > 0.2 ? (x > 0.55 ? 'vahva oikea sivukierre' : 'oikea sivukierre') : x < -0.2 ? (x < -0.55 ? 'vahva vasen sivukierre' : 'vasen sivukierre') : '';
+    let t = sd ? v + ', ' + sd : v;
+    if (ev >= 25) t += Math.abs(x) > 0.2 ? '. Massé: kaartaa ' + (x > 0 ? 'oikealle' : 'vasemmalle') : '. Kepin kulma ' + ev + '°';
+    $('spinTxt').textContent = t; $('cueface').setAttribute('aria-valuetext', t);
+  }
+  (function () {
+    const f = $('cueface');
+    let on = false;
+    const at = e => { const r = f.getBoundingClientRect(); setHit(((e.clientX - r.left) / r.width - 0.5) * 2, -((e.clientY - r.top) / r.height - 0.5) * 2); };
+    f.addEventListener('pointerdown', e => { e.preventDefault(); on = true; try { f.setPointerCapture(e.pointerId); } catch (er) { /* ok */ } at(e); });
+    f.addEventListener('pointermove', e => { if (on) at(e); });
+    ['pointerup', 'pointercancel'].forEach(ev => f.addEventListener(ev, () => { on = false; }));
+    f.addEventListener('keydown', e => {
+      const d = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, 0.15], ArrowDown: [0, -0.15] }[e.key];
+      if (d) { e.preventDefault(); e.stopPropagation(); setHit(hit.x + d[0], hit.y + d[1]); }
+    });
+    $('elev').addEventListener('input', () => setHit(hit.x, hit.y));
+    document.querySelectorAll('[data-pre]').forEach(b => b.addEventListener('click', () => {
+      const v = b.dataset.pre.split(',').map(Number);
+      setHit(v[0], v[1], v.length > 2 ? v[2] : undefined);
+    }));
+    setHit(0, 0);
+  })();
   function setLevel(l) {
     level = l;
     document.querySelectorAll('[data-lvl]').forEach(x => x.setAttribute('aria-pressed', String(Number(x.dataset.lvl) === l)));
@@ -886,8 +963,10 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
         g3.dirLine.visible = true;
       }
       const power = showU ? pow.value / 100 : claudeAim.power;
-      g3.cue.position.set(X(c.x), R, Z(c.y));
+      const hx = showU ? hit.x : 0, hy = showU ? hit.y : 0, el = showU ? Number($('elev').value) * Math.PI / 180 : 0;
+      g3.cue.position.set(X(c.x) - Math.sin(aim) * hx * R * 0.6, R + hy * R * 0.6, Z(c.y) + Math.cos(aim) * hx * R * 0.6);
       g3.cue.rotation.set(0, Math.PI - aim, 0);
+      g3.tilt.rotation.z = 0.075 + el;
       g3.tilt.position.x = R + 3 + power * 46;
     }
     const tgt = balls.find(o => o.on && o.n === lowestOf(balls));
@@ -1034,8 +1113,8 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   }
   function frame() {
     if (phase === 'moving' && sim) {
-      for (let i = 0; i < 4; i++) step(sim);
-      if (!moving(sim) || sim.steps > 240 * 25) { balls.forEach(o => { o.vx = o.vy = 0; }); afterShot(); }
+      for (let i = 0; i < 8; i++) step(sim);
+      if (!moving(sim) || sim.steps > SIMCAP) { balls.forEach(o => { o.vx = o.vy = 0; }); afterShot(); }
     }
     draw();
     requestAnimationFrame(frame);
@@ -1048,7 +1127,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   bindPointer(G3 ? g3.r.domElement : cv);
   resize(); setLevel(level); newMatch(); requestAnimationFrame(frame);
   // testejä varten
-  window.__peli = { ai: { decide, scoreShot, potShots, LEVELS }, get balls() { return balls; }, get phase() { return phase; }, get turn() { return turn; }, get score() { return score; }, get inHand() { return inHand; }, get aim() { return aim; }, set aim(a) { aim = a; }, get g3() { return G3; }, get stake() { return stake; }, _left(n) { balls.forEach(o => { if (o.n > 0 && o.n < 10 - n) o.on = false; }); }, setView, _hand() { turn = 'u'; phase = 'aim'; inHand = true; kitchen = false; isBreak = false; handMode = 'move'; setHint(); }, get cue() { return balls[0]; } };
+  window.__peli = { ai: { decide, scoreShot, potShots, LEVELS, newSim, runToEnd, step }, get balls() { return balls; }, get phase() { return phase; }, get turn() { return turn; }, get score() { return score; }, get inHand() { return inHand; }, get aim() { return aim; }, set aim(a) { aim = a; }, get g3() { return G3; }, get stake() { return stake; }, _left(n) { balls.forEach(o => { if (o.n > 0 && o.n < 10 - n) o.on = false; }); }, setView, _hand() { turn = 'u'; phase = 'aim'; inHand = true; kitchen = false; isBreak = false; handMode = 'move'; setHint(); }, get cue() { return balls[0]; } };
 }
 </script>
 </body>
