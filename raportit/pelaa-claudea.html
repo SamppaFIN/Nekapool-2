@@ -168,7 +168,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
       <li><b>Ysi pussiin</b> sääntöjen mukaan voittaa räkin, vaikka heti aloituksesta.</li>
       <li><b>Virhe</b> (väärä pallo ensin, ei osumaa tai valkoinen pussiin) antaa vastustajalle <b>pallon käteen</b>. Valitse <b>Siirrä valkoista</b> ja vedä valkoinen minne vain, sitten <b>Tähtää</b>. Aloituksessa valkoinen asetetaan lähtöviivan taakse samalla tavalla.</li>
       <li>Aloitusvuoro vaihtuu joka räkissä. Neljä räkkiä voittaa ottelun.</li>
-      <li><b>Tuplaus:</b> Claude kysyy usein, tuplataanko panos. Jos suostut, panos tuplaantuu. Jos kieltäydyt, räkki menee Claudelle. Ottelun voittaja saa panoksen verran pisteitä.</li>
+      <li><b>Tuplaus:</b> kun pöydällä on enää vähän palloja, Claude kysyy usein, tuplataanko panos. Jos suostut, panos tuplaantuu. Jos kieltäydyt, räkki menee Claudelle. Ottelun voittaja saa panoksen verran pisteitä.</li>
     </ul>
   </section>
 </div>
@@ -205,7 +205,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     crack: ['Räkki minulle.', 'Ysi pussiin. Kiitos pelistä tähän asti.', 'Se oli laskettavissa.'],
     urack: ['Räkki sinulle. Hyvin pelattu.', 'Myönnän: tuo oli hyvä räkki.', 'Ysi pussiin. Kirjaan tappion ylös.'],
     cwin: ['Ottelu minulle. Hyvä peli, kättely.', 'Voitin. Mutta pöytäkirjan pidät sinä.'],
-    offer: ['Tuplataanko panos?', 'Tämä räkki näyttää hyvältä minulle. Tuplataanko?', 'Laskin todennäköisyydet. Tuplataanko panos?', 'Uskallatko? Tuplataan.', 'Tunnen kangaskitkan tänään. Tuplataanko?'],
+    offer: ['Enää muutama pallo. Tuplataanko panos?', 'Loppu häämöttää. Tuplataanko?', 'Laskin todennäköisyydet. Tuplataanko panos?', 'Uskallatko? Tuplataan.', 'Tunnen kangaskitkan tänään. Tuplataanko?'],
     offerBluff: ['Ihan vain huvikseni: tuplataanko?', 'En kerro, miksi. Tuplataanko?', 'Pokerinaama päällä. Tuplataanko panos?'],
     accept: ['Rohkea valinta.', 'Hyvä. Nyt pelataan isommasta.', 'Sitä toivoinkin.', 'Kirjaan panoksen ylös.'],
     decline: ['Viisas ratkaisu. Räkki minulle.', 'Pelkuri. Mutta viisas pelkuri.', 'Kiitos räkistä.'],
@@ -500,13 +500,16 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     const el = $('stake'); el.textContent = 'Panos ×' + stake;
     if (bump) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
   }
-  // Claude kysyy usein tuplausta: hyvässä asemassa herkästi, välillä bluffina
+  // Claude kysyy tuplausta loppupelissä, kun pöydällä on enää vähän palloja (enintään 3):
+  // hyvässä asemassa lähes aina, muuten välillä bluffina
+  const LOPPU = 3;
   function wantsDouble() {
     if (offered || isBreak || stake >= 64) return null;
+    const left = balls.filter(o => o.on && o.n > 0).length;
+    if (left > LOPPU) return null;
     const c = cueBall(), q = inHand ? 0.8 : bestQ(balls, c.x, c.y, lowestOf(balls));
-    const lead = score.c - score.u;
-    if (q > 0.45 && Math.random() < 0.6 + lead * 0.05) return 'offer';
-    if (Math.random() < 0.22) return 'offerBluff';
+    if (q > 0.4 && Math.random() < 0.85) return 'offer';
+    if (Math.random() < 0.4) return 'offerBluff';
     return null;
   }
   function offerDouble(kind) {
@@ -1045,7 +1048,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   bindPointer(G3 ? g3.r.domElement : cv);
   resize(); setLevel(level); newMatch(); requestAnimationFrame(frame);
   // testejä varten
-  window.__peli = { ai: { decide, scoreShot, potShots, LEVELS }, get balls() { return balls; }, get phase() { return phase; }, get turn() { return turn; }, get score() { return score; }, get inHand() { return inHand; }, get aim() { return aim; }, set aim(a) { aim = a; }, get g3() { return G3; }, get stake() { return stake; }, setView, _hand() { turn = 'u'; phase = 'aim'; inHand = true; kitchen = false; isBreak = false; handMode = 'move'; setHint(); }, get cue() { return balls[0]; } };
+  window.__peli = { ai: { decide, scoreShot, potShots, LEVELS }, get balls() { return balls; }, get phase() { return phase; }, get turn() { return turn; }, get score() { return score; }, get inHand() { return inHand; }, get aim() { return aim; }, set aim(a) { aim = a; }, get g3() { return G3; }, get stake() { return stake; }, _left(n) { balls.forEach(o => { if (o.n > 0 && o.n < 10 - n) o.on = false; }); }, setView, _hand() { turn = 'u'; phase = 'aim'; inHand = true; kitchen = false; isBreak = false; handMode = 'move'; setHint(); }, get cue() { return balls[0]; } };
 }
 </script>
 </body>
