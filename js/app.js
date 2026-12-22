@@ -99,18 +99,30 @@
   var LS_KIRJAAJA = 'nekapool2:kirjaaja';
   var AKTIIVINEN_MS = 16 * 3600 * 1000; // julkaistu ottelu näkyy 16 h
 
-  /* Oma pelijärjestys: Arto aloittaa, Toni päättää, muut väliin (arvonnassa sekoitettuina). */
-  var ENSIN = 'arto', VIIMEKSI = 'toni';
+  /* Oma pelijärjestys: Toni, Arto, Sami, John. Arvonta sekoittaa vain vastustajat. */
+  var OMA_JARJESTYS = ['toni', 'arto', 'sami', 'john'];
+  var JARJ_AVAIN = OMA_JARJESTYS.join(',');
   function onNimi(n, x) { return String(n || '').trim().toLowerCase().split(' ')[0] === x; }
-  function omaJarjestys(lista, sekoita) {
-    var eka = lista.filter(function (n) { return onNimi(n, ENSIN); }).slice(0, 1);
-    var vika = lista.filter(function (n) { return onNimi(n, VIIMEKSI); }).slice(0, 1);
-    var muut = lista.filter(function (n) { return eka.indexOf(n) < 0 && vika.indexOf(n) < 0; });
-    if (sekoita) muut = shuffle(muut);
-    // tyhjät paikat jäävät keskelle, jotta Toni pysyy viimeisenä
-    var tyhjat = muut.filter(function (n) { return !n; });
-    muut = muut.filter(function (n) { return n; }).concat(tyhjat);
-    return eka.concat(muut, vika);
+  function isoAlku(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
+  function omatJarjestyksessa() {
+    var kaikki = omatEtunimet();
+    var omat = OMA_JARJESTYS.map(function (x) {
+      return kaikki.filter(function (n) { return onNimi(n, x); })[0] || isoAlku(x);
+    });
+    kaikki.forEach(function (n) { if (omat.length < PELEJA && omat.indexOf(n) < 0) omat.push(n); });
+    return omat.slice(0, PELEJA);
+  }
+  /* täytetyt nimet sekoitetaan, tyhjät paikat jäävät loppuun */
+  function sekoitaTaytetyt(lista) {
+    var t = shuffle(lista.filter(function (n) { return n; }));
+    while (t.length < lista.length) t.push('');
+    return t;
+  }
+  /* onko oma joukkue kotipuolella */
+  function omaKotona(s) {
+    if (s.koti === ME) return true;
+    if (s.vieras === ME) return false;
+    return s.pelit.some(function (g) { return OMA_JARJESTYS.some(function (x) { return onNimi(g.k, x); }); });
   }
 
   var live = null;
@@ -142,13 +154,13 @@
     var o = seuraavaOttelu();
     var koti = o ? o.koti : ME;
     var vieras = o ? o.vieras : 'Vastustaja';
-    var omat = omaJarjestys(omatEtunimet().slice(0, PELEJA), false);
+    var omat = omatJarjestyksessa();
     var pelit = [];
     for (var i = 0; i < PELEJA; i++) {
       var oma = omat[i] || '';
       pelit.push({ k: koti === ME ? oma : '', v: koti === ME ? '' : oma, h: '', p: false });
     }
-    return { v: 2, ts: 0, id: '', vaihe: 'kokoonpano', pvm: o ? o.pvm : today(), koti: koti, vieras: vieras, race: 4, arvottu: false, pelit: pelit };
+    return { v: 2, ts: 0, id: '', vaihe: 'kokoonpano', pvm: o ? o.pvm : today(), koti: koti, vieras: vieras, race: 4, arvottu: false, pelit: pelit, jarj: JARJ_AVAIN };
   }
 
   /* Muilta tullut tila on ulkopuolista dataa: siivotaan ennen käyttöä. */
@@ -171,7 +183,7 @@
       vaihe: s.vaihe === 'kaynnissa' || s.vaihe === 'paattynyt' ? s.vaihe : 'kokoonpano',
       pvm: /^\d{4}-\d\d-\d\d$/.test(s.pvm) ? s.pvm : today(),
       koti: str(s.koti, 60) || 'Kotijoukkue', vieras: str(s.vieras, 60) || 'Vierasjoukkue',
-      race: race, arvottu: !!s.arvottu, pelit: pelit, kirjaaja: str(s.kirjaaja, 16)
+      race: race, arvottu: !!s.arvottu, pelit: pelit, kirjaaja: str(s.kirjaaja, 16), jarj: str(s.jarj, 60)
     };
   }
   function kopio(s) { return JSON.parse(JSON.stringify(s)); }
@@ -593,12 +605,12 @@
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var kotiN = draft.pelit.map(function (g) { return g.k; });
     var vierasN = draft.pelit.map(function (g) { return g.v; });
-    var omaKoti = draft.koti === ME || (draft.vieras !== ME && kotiN.some(function (n) { return onNimi(n, ENSIN) || onNimi(n, VIIMEKSI); }));
+    var omaKoti = omaKotona(draft);
     var kierros = 0, kierroksia = reduce ? 1 : 10;
     (function pyorita() {
-      // omat pelaajat: Arto ensin ja Toni viimeisenä, vastustajat täysin sattumanvaraisesti
-      var k = omaKoti ? omaJarjestys(kotiN, true) : shuffle(kotiN);
-      var v = omaKoti ? shuffle(vierasN) : omaJarjestys(vierasN, true);
+      // omat pelaajat pysyvät paikallaan, vain täytetyt vastustajat arvotaan
+      var k = omaKoti ? kotiN : sekoitaTaytetyt(kotiN);
+      var v = omaKoti ? sekoitaTaytetyt(vierasN) : vierasN;
       draft.pelit = k.map(function (n, i) { return { k: n, v: v[i], h: '', p: false }; });
       render(false);
       if (++kierros < kierroksia) { setTimeout(pyorita, 90); return; }
@@ -648,6 +660,13 @@
     var seur = seuraavaOttelu();
     // vanha luonnos (mennyt ottelu) vaihtuu seuraavaan otteluun
     if (!draft || draft.pvm < today() || (seur && draft.pvm < seur.pvm)) draft = uusiTila();
+    else if (draft.vaihe === 'kokoonpano' && draft.jarj !== JARJ_AVAIN) {
+      // vanhalla säännöllä tehty luonnos: omat nimet uuteen järjestykseen, vastustajat säilyvät
+      var omat = omatJarjestyksessa(), kotona = omaKotona(draft);
+      draft.pelit.forEach(function (g, i) { if (kotona) g.k = omat[i] || ''; else g.v = omat[i] || ''; });
+      draft.jarj = JARJ_AVAIN;
+      lsSet(LS_LUONNOS, draft);
+    }
     valitseNakyma();
     render(false);
 
