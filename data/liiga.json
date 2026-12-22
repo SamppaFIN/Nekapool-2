@@ -1,12 +1,25 @@
 {
- "paivitetty": "2026-12-21T21:05:49+00:00",
+ "paivitetty": "2026-12-22T21:10:21+00:00",
  "joukkue": "Nekapool 2",
  "sarja": "3divari2026",
  "sarjataulukko": {
-  "otsikko": "3. divisioonan  sarjataulukko 21.12.2026",
+  "otsikko": "3. divisioonan  sarjataulukko 22.12.2026",
   "rivit": [
    {
     "sija": 1,
+    "joukkue": "Nekapool 2",
+    "o": 13,
+    "v": 9,
+    "t": 4,
+    "h": 0,
+    "pp": 41,
+    "pm": 11,
+    "ep": 187,
+    "em": 92,
+    "p": 31
+   },
+   {
+    "sija": 2,
     "joukkue": "Pub Kivitasku 3",
     "o": 12,
     "v": 9,
@@ -16,19 +29,6 @@
     "pm": 14,
     "ep": 157,
     "em": 98,
-    "p": 28
-   },
-   {
-    "sija": 2,
-    "joukkue": "Nekapool 2",
-    "o": 12,
-    "v": 8,
-    "t": 4,
-    "h": 0,
-    "pp": 38,
-    "pm": 10,
-    "ep": 174,
-    "em": 84,
     "p": 28
    },
    {
@@ -85,6 +85,19 @@
    },
    {
     "sija": 7,
+    "joukkue": "ByP Backyard Pool",
+    "o": 13,
+    "v": 6,
+    "t": 6,
+    "h": 1,
+    "pp": 30,
+    "pm": 22,
+    "ep": 156,
+    "em": 142,
+    "p": 24
+   },
+   {
+    "sija": 8,
     "joukkue": "Pool Room Poolers",
     "o": 12,
     "v": 7,
@@ -95,19 +108,6 @@
     "ep": 148,
     "em": 126,
     "p": 23
-   },
-   {
-    "sija": 8,
-    "joukkue": "ByP Backyard Pool",
-    "o": 12,
-    "v": 5,
-    "t": 6,
-    "h": 1,
-    "pp": 27,
-    "pm": 21,
-    "ep": 143,
-    "em": 130,
-    "p": 21
    },
    {
     "sija": 9,
@@ -177,14 +177,14 @@
    {
     "sija": 14,
     "joukkue": "Pikku Pete Pool",
-    "o": 12,
+    "o": 13,
     "v": 2,
     "t": 6,
-    "h": 4,
-    "pp": 22,
-    "pm": 26,
-    "ep": 130,
-    "em": 138,
+    "h": 5,
+    "pp": 23,
+    "pm": 29,
+    "ep": 142,
+    "em": 151,
     "p": 12
    },
    {
@@ -268,14 +268,14 @@
    {
     "sija": 21,
     "joukkue": "Mestarin Ysi",
-    "o": 12,
+    "o": 13,
     "v": 0,
     "t": 5,
-    "h": 7,
-    "pp": 15,
-    "pm": 33,
-    "ep": 114,
-    "em": 165,
+    "h": 8,
+    "pp": 16,
+    "pm": 36,
+    "ep": 122,
+    "em": 178,
     "p": 5
    },
    {
@@ -295,34 +295,34 @@
  },
  "pelaajat": [
   {
-   "ranking": 2,
+   "ranking": 1,
    "nimi": "Karppanen Toni",
-   "o": 11,
-   "v": 11,
+   "o": 12,
+   "v": 12,
    "h": 0,
-   "ep": 44,
-   "em": 12,
-   "p": 33
+   "ep": 48,
+   "em": 13,
+   "p": 36
   },
   {
-   "ranking": 3,
+   "ranking": 2,
    "nimi": "Räisänen Sami",
-   "o": 11,
-   "v": 11,
+   "o": 12,
+   "v": 12,
    "h": 0,
-   "ep": 44,
-   "em": 15,
-   "p": 33
+   "ep": 48,
+   "em": 18,
+   "p": 36
   },
   {
-   "ranking": 25,
+   "ranking": 14,
    "nimi": "Eskola Arto",
-   "o": 10,
-   "v": 6,
+   "o": 11,
+   "v": 7,
    "h": 4,
-   "ep": 34,
+   "ep": 38,
    "em": 18,
-   "p": 18
+   "p": 21
   },
   {
    "ranking": 32,
@@ -335,13 +335,13 @@
    "p": 15
   },
   {
-   "ranking": 46,
+   "ranking": 51,
    "nimi": "Berglund John",
-   "o": 10,
+   "o": 11,
    "v": 5,
-   "h": 5,
-   "ep": 29,
-   "em": 28,
+   "h": 6,
+   "ep": 30,
+   "em": 32,
    "p": 15
   },
   {
@@ -936,9 +936,49 @@
    "pvm": "2026-12-22",
    "koti": "Nekapool 2",
    "vieras": "Mestarin Ysi",
-   "pelit": null,
-   "erat": null,
-   "linkki": null
+   "pelit": [
+    3,
+    1
+   ],
+   "erat": [
+    13,
+    8
+   ],
+   "linkki": "https://www.pirkanmaanpool.fi/cgi-bin/sarjapeli.cgi?sarja=3divari2026&lohko=&koti=Nekapool+2&vieras=Mestarin+Ysi",
+   "pelit_erittely": [
+    {
+     "koti": "Karppanen Toni",
+     "vieras": "Kannisto Jyrki",
+     "tulos": [
+      4,
+      1
+     ]
+    },
+    {
+     "koti": "Eskola Arto",
+     "vieras": "Tiikkaja Tomi",
+     "tulos": [
+      4,
+      0
+     ]
+    },
+    {
+     "koti": "Räisänen Sami",
+     "vieras": "Jokela Marko",
+     "tulos": [
+      4,
+      3
+     ]
+    },
+    {
+     "koti": "Berglund John",
+     "vieras": "Jaakkola Eko",
+     "tulos": [
+      1,
+      4
+     ]
+    }
+   ]
   },
   {
    "pvm": "2026-12-30",
