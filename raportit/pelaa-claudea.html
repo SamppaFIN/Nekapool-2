@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pelaa Claudea vastaan</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nekapool 2">
+<meta property="og:title" content="Pelaa Claudea vastaan">
+<meta property="og:description" content="9-pallo Claudea vastaan, race to 4. Claude laskee kulmat, sinä lyöt. Nekapool 2:n peli.">
+<meta property="og:image" content="https://samppafin.github.io/Nekapool-2/img/nekapool2-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+<style>
+/* Pelisivu: tumma ottelujuliste kuten raporteissa. Pystysuora pöytä täyttää ruudun,
+   tulostaulu ja Clauden puhekupla yläpuolella, lyöntiohjaimet alla peukalon ulottuvilla. */
+:root {
+  --bg: #12161d; --panel: #1b212b; --panel-2: #232a36; --line: #2f3745;
+  --fg: #f2f4f8; --muted: #a8b3c3;
+  --orange: #ff5a1f; --cyan: #19c3d1; --yellow: #ffd23f; --pink: #e5338b;
+  --on: #0b0d11;
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 var(--font-body); }
+body { padding: 0 12px calc(24px + env(safe-area-inset-bottom, 0px)); overflow-x: clip; }
+.wrap { max-width: 560px; margin: 0 auto; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: calc(8px + env(safe-area-inset-top, 0px)) 0 4px; }
+.back { white-space: nowrap; color: var(--yellow); text-decoration: none; font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; border: 2px solid var(--yellow); border-radius: 6px; padding: 7px 10px; }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(22px, 6vw, 34px); line-height: 1; text-transform: uppercase; text-align: right; }
+h1 span { color: var(--cyan); }
+
+.board { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; margin-top: 6px; }
+.sc { display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: var(--panel); border-bottom: 4px solid transparent; transition: background .2s; }
+.sc.you { justify-content: space-between; }
+.sc.cl { justify-content: space-between; }
+.sc .nm { font-family: var(--font-display); font-weight: 800; font-size: 22px; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc b { font-family: var(--font-display); font-weight: 900; font-size: 38px; line-height: 1; font-variant-numeric: tabular-nums; }
+.sc.you.on { background: var(--orange); color: var(--on); }
+.sc.cl.on { background: var(--cyan); color: var(--on); }
+.mid { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 10px; background: var(--panel-2); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: center; line-height: 1.3; }
+
+.bubble { position: relative; margin: 8px 0 0; padding: 6px 12px; background: var(--panel-2); border-left: 4px solid var(--cyan); font-size: 15px; min-height: 2.6em; line-height: 1.3; }
+.bubble b { color: var(--cyan); }
+
+.tablewrap { position: relative; margin: 8px auto 0; width: fit-content; }
+canvas { display: block; touch-action: none; border-radius: 14px; cursor: crosshair; }
+.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; background: rgba(11, 13, 17, .78); border-radius: 14px; }
+.overlay p { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: 40px; line-height: 1; text-transform: uppercase; }
+.overlay p small { display: block; margin-top: 8px; font-family: var(--font-body); font-weight: 500; font-size: 16px; text-transform: none; color: var(--muted); }
+.hint { margin: 4px 0 0; font-size: 13px; color: var(--muted); text-align: center; min-height: 1.5em; }
+
+.ctrl { display: grid; gap: 8px; margin-top: 6px; }
+.pwr { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.pwr label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); min-width: 7.5em; }
+.pwr label b { color: var(--fg); font-size: 16px; }
+input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); background: transparent; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips .lab { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.chip { min-height: 36px; padding: 4px 11px; border: 2px solid var(--line); background: var(--panel); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.chip[aria-pressed=true] { border-color: var(--yellow); background: var(--yellow); color: var(--on); }
+.shootrow { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px minmax(0, 1.1fr); gap: 8px; align-items: center; }
+.shootrow .pw { display: flex; flex-direction: column; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.shootrow .pw input { height: 32px; }
+.fine { min-height: 48px; border: 2px solid var(--line); background: var(--panel); font-size: 20px; cursor: pointer; border-radius: 8px; }
+.shoot { min-height: 52px; border: 0; border-radius: 8px; background: var(--orange); color: var(--on); font-family: var(--font-display); font-weight: 900; font-size: 30px; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; box-shadow: 4px 4px 0 var(--yellow); }
+.shoot:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--yellow); }
+.shoot:disabled, .fine:disabled { opacity: .4; cursor: default; box-shadow: none; transform: none; }
+.btn { min-height: 44px; padding: 10px 16px; border: 2px solid var(--yellow); background: var(--panel-2); font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border-radius: 6px; }
+.btn.hot { background: var(--yellow); color: var(--on); }
+
+.opts { display: grid; gap: 10px; margin-top: 18px; padding: 14px; background: var(--panel); }
+.stats { margin: 0; font-size: 14px; color: var(--muted); }
+.stats b { color: var(--fg); }
+.rules { margin-top: 18px; }
+.rules h2 { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: 28px; text-transform: uppercase; }
+.rules ul { margin: 8px 0 0; padding-left: 1.2em; color: var(--muted); font-size: 15px; }
+.rules li { margin: 4px 0; }
+.rules li b { color: var(--fg); }
+@media (prefers-reduced-motion: reduce) { .sc { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="../">← Nekapool 2</a>
+    <h1>Pelaa <span>Claudea</span> vastaan</h1>
+  </header>
+
+  <section class="board" aria-label="Tilanne">
+    <div class="sc you" id="scYou"><span class="nm" id="nmYou">Sinä</span><b id="ptYou">0</b></div>
+    <div class="mid"><span>9-pallo</span><span id="raceTxt">Race to 4</span></div>
+    <div class="sc cl" id="scCl"><b id="ptCl">0</b><span class="nm">Claude</span></div>
+  </section>
+  <p class="bubble" id="bubble" aria-live="polite"><b>Claude:</b> <span id="say">Tervetuloa pöytään. Sinä aloitat.</span></p>
+
+  <div class="tablewrap" id="tw">
+    <canvas id="tbl" aria-label="Biljardipöytä. Raahaa pöydällä tähdätäksesi." role="img"></canvas>
+    <div class="overlay" id="ov" hidden><p id="ovText"></p><button class="btn hot" type="button" id="ovBtn">Seuraava räkki</button></div>
+  </div>
+  <p class="hint" id="hint" aria-live="polite"></p>
+
+  <div class="ctrl">
+    <div class="chips" role="group" aria-label="Kierre">
+      <span class="lab">Kierre</span>
+      <button class="chip" type="button" data-spin="-0.8" aria-pressed="false">Veto</button>
+      <button class="chip" type="button" data-spin="0" aria-pressed="false">Stoppi</button>
+      <button class="chip" type="button" data-spin="0.3" aria-pressed="true">Normaali</button>
+      <button class="chip" type="button" data-spin="0.8" aria-pressed="false">Jatko</button>
+    </div>
+    <div class="shootrow">
+      <button class="fine" type="button" id="aimL" aria-label="Käännä tähtäystä vasemmalle">◀</button>
+      <label class="pw" for="pow">Voima <b id="powV">45</b><input type="range" id="pow" min="5" max="100" value="45"></label>
+      <button class="fine" type="button" id="aimR" aria-label="Käännä tähtäystä oikealle">▶</button>
+      <button class="shoot" type="button" id="shoot">Lyö</button>
+    </div>
+  </div>
+
+  <section class="opts" aria-label="Asetukset">
+    <div class="chips" role="group" aria-label="Clauden taso">
+      <span class="lab">Clauden taso</span>
+      <button class="chip" type="button" data-lvl="0" aria-pressed="false">Helppo</button>
+      <button class="chip" type="button" data-lvl="1" aria-pressed="true">Normaali</button>
+      <button class="chip" type="button" data-lvl="2" aria-pressed="false">Kova</button>
+    </div>
+    <div class="chips"><button class="btn" type="button" id="newBtn">Uusi ottelu</button></div>
+    <p class="stats" id="stats"></p>
+  </section>
+
+  <section class="rules" aria-labelledby="ruH">
+    <h2 id="ruH">Säännöt lyhyesti</h2>
+    <ul>
+      <li><b>Tähtää</b> raahaamalla sormea pöydällä. Valkoinen lyödään sormea kohti. Hienosäädä nuolilla.</li>
+      <li><b>Lyö ensin pienintä numeroa.</b> Muut pallot saa pussittaa samalla lyönnillä.</li>
+      <li>Kun pussitat pallon sääntöjen mukaan, <b>jatkat vuoroa</b>.</li>
+      <li><b>Ysi pussiin</b> sääntöjen mukaan voittaa räkin, vaikka heti aloituksesta.</li>
+      <li><b>Virhe</b> (väärä pallo ensin, ei osumaa tai valkoinen pussiin) antaa vastustajalle <b>pallon käteen</b>. Silloin valkoista voi raahata minne vain. Aloituksessa valkoinen on lähtöviivan takana.</li>
+      <li>Aloitusvuoro vaihtuu joka räkissä. Neljä räkkiä voittaa ottelun.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+{
+  /* ---------- vakiot ---------- */
+  const W = 500, H = 1000, R = 14, RAIL = 34;
+  const MAXV = 2700, FRIC = 430, ROLLK = 0.12, CUSH = 0.76, BALLE = 0.96, DT = 1 / 240;
+  const HEAD = 750, FOOT = { x: 250, y: 250 }, RACE = 4;
+  // pussien sieppauspisteet (x, y, säde) ja tekoälyn tähtäyspisteet (ax, ay)
+  const POCKETS = [
+    { x: -7, y: -7, r: 31, ax: 7, ay: 7 }, { x: W + 7, y: -7, r: 31, ax: W - 7, ay: 7 },
+    { x: -17, y: H / 2, r: 27, ax: -2, ay: H / 2 }, { x: W + 17, y: H / 2, r: 27, ax: W + 2, ay: H / 2 },
+    { x: -7, y: H + 7, r: 31, ax: 7, ay: H - 7 }, { x: W + 7, y: H + 7, r: 31, ax: W - 7, ay: H - 7 }
+  ];
+  const COLORS = ['#f7f7f2', '#f5c518', '#1f4fd1', '#d8262b', '#5b2a86', '#f06a1d', '#11804a', '#7a1f1f', '#111', '#f5c518'];
+  const NAMES = { arto: 'Arto', toni: 'Toni', sami: 'Sami', mikko: 'Mikko', john: 'John' };
+  // Clauden taso: tähtäysvirhe asteina ja voiman virhe
+  const LEVELS = [{ aim: 0.9, pow: 0.06, pick: 0.3 }, { aim: 0.25, pow: 0.03, pick: 0.05 }, { aim: 0.07, pow: 0.015, pick: 0 }];
+
+  const LINES = {
+    think: ['Lasketaan kulmat…', 'Hetki, integroin kitkaa.', 'Geometriaa, pelkkää geometriaa.', 'Mietin. Tämä ei ole viivyttelyä, tämä on laskentaa.', 'Katsotaan, mihin valkoinen jää.'],
+    pot: ['Pussiin.', 'Fysiikka toimii.', 'Meni kuten laskin.', 'Tämä menee raporttiin.', 'Puhdas osuma. Ei edes piikkiä.'],
+    miss: ['Osui piikkiin. Nyt ymmärrän Samia.', 'Laskuvirhe. Pyöristin väärään suuntaan.', 'Kangas on tänään nopea.', 'Ohi. Tätä ei sitten raportoida.', 'Hmm. Ehkä tarvitsen toisen aivosolun.'],
+    safe: ['Pelaan varman päälle.', 'Ei suoraa paikkaa. Laitan sinut ahtaalle.', 'Taktinen lyönti. Onnea.'],
+    cfoul: ['Virhe. Pallo kädessä, ole hyvä.', 'Valkoinen karkasi. Ei kuulunut suunnitelmaan.', 'Oho. Se ei ollut laskelmissa.'],
+    upot: ['Hieno pallo.', 'Ei huono, ihmiseksi.', 'Tuo oli puhdas.', 'Nyt pelataan tosissaan.', 'Kirjaan tuon muistiin.'],
+    umiss: ['Ohi meni. Minun vuoroni.', 'Kiitos tilaisuudesta.', 'Lähellä oli. Ei riittävän lähellä.'],
+    ufoul: ['Virhe! Pallo kädessä minulle.', 'Väärä pallo ensin. Kiitos.', 'Valkoinen pussiin. Tiedät mitä se tarkoittaa.'],
+    cbreak: ['Minun aloitukseni. Pidä sormet poissa pöydältä.', 'Aloitan. Täysi voima, nolla tunteita.'],
+    ubreak: ['Sinun aloituksesi. Näytä, mitä Nekapool osaa.', 'Aloita. Ykkönen on kärjessä.'],
+    crack: ['Räkki minulle.', 'Ysi pussiin. Kiitos pelistä tähän asti.', 'Se oli laskettavissa.'],
+    urack: ['Räkki sinulle. Hyvin pelattu.', 'Myönnän: tuo oli hyvä räkki.', 'Ysi pussiin. Kirjaan tappion ylös.'],
+    cwin: ['Ottelu minulle. Hyvä peli, kättely.', 'Voitin. Mutta pöytäkirjan pidät sinä.'],
+    uwin: ['Voitit ottelun. Onnittelut, tämä menee Nekapoolin raporttiin!', 'Hävisin ihmiselle. Pyydän uusintaa.']
+  };
+
+  /* ---------- tila ---------- */
+  const $ = id => document.getElementById(id);
+  const cv = $('tbl'), ctx = cv.getContext('2d');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let user = null; try { user = localStorage.getItem('nekapool2:kayttaja'); } catch (e) { /* ei tallennusta */ }
+  const youName = NAMES[user] || 'Sinä';
+  $('nmYou').textContent = youName;
+  let level = 1; try { const l = localStorage.getItem('nekapool2:claude-taso'); if (l === '0' || l === '1' || l === '2') level = Number(l); } catch (e) { /* ei tallennusta */ }
+
+  let balls = [], score = { u: 0, c: 0 }, turn = 'u', breaker = 'u', phase = 'aim';
+  let inHand = false, kitchen = false, isBreak = false, aim = -Math.PI / 2, spin = 0.3, scale = 1;
+  let sim = null, shotInfo = null, claudeAim = null, dragging = null;
+
+  function rackBalls() {
+    const b = [{ n: 0, x: W / 2, y: 830, vx: 0, vy: 0, on: true }];
+    // 1 kärjessä lähimpänä aloittajaa, 9 keskellä, muut sekaisin
+    const rows = [1, 2, 3, 2, 1], dy = 2 * R * Math.sin(Math.PI / 3) + 0.2;
+    const others = [2, 3, 4, 5, 6, 7, 8].sort(() => Math.random() - 0.5);
+    let k = 0;
+    rows.forEach((cnt, r) => {
+      for (let i = 0; i < cnt; i++) {
+        let n;
+        if (r === 0) n = 1; else if (r === 2 && i === 1) n = 9; else n = others[k++];
+        const x = FOOT.x + (i - (cnt - 1) / 2) * (2 * R + 0.2) + (Math.random() - 0.5) * 0.3;
+        const y = FOOT.y + 2 * dy - r * dy;
+        b.push({ n, x, y, vx: 0, vy: 0, on: true });
+      }
+    });
+    return b;
+  }
+  const cueBall = () => balls[0];
+  function lowestOf(b) { let m = 10; for (const o of b) if (o.on && o.n > 0 && o.n < m) m = o.n; return m; }
+  function clone(b) { return b.map(o => ({ n: o.n, x: o.x, y: o.y, vx: o.vx, vy: o.vy, on: o.on })); }
+
+  /* ---------- fysiikka ---------- */
+  function newSim(b, ang, power, sp) {
+    const c = b[0], v = power * MAXV;
+    c.vx = Math.cos(ang) * v; c.vy = Math.sin(ang) * v;
+    return { b, first: null, pots: [], spin: sp, spun: false, steps: 0 };
+  }
+  function cushion(o) {
+    const nearX = o.x < 50 || o.x > W - 50, nearY = o.y < 50 || o.y > H - 50;
+    const sideMouth = Math.abs(o.y - H / 2) < 31;
+    const mouthLR = (nearX && nearY) || sideMouth, mouthTB = nearX && nearY;
+    if (o.x < R && (!mouthLR || o.x < -20)) { if (mouthLR) { o.x = -20; o.vx = Math.abs(o.vx) * 0.45; } else { o.x = 2 * R - o.x; o.vx = -o.vx * CUSH; } }
+    if (o.x > W - R && (!mouthLR || o.x > W + 20)) { if (mouthLR) { o.x = W + 20; o.vx = -Math.abs(o.vx) * 0.45; } else { o.x = 2 * (W - R) - o.x; o.vx = -o.vx * CUSH; } }
+    if (o.y < R && (!mouthTB || o.y < -20)) { if (mouthTB) { o.y = -20; o.vy = Math.abs(o.vy) * 0.45; } else { o.y = 2 * R - o.y; o.vy = -o.vy * CUSH; } }
+    if (o.y > H - R && (!mouthTB || o.y > H + 20)) { if (mouthTB) { o.y = H + 20; o.vy = -Math.abs(o.vy) * 0.45; } else { o.y = 2 * (H - R) - o.y; o.vy = -o.vy * CUSH; } }
+  }
+  function pot(st, o) { o.on = false; o.vx = o.vy = 0; st.pots.push(o.n); }
+  function step(st) {
+    const b = st.b;
+    st.steps++;
+    for (const o of b) {
+      if (!o.on || (o.vx === 0 && o.vy === 0)) continue;
+      const s = Math.hypot(o.vx, o.vy), ns = s - (FRIC + ROLLK * s) * DT;
+      if (ns < 4) { o.vx = o.vy = 0; } else { o.vx *= ns / s; o.vy *= ns / s; }
+      o.x += o.vx * DT; o.y += o.vy * DT;
+      cushion(o);
+      for (const p of POCKETS) if ((o.x - p.x) ** 2 + (o.y - p.y) ** 2 < p.r * p.r) { pot(st, o); break; }
+      // pussin suulle pysähtynyt pallo putoaa
+      if (o.on && o.vx === 0 && o.vy === 0 && (o.x < R - 1 || o.x > W - R + 1 || o.y < R - 1 || o.y > H - R + 1)) pot(st, o);
+    }
+    for (let i = 0; i < b.length; i++) {
+      const p = b[i]; if (!p.on) continue;
+      for (let j = i + 1; j < b.length; j++) {
+        const q = b[j]; if (!q.on) continue;
+        const dx = q.x - p.x, dy = q.y - p.y, d2 = dx * dx + dy * dy;
+        if (d2 >= 4 * R * R || d2 === 0) continue;
+        const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, ov = 2 * R - d;
+        p.x -= nx * ov / 2; p.y -= ny * ov / 2; q.x += nx * ov / 2; q.y += ny * ov / 2;
+        const vn = (p.vx - q.vx) * nx + (p.vy - q.vy) * ny;
+        if (vn <= 0) continue;
+        const jv = vn * (1 + BALLE) / 2;
+        p.vx -= jv * nx; p.vy -= jv * ny; q.vx += jv * nx; q.vy += jv * ny;
+        if (st.first === null && (p.n === 0 || q.n === 0)) st.first = p.n === 0 ? q.n : p.n;
+        // kierre: ensimmäisen osuman jälkeen valkoinen jatkaa (jatko) tai palaa (veto) iskun suuntaan
+        if (!st.spun && (p.n === 0 || q.n === 0)) {
+          st.spun = true;
+          const c = p.n === 0 ? p : q, sgn = p.n === 0 ? 1 : -1;
+          c.vx += sgn * nx * vn * st.spin * 0.62; c.vy += sgn * ny * vn * st.spin * 0.62;
+        }
+      }
+    }
+  }
+  const moving = st => st.b.some(o => o.on && (o.vx !== 0 || o.vy !== 0));
+  function runToEnd(st) { while (moving(st) && st.steps < 240 * 25) step(st); return st; }
+
+  /* ---------- säännöt ---------- */
+  function judge(st, low0) {
+    const cuePotted = st.pots.includes(0);
+    const foul = cuePotted || st.first === null || st.first !== low0;
+    const nine = st.pots.includes(9);
+    const legalPot = !foul && st.pots.some(n => n > 0);
+    return { foul, cuePotted, nine, legalPot, win: nine && !foul };
+  }
+
+  /* ---------- tekoäly ---------- */
+  function segClear(b, x1, y1, x2, y2, skip) {
+    const dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy || 1;
+    for (const o of b) {
+      if (!o.on || skip.includes(o.n)) continue;
+      let t = ((o.x - x1) * dx + (o.y - y1) * dy) / L2; t = Math.max(0, Math.min(1, t));
+      const px = x1 + t * dx - o.x, py = y1 + t * dy - o.y;
+      if (px * px + py * py < (2 * R - 0.5) ** 2) return false;
+    }
+    return true;
+  }
+  // suorat pussituslyönnit kohdepalloon: kulma, laatu ja tarvittava perusnopeus
+  function potShots(b, cx, cy, tn) {
+    const t = b.find(o => o.n === tn && o.on); if (!t) return [];
+    const out = [];
+    for (const p of POCKETS) {
+      const ux = p.ax - t.x, uy = p.ay - t.y, dta = Math.hypot(ux, uy), nx = ux / dta, ny = uy / dta;
+      const gx = t.x - nx * 2 * R, gy = t.y - ny * 2 * R;
+      const ax = gx - cx, ay = gy - cy, dcg = Math.hypot(ax, ay); if (dcg < 1) continue;
+      const cut = (ax * nx + ay * ny) / dcg; if (cut < 0.2) continue;
+      if (!segClear(b, cx, cy, gx, gy, [0, tn]) || !segClear(b, t.x, t.y, p.ax, p.ay, [tn])) continue;
+      const q = cut * cut / (1 + (dcg + dta) / 700);
+      const v0 = Math.sqrt(2 * FRIC * (dcg + dta / (cut * cut) + 40));
+      out.push({ ang: Math.atan2(ay, ax), q, v0 });
+    }
+    return out;
+  }
+  const bestQ = (b, cx, cy, tn) => potShots(b, cx, cy, tn).reduce((m, s) => Math.max(m, s.q), 0);
+
+  function scoreShot(base, ang, power, sp, noise) {
+    const b = clone(base), low0 = lowestOf(b);
+    let a = ang, pw = power;
+    if (noise) { a += (gauss() * noise.aim) * Math.PI / 180; pw *= 1 + gauss() * noise.pow; }
+    const st = runToEnd(newSim(b, a, Math.max(0.05, Math.min(1, pw)), sp));
+    const j = judge(st, low0), c = b[0];
+    if (j.foul) return -150 + (j.nine ? -50 : 0);
+    if (j.win) return 1000;
+    const nl = lowestOf(b);
+    if (j.legalPot) return 120 + 70 * bestQ(b, c.x, c.y, nl);
+    // ei pussitusta: vuoro vaihtuu, mitä vaikeampi paikka vastustajalle sen parempi
+    return -60 * bestQ(b, c.x, c.y, nl) - 5;
+  }
+  function gauss() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+  function candidates(b) {
+    const c = b[0], tn = lowestOf(b), t = b.find(o => o.n === tn), list = [];
+    potShots(b, c.x, c.y, tn).forEach(s => {
+      [1.2, 1.55, 2].forEach(f => [0.3, -0.6, 0.8].forEach(sp => list.push({ ang: s.ang, power: Math.min(1, s.v0 * f / MAXV), sp, kind: 'pot' })));
+    });
+    // yhdistelmät ysiin: kohdepallo ysiin, ysi pussiin
+    const nine = b.find(o => o.n === 9 && o.on);
+    if (nine && tn !== 9) {
+      potShots(b.filter(o => o.n !== tn), t.x, t.y, 9).forEach(s => {
+        const gx = t.x - Math.cos(s.ang) * 2 * R, gy = t.y - Math.sin(s.ang) * 2 * R;
+        if (!segClear(b, c.x, c.y, gx, gy, [0, tn])) return;
+        const a = Math.atan2(gy - c.y, gx - c.x);
+        [0.55, 0.8].forEach(p => list.push({ ang: a, power: p, sp: 0.3, kind: 'pot' }));
+      });
+    }
+    // varmistelyt: osutaan kohdepalloon eri kohtiin
+    const base = Math.atan2(t.y - c.y, t.x - c.x), d = Math.hypot(t.x - c.x, t.y - c.y);
+    for (let k = -3; k <= 3; k++) {
+      const off = Math.asin(Math.max(-0.95, Math.min(0.95, k * 0.6 * R / d)));
+      [0.18, 0.3, 0.45].forEach(p => list.push({ ang: base + off, power: p, sp: 0.3, kind: 'safe' }));
+    }
+    return list;
+  }
+  function decide(b, noise) {
+    const list = candidates(b);
+    list.forEach(s => { s.score = scoreShot(b, s.ang, s.power, s.sp, null); });
+    list.sort((x, y) => y.score - x.score);
+    const top = list.slice(0, 6);
+    top.forEach(s => { let sum = 0; for (let i = 0; i < 4; i++) sum += scoreShot(b, s.ang, s.power, s.sp, noise); s.real = sum / 4; });
+    top.sort((x, y) => y.real - x.real);
+    // helpolla tasolla Claude valitsee välillä huonomman vaihtoehdon
+    const pick = Math.random() < LEVELS[level].pick && top.length > 1 ? top[1 + Math.floor(Math.random() * (top.length - 1))] : top[0];
+    return pick || { ang: Math.random() * 6.28, power: 0.4, sp: 0.3, kind: 'safe', real: -999 };
+  }
+  function placeFor(b) {
+    // pallo kädessä: kokeillaan suoria paikkoja kohdepallon taakse
+    const tn = lowestOf(b), t = b.find(o => o.n === tn), spots = [];
+    for (const p of POCKETS) {
+      const ux = t.x - p.ax, uy = t.y - p.ay, L = Math.hypot(ux, uy), nx = ux / L, ny = uy / L;
+      [-0.25, 0, 0.25].forEach(rot => [70, 140, 230].forEach(dd => {
+        const cs = Math.cos(rot), sn = Math.sin(rot), rx = nx * cs - ny * sn, ry = nx * sn + ny * cs;
+        const x = t.x + rx * (2 * R + dd), y = t.y + ry * (2 * R + dd);
+        if (legalSpot(b, x, y, kitchen)) spots.push({ x, y, q: bestQ(b, x, y, tn) });
+      }));
+    }
+    spots.sort((a, c) => c.q - a.q);
+    return spots[0] || freeSpot(b, W / 2, 800);
+  }
+  function legalSpot(b, x, y, kit) {
+    if (x < R || x > W - R || y < R || y > H - R) return false;
+    if (kit && y < HEAD) return false;
+    return b.every(o => o.n === 0 || !o.on || (o.x - x) ** 2 + (o.y - y) ** 2 >= (2 * R + 1) ** 2);
+  }
+  function freeSpot(b, x, y) {
+    for (let r = 0; r < 400; r += 6) for (let a = 0; a < 6.28; a += 0.5) {
+      const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+      if (legalSpot(b, px, py, false)) return { x: px, y: py };
+    }
+    return { x, y };
+  }
+
+  /* ---------- pelin kulku ---------- */
+  function say(key, extra) {
+    const l = LINES[key];
+    $('say').textContent = (l ? l[Math.floor(Math.random() * l.length)] : '') + (extra ? ' ' + extra : '');
+  }
+  function setHint() {
+    let t = '';
+    if (phase === 'aim' && turn === 'u') {
+      const low = lowestOf(balls);
+      t = inHand ? (kitchen ? 'Aloitus: raahaa valkoinen lähtöviivan taakse ja tähtää ykköseen.' : 'Pallo kädessä: raahaa valkoinen minne haluat, sitten tähtää.')
+        : 'Sinun vuorosi. Osu ensin palloon ' + low + '.';
+    } else if (turn === 'c' && phase !== 'over') t = 'Clauden vuoro…';
+    $('hint').textContent = t;
+    $('scYou').classList.toggle('on', turn === 'u');
+    $('scCl').classList.toggle('on', turn === 'c');
+    const can = phase === 'aim' && turn === 'u';
+    $('shoot').disabled = !can; $('aimL').disabled = !can; $('aimR').disabled = !can;
+  }
+  function newRack() {
+    balls = rackBalls(); isBreak = true; inHand = true; kitchen = true; turn = breaker;
+    phase = 'aim'; claudeAim = null;
+    if (turn === 'u') { aimAt(balls.find(o => o.n === 1)); say('ubreak'); setHint(); }
+    else { say('cbreak'); setHint(); setTimeout(claudeTurn, 900); }
+  }
+  function newMatch() {
+    score = { u: 0, c: 0 }; breaker = 'u';
+    $('ptYou').textContent = 0; $('ptCl').textContent = 0; $('ov').hidden = true;
+    newRack();
+  }
+  function aimAt(o) { const c = cueBall(); aim = Math.atan2(o.y - c.y, o.x - c.x); }
+
+  function shoot(ang, power, sp) {
+    shotInfo = { who: turn, low0: lowestOf(balls), brk: isBreak };
+    inHand = false; kitchen = false; isBreak = false; claudeAim = null;
+    sim = newSim(balls, ang, power, sp);
+    phase = 'moving'; setHint();
+  }
+  function afterShot() {
+    const j = judge(sim, shotInfo.low0), who = shotInfo.who, other = who === 'u' ? 'c' : 'u';
+    sim = null; phase = 'aim';
+    if (j.win) { rackWon(who); return; }
+    if (j.nine) { const s = freeSpot(balls, FOOT.x, FOOT.y); const n9 = balls.find(o => o.n === 9); n9.on = true; n9.x = s.x; n9.y = s.y; n9.vx = n9.vy = 0; }
+    if (j.foul) {
+      if (j.cuePotted) { const c = cueBall(), s = freeSpot(balls, W / 2, 800); c.on = true; c.x = s.x; c.y = s.y; c.vx = c.vy = 0; }
+      turn = other; inHand = true; kitchen = false;
+      say(who === 'u' ? 'ufoul' : 'cfoul', j.nine ? 'Ysi palaa pöydälle.' : '');
+    } else if (j.legalPot) {
+      say(who === 'u' ? 'upot' : 'pot');
+    } else {
+      turn = other;
+      say(who === 'u' ? 'umiss' : (shotInfo.kind === 'safe' ? 'safe' : 'miss'));
+    }
+    setHint();
+    if (turn === 'c') setTimeout(claudeTurn, 700);
+    else if (inHand) aimAt(balls.find(o => o.n === lowestOf(balls)));
+  }
+  function rackWon(who) {
+    score[who]++; $('ptYou').textContent = score.u; $('ptCl').textContent = score.c;
+    breaker = breaker === 'u' ? 'c' : 'u';
+    const done = score[who] >= RACE;
+    phase = 'over';
+    if (done) {
+      say(who === 'u' ? 'uwin' : 'cwin');
+      saveResult(who === 'u');
+      $('ovText').innerHTML = '';
+      const t = document.createTextNode(who === 'u' ? 'Voitit ' + score.u + '–' + score.c + '!' : 'Claude voitti ' + score.c + '–' + score.u);
+      const sm = document.createElement('small'); sm.textContent = who === 'u' ? 'Tämä kelpaa Nekapoolin raporttiin.' : 'Uusintaottelu? Claude ottaa vastaan.';
+      $('ovText').append(t, sm); $('ovBtn').textContent = 'Uusi ottelu';
+    } else {
+      say(who === 'u' ? 'urack' : 'crack');
+      $('ovText').textContent = (who === 'u' ? youName === 'Sinä' ? 'Räkki sinulle' : 'Räkki: ' + youName : 'Räkki: Claude');
+      $('ovBtn').textContent = 'Seuraava räkki';
+    }
+    $('ov').hidden = false; setHint();
+    try { $('ovBtn').focus({ preventScroll: true }); } catch (e) { /* vanha selain */ }
+  }
+  $('ovBtn').addEventListener('click', () => { $('ov').hidden = true; if (score.u >= RACE || score.c >= RACE) newMatch(); else newRack(); });
+
+  function claudeTurn() {
+    if (turn !== 'c' || phase !== 'aim') return;
+    phase = 'think'; say('think'); setHint();
+    setTimeout(() => {
+      const noise = LEVELS[level];
+      let shot;
+      if (isBreak) {
+        const c = cueBall(); c.x = W / 2 + (Math.random() - 0.5) * 140; c.y = 830;
+        const one = balls.find(o => o.n === 1);
+        shot = { ang: Math.atan2(one.y - c.y, one.x - c.x) + gauss() * 0.004, power: 1, sp: 0.1, kind: 'break' };
+      } else {
+        if (inHand) { const s = placeFor(balls); const c = cueBall(); c.x = s.x; c.y = s.y; }
+        shot = decide(balls, noise);
+        // tähtäysvirhe lisätään vasta valinnan jälkeen
+        shot = Object.assign({}, shot, { ang: shot.ang + gauss() * noise.aim * Math.PI / 180, power: Math.max(0.05, Math.min(1, shot.power * (1 + gauss() * noise.pow))) });
+      }
+      // käännetään keppi näkyvästi oikeaan suuntaan ennen lyöntiä
+      const from = aim, to = shot.ang, t0 = performance.now(), dur = reduce ? 0 : 750;
+      let diff = ((to - from + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+      phase = 'caim';
+      claudeAim = { power: shot.power };
+      (function turnStick(now) {
+        const k = dur ? Math.min(1, (now - t0) / dur) : 1;
+        aim = from + diff * (1 - (1 - k) ** 3);
+        if (k < 1) { requestAnimationFrame(turnStick); return; }
+        aim = to;
+        setTimeout(() => { shoot(to, shot.power, shot.sp); shotInfo.kind = shot.kind; }, reduce ? 100 : 380);
+      })(t0);
+    }, 450);
+  }
+
+  /* ---------- syöte ---------- */
+  function toTable(e) {
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / scale - RAIL, y: (e.clientY - r.top) / scale - RAIL };
+  }
+  function pointer(e, down) {
+    if (phase !== 'aim' || turn !== 'u') return;
+    const p = toTable(e), c = cueBall();
+    if (down) dragging = inHand && (p.x - c.x) ** 2 + (p.y - c.y) ** 2 < (3.2 * R) ** 2 ? 'cue' : 'aim';
+    if (dragging === 'cue') {
+      const x = Math.max(R, Math.min(W - R, p.x)), y = Math.max(kitchen ? HEAD : R, Math.min(H - R, p.y));
+      if (legalSpot(balls, x, y, kitchen)) { c.x = x; c.y = y; }
+    } else if (dragging === 'aim') {
+      if ((p.x - c.x) ** 2 + (p.y - c.y) ** 2 > 16) aim = Math.atan2(p.y - c.y, p.x - c.x);
+    }
+  }
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (er) { /* ok */ } pointer(e, true); });
+  cv.addEventListener('pointermove', e => { if (dragging) pointer(e, false); });
+  const endDrag = () => { dragging = null; };
+  cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+
+  const pow = $('pow');
+  pow.addEventListener('input', () => { $('powV').textContent = pow.value; });
+  function fineTurn(dir) { if (phase === 'aim' && turn === 'u') aim += dir * 0.0035; }
+  let rep = null;
+  ['aimL', 'aimR'].forEach((id, i) => {
+    const b = $(id), dir = i ? 1 : -1;
+    b.addEventListener('pointerdown', () => { fineTurn(dir); clearInterval(rep); rep = setInterval(() => fineTurn(dir), 70); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => clearInterval(rep)));
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fineTurn(dir); } });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.target === pow) return;
+    if (e.key === 'ArrowLeft') { fineTurn(e.shiftKey ? -4 : -1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { fineTurn(e.shiftKey ? 4 : 1); e.preventDefault(); }
+  });
+  $('shoot').addEventListener('click', () => {
+    if (phase !== 'aim' || turn !== 'u') return;
+    if (kitchen && cueBall().y < HEAD) return;
+    try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) { /* ei värinää */ }
+    shoot(aim, pow.value / 100, spin);
+  });
+  document.querySelectorAll('[data-spin]').forEach(b => b.addEventListener('click', () => {
+    spin = Number(b.dataset.spin);
+    document.querySelectorAll('[data-spin]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  function setLevel(l) {
+    level = l;
+    document.querySelectorAll('[data-lvl]').forEach(x => x.setAttribute('aria-pressed', String(Number(x.dataset.lvl) === l)));
+    try { localStorage.setItem('nekapool2:claude-taso', String(l)); } catch (e) { /* ei tallennusta */ }
+    showStats();
+  }
+  document.querySelectorAll('[data-lvl]').forEach(b => b.addEventListener('click', () => setLevel(Number(b.dataset.lvl))));
+  $('newBtn').addEventListener('click', () => { if (phase === 'moving' || phase === 'caim' || phase === 'think') return; newMatch(); });
+
+  /* ---------- tilasto tällä laitteella ---------- */
+  const LS_STATS = 'nekapool2:claude-tilasto';
+  const LVLN = ['helppo', 'normaali', 'kova'];
+  function loadStats() { try { return JSON.parse(localStorage.getItem(LS_STATS) || '{}') || {}; } catch (e) { return {}; } }
+  function saveResult(won) {
+    const s = loadStats(), k = LVLN[level];
+    s[k] = s[k] || { v: 0, h: 0 }; if (won) s[k].v++; else s[k].h++;
+    try { localStorage.setItem(LS_STATS, JSON.stringify(s)); } catch (e) { /* ei tallennusta */ }
+    showStats();
+  }
+  function showStats() {
+    const s = loadStats(), k = LVLN[level], r = s[k] || { v: 0, h: 0 };
+    const el = $('stats'); el.textContent = '';
+    el.append('Tällä laitteella tasolla ' + k + ': ');
+    const b = document.createElement('b'); b.textContent = youName + ' ' + r.v + ' – ' + r.h + ' Claude'; el.append(b, ' ottelua.');
+  }
+
+  /* ---------- piirto ---------- */
+  function resize() {
+    const tw = 2 * RAIL + W, th = 2 * RAIL + H;
+    const maxW = Math.min(document.querySelector('.wrap').clientWidth, 560);
+    const maxH = Math.max(380, window.innerHeight - 315);
+    scale = Math.max(0.3, Math.min(maxW / tw, maxH / th));
+    const dpr = window.devicePixelRatio || 1;
+    cv.style.width = Math.round(tw * scale) + 'px'; cv.style.height = Math.round(th * scale) + 'px';
+    cv.width = Math.round(tw * scale * dpr); cv.height = Math.round(th * scale * dpr);
+    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+
+  function drawTable() {
+    const tw = 2 * RAIL + W, th = 2 * RAIL + H;
+    ctx.fillStyle = '#5a3418'; roundRect(0, 0, tw, th, 22); ctx.fill();
+    ctx.fillStyle = '#4a2a12'; roundRect(6, 6, tw - 12, th - 12, 18); ctx.fill();
+    ctx.save(); ctx.translate(RAIL, RAIL);
+    ctx.fillStyle = '#0a4a37'; ctx.fillRect(-10, -10, W + 20, H + 20);
+    const g = ctx.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, H * 0.62);
+    g.addColorStop(0, '#13805e'); g.addColorStop(1, '#0c5e45');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // lähtöviiva ja jalkapiste
+    ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+    ctx.beginPath(); ctx.moveTo(0, HEAD); ctx.lineTo(W, HEAD); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.arc(FOOT.x, FOOT.y, 3, 0, 7); ctx.fill();
+    // Nekapool-logo kankaalla
+    ctx.save(); ctx.globalAlpha = 0.08; ctx.fillStyle = '#fff'; ctx.font = '900 64px "Big Shoulders Display", Impact, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.translate(W / 2, H / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('NEKAPOOL 2', 0, 0); ctx.restore();
+    // timantit
+    ctx.fillStyle = '#ffd23f';
+    [1, 2, 3].forEach(i => { diamond(W * i / 4, -RAIL / 2); diamond(W * i / 4, H + RAIL / 2); });
+    [1, 2, 3, 5, 6, 7].forEach(i => { diamond(-RAIL / 2, H * i / 8); diamond(W + RAIL / 2, H * i / 8); });
+    // pussit
+    ctx.fillStyle = '#050607';
+    POCKETS.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, p.r - 2, 0, 7); ctx.fill(); });
+    ctx.restore();
+  }
+  function diamond(x, y) { ctx.beginPath(); ctx.moveTo(x, y - 4); ctx.lineTo(x + 3, y); ctx.lineTo(x, y + 4); ctx.lineTo(x - 3, y); ctx.closePath(); ctx.fill(); }
+  function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+  function drawBall(o) {
+    ctx.save(); ctx.translate(o.x, o.y);
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.arc(2, 3, R, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.clip();
+    if (o.n === 9) { ctx.fillStyle = '#f7f7f2'; ctx.fillRect(-R, -R, 2 * R, 2 * R); ctx.fillStyle = COLORS[9]; ctx.fillRect(-R, -R * 0.55, 2 * R, R * 1.1); }
+    else { ctx.fillStyle = COLORS[o.n]; ctx.fillRect(-R, -R, 2 * R, 2 * R); }
+    if (o.n > 0) {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, R * 0.52, 0, 7); ctx.fill();
+      ctx.fillStyle = '#111'; ctx.font = '700 13px Barlow, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(o.n), 0, 0.5);
+    }
+    const sh = ctx.createRadialGradient(-R * 0.4, -R * 0.45, 1, 0, 0, R * 1.1);
+    sh.addColorStop(0, 'rgba(255,255,255,.55)'); sh.addColorStop(0.35, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(0,0,0,.35)');
+    ctx.fillStyle = sh; ctx.fillRect(-R, -R, 2 * R, 2 * R);
+    ctx.restore();
+  }
+
+  function rayCast(c, ang) {
+    const dx = Math.cos(ang), dy = Math.sin(ang);
+    let best = Infinity, hit = null;
+    for (const o of balls) {
+      if (!o.on || o.n === 0) continue;
+      const fx = c.x - o.x, fy = c.y - o.y, B = fx * dx + fy * dy, C = fx * fx + fy * fy - 4 * R * R, disc = B * B - C;
+      if (disc < 0) continue;
+      const t = -B - Math.sqrt(disc);
+      if (t > 0 && t < best) { best = t; hit = o; }
+    }
+    const tx = dx > 0 ? (W - R - c.x) / dx : dx < 0 ? (R - c.x) / dx : Infinity;
+    const ty = dy > 0 ? (H - R - c.y) / dy : dy < 0 ? (R - c.y) / dy : Infinity;
+    const tr = Math.min(tx, ty);
+    if (tr < best) { best = tr; hit = null; }
+    return { t: Math.max(0, best), hit, dx, dy };
+  }
+  function drawAim(color, power) {
+    const c = cueBall(); if (!c.on) return;
+    const r = rayCast(c, aim), gx = c.x + r.dx * r.t, gy = c.y + r.dy * r.t;
+    ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.setLineDash([6, 6]);
+    ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(gx, gy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(gx, gy, R, 0, 7); ctx.stroke();
+    if (r.hit) {
+      const nx = (r.hit.x - gx) / (2 * R), ny = (r.hit.y - gy) / (2 * R), L = level === 2 ? 50 : 110;
+      ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(r.hit.x, r.hit.y); ctx.lineTo(r.hit.x + nx * L, r.hit.y + ny * L); ctx.stroke();
+    }
+    // keppi
+    const back = R + 8 + power * 46, len = 330;
+    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(aim + Math.PI);
+    const g = ctx.createLinearGradient(back, 0, back + len, 0);
+    g.addColorStop(0, '#f7f7f2'); g.addColorStop(0.03, '#f7f7f2'); g.addColorStop(0.031, '#2a6fd6'); g.addColorStop(0.05, '#e8c48a'); g.addColorStop(0.7, '#b07a3c'); g.addColorStop(0.71, '#1b1b1b'); g.addColorStop(1, '#2b2b2b');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(back, -2.6); ctx.lineTo(back + len, -5.5); ctx.lineTo(back + len, 5.5); ctx.lineTo(back, 2.6); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  function draw() {
+    drawTable();
+    ctx.save(); ctx.translate(RAIL, RAIL);
+    if (phase === 'aim' && turn === 'u' && inHand) {
+      const c = cueBall(); ctx.strokeStyle = 'rgba(255,210,63,.7)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(c.x, c.y, 3.2 * R, 0, 7); ctx.stroke();
+    }
+    // kohdepallon rengas
+    if (phase !== 'moving') {
+      const t = balls.find(o => o.on && o.n === lowestOf(balls));
+      if (t) { ctx.strokeStyle = turn === 'u' ? '#ff5a1f' : '#19c3d1'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(t.x, t.y, R + 4, 0, 7); ctx.stroke(); }
+    }
+    for (const o of balls) if (o.on) drawBall(o);
+    if (phase === 'aim' && turn === 'u') drawAim('rgba(255,210,63,.85)', pow.value / 100);
+    if (phase === 'caim' && claudeAim) drawAim('rgba(25,195,209,.9)', claudeAim.power);
+    ctx.restore();
+  }
+  function frame() {
+    if (phase === 'moving' && sim) {
+      for (let i = 0; i < 4; i++) step(sim);
+      if (!moving(sim) || sim.steps > 240 * 25) { balls.forEach(o => { o.vx = o.vy = 0; }); afterShot(); }
+    }
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  resize(); setLevel(level); newMatch(); requestAnimationFrame(frame);
+  // testejä varten
+  window.__peli = { ai: { decide, scoreShot, potShots, LEVELS }, get balls() { return balls; }, get phase() { return phase; }, get turn() { return turn; }, get score() { return score; }, get inHand() { return inHand; }, set aim(a) { aim = a; } };
+}
+</script>
+</body>
+</html>

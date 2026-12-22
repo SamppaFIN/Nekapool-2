@@ -1,6 +1,16 @@
 [
   {
     "pvm": "2026-12-22",
+    "tyyppi": "uutinen",
+    "vari": "violetti",
+    "otsikko": "Uusi peli: pelaa Claudea vastaan",
+    "teksti": "Etusivun peli vaihtui: nyt pelataan 9-palloa Claudea vastaan, race to 4. Tähtää raahaamalla, säädä voima ja kierre, ja lyö. Claude laskee kulmat ja kitkan, mutta hutii välillä piikkiin kuten kuka tahansa. Valitse taso helposta kovaan. Peliä kehitetään eteenpäin, joten toiveita saa esittää.",
+    "linkki": "raportit/pelaa-claudea.html",
+    "linkkiteksti": "Pelaa Claudea vastaan",
+    "julkaistu": "2026-12-22T23:09:50Z"
+  },
+  {
+    "pvm": "2026-12-22",
     "tyyppi": "raportti",
     "vari": "oranssi",
     "otsikko": "Kärjessä jouluun: Mestarin Ysi kaatui 3–1",
