@@ -225,7 +225,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   /* ---------- vakiot ---------- */
   const W = 500, H = 1000, R = 14, RAIL = 34;
   // lyöntinopeus: vanha maksimi (2700) on nyt minimi, uusi maksimi on tuplasti kovempi. Kitkaa kevennetty.
-  const MINV = 2700, MAXV = 5400, FRIC = 280, ROLLK = 0.085, CUSH = 0.76, BALLE = 0.96, DT = 1 / 480, SIMCAP = 25 * 480;
+  const MINV = 350, MAXV = 5400, FRIC = 280, ROLLK = 0.085, CUSH = 0.76, BALLE = 0.96, DT = 1 / 480, SIMCAP = 25 * 480;
   const HEAD = 750, FOOT = { x: 250, y: 250 }, RACE = 4;
   // pussien sieppauspisteet (x, y, säde) ja tekoälyn tähtäyspisteet (ax, ay)
   const POCKETS = [
@@ -947,14 +947,18 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
       const me = new THREE.Mesh(g, m); me.rotation.x = -Math.PI / 2; me.castShadow = true; me.receiveShadow = true; scene.add(me); return me;
     }
     const V2 = (x, y) => new THREE.Vector2(X(x), -Z(y));
-    // vallit viistetyin leuoin: kärki (nokka) lyhyempi kuin takareuna, kuten oikeassa pöydässä
-    const CJ = 1.0, SJ = 0.25; // kulma- ja sivupussin leuan viisteet
-    [[48, H / 2 - 30, CJ, SJ], [H / 2 + 30, H - 48, SJ, CJ]].forEach(([a, b, ja, jb]) => {
-      extrude([V2(0, a), V2(0, b), V2(-CW, b + CW * jb), V2(-CW, a - CW * ja)].reverse(), CH, cushM);
-      extrude([V2(W, a), V2(W + CW, a - CW * ja), V2(W + CW, b + CW * jb), V2(W, b)].reverse(), CH, cushM);
-    });
-    extrude([V2(48, 0), V2(48 - CW * CJ, -CW), V2(W - 48 + CW * CJ, -CW), V2(W - 48, 0)], CH, cushM);
-    extrude([V2(48, H), V2(W - 48, H), V2(W - 48 + CW * CJ, H + CW), V2(48 - CW * CJ, H + CW)], CH, cushM);
+    // vallit viistetyin leuoin: takareuna jatkuu pussin aukon reunaan asti, joten valli alkaa suoraan pussista
+    const hy = (q, x, dir) => q.y + dir * Math.sqrt(Math.max(0, q.r * q.r - (x - q.x) ** 2)); // aukon reuna pystysuoralla x
+    const hx = (q, y, dir) => q.x + dir * Math.sqrt(Math.max(0, q.r * q.r - (y - q.y) ** 2));
+    const [TL, TR, ML, MR, BL, BR] = VP;
+    // pitkät vallit: nokka x=0 / x=W, takareuna x=-CW / W+CW
+    extrude([V2(0, 48), V2(0, H / 2 - 30), V2(-CW, hy(ML, -CW, -1)), V2(-CW, hy(TL, -CW, 1))].reverse(), CH, cushM);
+    extrude([V2(0, H / 2 + 30), V2(0, H - 48), V2(-CW, hy(BL, -CW, -1)), V2(-CW, hy(ML, -CW, 1))].reverse(), CH, cushM);
+    extrude([V2(W, 48), V2(W + CW, hy(TR, W + CW, 1)), V2(W + CW, hy(MR, W + CW, -1)), V2(W, H / 2 - 30)].reverse(), CH, cushM);
+    extrude([V2(W, H / 2 + 30), V2(W + CW, hy(MR, W + CW, 1)), V2(W + CW, hy(BR, W + CW, -1)), V2(W, H - 48)].reverse(), CH, cushM);
+    // päätyvallit
+    extrude([V2(48, 0), V2(hx(TL, -CW, 1), -CW), V2(hx(TR, -CW, -1), -CW), V2(W - 48, 0)], CH, cushM);
+    extrude([V2(48, H), V2(W - 48, H), V2(hx(BR, H + CW, -1), H + CW), V2(hx(BL, H + CW, 1), H + CW)], CH, cushM);
     // puukehys yhtenä kappaleena, pussien kohdalla pyöreät aukot
     { const o = CW + RW, sh = new THREE.Shape([V2(-o, -o), V2(W + o, -o), V2(W + o, H + o), V2(-o, H + o)]);
       sh.holes.push(new THREE.Path(starPoly((x, y) => inRect(x, y, CW) || inHole(x, y), 1440).reverse()));
