@@ -82,7 +82,13 @@ canvas { display: block; touch-action: none; border-radius: 14px; cursor: crossh
 .spininfo .el b { color: var(--fg); min-width: 2.6em; text-align: right; }
 .spininfo .presets { display: flex; flex-wrap: wrap; gap: 4px; }
 .spininfo .presets .chip { min-height: 32px; padding: 2px 9px; font-size: 13px; }
-.hint { margin: 4px 0 0; font-size: 13px; color: var(--muted); text-align: center; min-height: 1.5em; }
+.spinBtn { position: absolute; top: 8px; left: 8px; z-index: 2; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 3px 12px 3px 4px; border: 2px solid var(--yellow); border-radius: 999px; background: rgba(11, 13, 17, .72); color: var(--yellow); font-size: 13px; font-weight: 700; letter-spacing: .04em; cursor: pointer; }
+.spinBtn .mini { position: relative; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #fff 0 30%, #ddd 70%, #aaa); }
+.spinBtn .mini i { position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: #2a6fd6; left: 50%; top: 50%; }
+.spinPanel { position: absolute; left: 8px; right: 8px; top: 56px; z-index: 4; display: grid; gap: 10px; padding: 12px; background: rgba(27, 33, 43, .96); border: 2px solid var(--yellow); border-radius: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, .5); }
+.handrow.onTable { position: absolute; left: 50%; transform: translateX(-50%); top: 54px; z-index: 2; flex-wrap: nowrap; white-space: nowrap; padding: 4px 6px; background: rgba(11, 13, 17, .85); }
+.handrow.onTable .chip { min-height: 34px; padding: 2px 10px; }
+.hint { margin: 4px 0 0; font-size: 13px; line-height: 1.3; color: var(--muted); text-align: center; min-height: 1.3em; }
 
 .ctrl { display: grid; gap: 8px; margin-top: 6px; }
 .pwr { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
@@ -131,6 +137,32 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   <div class="tablewrap" id="tw">
     <canvas id="tbl" aria-label="Biljardipöytä. Raahaa pöydällä tähdätäksesi." role="img"></canvas>
     <button class="camBtn" type="button" id="camBtn" hidden aria-label="Vaihda kuvakulmaa">3D</button>
+    <button class="spinBtn" type="button" id="spinBtn" aria-expanded="false" aria-controls="spinPanel"><span class="mini" aria-hidden="true"><i id="miniTip"></i></span><span id="spinShort">Kierre</span></button>
+    <div class="spinPanel" id="spinPanel" hidden>
+    <div class="spinrow">
+        <div class="cueface" id="cueface" role="slider" tabindex="0" aria-label="Osumapiste valkoisessa: nuolinäppäimet siirtävät" aria-valuetext="Keskelle"><span class="tip" id="tip"></span></div>
+        <div class="spininfo">
+          <span class="lab">Kierre · napauta osumapiste</span>
+          <span class="val" id="spinTxt">Keskelle</span>
+          <label class="el" for="elev">Kepin kulma <input type="range" id="elev" min="0" max="70" value="0"><b id="elevV">0°</b></label>
+          <div class="presets">
+            <button class="chip" type="button" data-pre="0,-0.85">Alapallo</button>
+            <button class="chip" type="button" data-pre="0,0.8">Jatko</button>
+            <button class="chip" type="button" data-pre="-0.75,0">Vasen</button>
+            <button class="chip" type="button" data-pre="0.75,0">Oikea</button>
+            <button class="chip" type="button" data-pre="0.8,0,60">Massé</button>
+            <button class="chip" type="button" data-pre="0,0,0">Nollaa</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn hot" type="button" id="spinDone">Valmis</button>
+    </div>
+    <div class="chips handrow onTable" id="handRow" role="group" aria-label="Pallo kädessä" hidden>
+      <span class="lab">✋ Kädessä</span>
+      <button class="chip" type="button" id="hMove" aria-pressed="true">Siirrä</button>
+      <button class="chip" type="button" id="hAim" aria-pressed="false">Tähtää</button>
+    </div>
+
     <div class="offer" id="offer" role="dialog" aria-labelledby="offerQ" hidden>
       <p id="offerQ"><b>Claude:</b> <span id="offerTxt">Tuplataanko panos?</span></p>
       <span class="big" id="offerBig">×1 → ×2</span>
@@ -141,32 +173,11 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   <p class="hint" id="hint" aria-live="polite"></p>
 
   <div class="ctrl">
-    <div class="chips handrow" id="handRow" role="group" aria-label="Pallo kädessä" hidden>
-      <span class="lab">✋ Pallo kädessä</span>
-      <button class="chip" type="button" id="hMove" aria-pressed="true">Siirrä valkoista</button>
-      <button class="chip" type="button" id="hAim" aria-pressed="false">Tähtää</button>
-    </div>
     <div class="shootrow">
       <button class="fine" type="button" id="aimL" aria-label="Käännä tähtäystä vasemmalle">◀</button>
       <label class="pw" for="pow">Voima <b id="powV">30</b><input type="range" id="pow" min="1" max="100" value="30"></label>
       <button class="fine" type="button" id="aimR" aria-label="Käännä tähtäystä oikealle">▶</button>
       <button class="shoot" type="button" id="shoot">Lyö</button>
-    </div>
-    <div class="spinrow">
-      <div class="cueface" id="cueface" role="slider" tabindex="0" aria-label="Osumapiste valkoisessa: nuolinäppäimet siirtävät" aria-valuetext="Keskelle"><span class="tip" id="tip"></span></div>
-      <div class="spininfo">
-        <span class="lab">Kierre · napauta osumapiste</span>
-        <span class="val" id="spinTxt">Keskelle</span>
-        <label class="el" for="elev">Kepin kulma <input type="range" id="elev" min="0" max="70" value="0"><b id="elevV">0°</b></label>
-        <div class="presets">
-          <button class="chip" type="button" data-pre="0,-0.85">Alapallo</button>
-          <button class="chip" type="button" data-pre="0,0.8">Jatko</button>
-          <button class="chip" type="button" data-pre="-0.75,0">Vasen</button>
-          <button class="chip" type="button" data-pre="0.75,0">Oikea</button>
-          <button class="chip" type="button" data-pre="0.8,0,60">Massé</button>
-          <button class="chip" type="button" data-pre="0,0,0">Nollaa</button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -184,13 +195,14 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   <section class="rules" aria-labelledby="ruH">
     <h2 id="ruH">Säännöt lyhyesti</h2>
     <ul>
+      <li><b>Flick:</b> pyyhkäise pöytää nopeasti, niin valkoinen lähtee. Mitä nopeampi pyyhkäisy, sitä kovempi lyönti. Lyö-nappi toimii myös.</li>
       <li><b>Tähtää</b> raahaamalla sormea pöydällä. Valkoinen lyödään sormea kohti. Hienosäädä nuolilla. Kepin takaa -kuvassa tähtäys kääntyy vetämällä sivuttain.</li>
       <li><b>Kierre:</b> napauta valkoisen kuvasta, mihin kohtaan keppi osuu. Alapallo vetää valkoisen takaisin, yläkierre jatkaa eteenpäin ja sivukierre muuttaa kimmoketta valleista. Kun nostat kepin kulmaa ja lyöt sivuun, valkoinen kaartaa (massé).</li>
       <li><b>Kuvakulma</b> vaihtuu pöydän kulman napista: 3D, kepin takaa tai ylhäältä.</li>
       <li><b>Lyö ensin pienintä numeroa.</b> Muut pallot saa pussittaa samalla lyönnillä.</li>
       <li>Kun pussitat pallon sääntöjen mukaan, <b>jatkat vuoroa</b>.</li>
       <li><b>Ysi pussiin</b> sääntöjen mukaan voittaa räkin, vaikka heti aloituksesta.</li>
-      <li><b>Virhe</b> (väärä pallo ensin, ei osumaa tai valkoinen pussiin) antaa vastustajalle <b>pallon käteen</b>. Valitse <b>Siirrä valkoista</b> ja vedä valkoinen minne vain, sitten <b>Tähtää</b>. Aloituksessa valkoinen asetetaan lähtöviivan taakse samalla tavalla.</li>
+      <li><b>Virhe</b> (väärä pallo ensin, ei osumaa tai valkoinen pussiin) antaa vastustajalle <b>pallon käteen</b>. Paina pöydän yläreunasta <b>Siirrä</b> ja vedä valkoinen minne vain, sitten <b>Tähtää</b>. Aloituksessa valkoinen asetetaan lähtöviivan taakse samalla tavalla.</li>
       <li>Aloitusvuoro vaihtuu joka räkissä. Neljä räkkiä voittaa ottelun.</li>
       <li><b>Tuplaus:</b> kun pöydällä on enää vähän palloja, Claude kysyy usein, tuplataanko panos. Jos suostut, panos tuplaantuu. Jos kieltäydyt, räkki menee Claudelle. Ottelun voittaja saa panoksen verran pisteitä.</li>
     </ul>
@@ -469,7 +481,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     if (phase === 'aim' && turn === 'u') {
       const low = lowestOf(balls);
       t = inHand && handMode === 'move' ? (kitchen ? 'Aloitus: vedä valkoinen lähtöviivan taakse, sitten Tähtää.' : 'Pallo kädessä: vedä valkoinen mihin tahansa, sitten Tähtää.')
-        : (G3 && view === 'cue' ? 'Käännä tähtäystä vetämällä sivuttain. ' : '') + (isBreak ? 'Aloitus: osu ensin ykköseen.' : 'Osu ensin palloon ' + low + '.');
+        : (G3 && view === 'cue' ? 'Vedä sivuttain: tähtää. Pyyhkäise ylös: lyö. ' : 'Vedä: tähtää. Pyyhkäise nopeasti: lyö. ') + (isBreak ? 'Osu ensin ykköseen.' : 'Osu ensin palloon ' + low + '.');
     } else if (phase === 'offer') t = 'Claude odottaa vastaustasi.';
     else if (turn === 'c' && phase !== 'over') t = 'Clauden vuoro…';
     $('hint').textContent = t;
@@ -645,11 +657,48 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
       if ((p.x - c.x) ** 2 + (p.y - c.y) ** 2 > 16) aim = Math.atan2(p.y - c.y, p.x - c.x);
     }
   }
+  /* flick: nopea pyyhkäisy pöydällä lyö. Pyyhkäisyn nopeus = voima.
+     Jos pyyhkäisy on lähellä tähtäyssuuntaa (±25°), tarkka tähtäys säilyy; muuten lyödään pyyhkäisyn suuntaan. */
+  let fl = null;
+  function flickEnd(e) {
+    const f = fl; fl = null;
+    if (!f || (f.mode === 'cue' && handMode === 'move') || phase !== 'aim' || turn !== 'u') return false;
+    // nopeus kolmen viimeisen liikkeen yli; jos sormi pysähtyi ennen irrotusta, ei lyödä
+    const now = performance.now(), P = f.pts, L = P.length;
+    if (L < 3 || now - f.t0 > 900 || now - P[L - 2].t > 120) return false;
+    const a = P[Math.max(0, L - 4)], z = { x: e.clientX, y: e.clientY }, dt = Math.max(16, now - a.t);
+    const v = Math.hypot(z.x - a.x, z.y - a.y) / dt, total = Math.hypot(z.x - f.x0, z.y - f.y0);
+    if (v < 0.7 || total < 40) return false;
+    // valkoisen päältä alkanut pyyhkäisy: valkoinen takaisin lähtöpaikalleen ja lyönti
+    if (f.mode === 'cue') { const c = cueBall(); c.x = f.cx; c.y = f.cy; }
+    let ang;
+    if (G3 && view === 'cue') {
+      if (z.y - f.y0 > -20) return false; // kepin takaa: lyödään työntämällä ylöspäin
+      ang = f.aim0;
+    } else {
+      const p0 = toTable({ clientX: f.x0, clientY: f.y0 }), p1 = toTable(e);
+      if (!p0 || !p1) return false;
+      const fa = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+      const diff = Math.abs(((fa - f.aim0 + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+      ang = diff < 25 * Math.PI / 180 ? f.aim0 : fa;
+    }
+    aim = ang;
+    const t = Math.max(0, Math.min(1, (v - 0.7) / 2.8));
+    pow.value = Math.round(1 + 99 * t); $('powV').textContent = pow.value;
+    return userShoot();
+  }
   function bindPointer(el) {
-    el.addEventListener('pointerdown', e => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (er) { /* ok */ } pointer(e, true); });
-    el.addEventListener('pointermove', e => { if (dragging) pointer(e, false); });
-    const endDrag = () => { dragging = null; };
-    el.addEventListener('pointerup', endDrag); el.addEventListener('pointercancel', endDrag);
+    el.addEventListener('pointerdown', e => {
+      e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (er) { /* ok */ }
+      fl = { t0: performance.now(), x0: e.clientX, y0: e.clientY, aim0: aim, cx: cueBall().x, cy: cueBall().y, pts: [{ t: performance.now(), x: e.clientX, y: e.clientY }], mode: null };
+      pointer(e, true); fl.mode = dragging;
+    });
+    el.addEventListener('pointermove', e => {
+      if (fl) { fl.pts.push({ t: performance.now(), x: e.clientX, y: e.clientY }); if (fl.pts.length > 12) fl.pts.shift(); }
+      if (dragging) pointer(e, false);
+    });
+    el.addEventListener('pointerup', e => { dragging = null; flickEnd(e); });
+    el.addEventListener('pointercancel', () => { dragging = null; fl = null; });
   }
   $('hMove').addEventListener('click', () => { handMode = 'move'; setHint(); });
   $('hAim').addEventListener('click', () => { handMode = 'aim'; setHint(); });
@@ -671,12 +720,15 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     if (e.key === 'ArrowLeft') { fineTurn(e.shiftKey ? -4 : -1); e.preventDefault(); }
     if (e.key === 'ArrowRight') { fineTurn(e.shiftKey ? 4 : 1); e.preventDefault(); }
   });
-  $('shoot').addEventListener('click', () => {
-    if (phase !== 'aim' || turn !== 'u') return;
-    if (kitchen && cueBall().y < HEAD) return;
+  function userShoot() {
+    if (phase !== 'aim' || turn !== 'u') return false;
+    if (kitchen && cueBall().y < HEAD) return false;
     try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) { /* ei värinää */ }
+    $('spinPanel').hidden = true; $('spinBtn').setAttribute('aria-expanded', 'false');
     shoot(aim, sliderPow(), spinFromHit(), hit.x, Number($('elev').value));
-  });
+    return true;
+  }
+  $('shoot').addEventListener('click', userShoot);
   /* osumapiste: hit.x = sivukierre (oikea +), hit.y = pystykierre (ylös + = jatko, alas − = alapallo) */
   const hit = { x: 0, y: 0 };
   const spinFromHit = () => hit.y >= 0 ? 0.1 + 0.7 * hit.y : 0.1 + 1.0 * hit.y;
@@ -692,6 +744,8 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     let t = sd ? v + ', ' + sd : v;
     if (ev >= 25) t += Math.abs(x) > 0.2 ? '. Massé: kaartaa ' + (x > 0 ? 'oikealle' : 'vasemmalle') : '. Kepin kulma ' + ev + '°';
     $('spinTxt').textContent = t; $('cueface').setAttribute('aria-valuetext', t);
+    $('miniTip').style.left = (50 + x * 50) + '%'; $('miniTip').style.top = (50 - y * 50) + '%';
+    $('spinShort').textContent = ev >= 25 && Math.abs(x) > 0.2 ? 'Massé' : sd && v !== 'Keskelle' ? v.replace('Vahva ', '') + ' + sivu' : sd ? (x > 0 ? 'Oikea' : 'Vasen') + ' sivu' : v === 'Keskelle' ? 'Kierre' : v;
   }
   (function () {
     const f = $('cueface');
@@ -710,6 +764,9 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
       setHit(v[0], v[1], v.length > 2 ? v[2] : undefined);
     }));
     setHit(0, 0);
+    const openSpin = o => { $('spinPanel').hidden = !o; $('spinBtn').setAttribute('aria-expanded', String(o)); };
+    $('spinBtn').addEventListener('click', () => openSpin($('spinPanel').hidden));
+    $('spinDone').addEventListener('click', () => openSpin(false));
   })();
   function setLevel(l) {
     level = l;
@@ -888,9 +945,16 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     for (let n = 0; n <= 9; n++) { meshes[n].rotation.set(-Math.PI / 2 + (Math.random() - 0.5) * 0.5, 0, (Math.random() - 0.5) * 0.6); }
   }
 
+  // pöydälle jää ruudun korkeus miinus yläpuolinen sisältö ja lyöntirivi (vihje + Lyö)
+  function fitH() {
+    const top = $('tw').getBoundingClientRect().top + window.scrollY;
+    const below = $('hint').offsetHeight + document.querySelector('.ctrl').offsetHeight + 22;
+    const safe = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
+    return Math.floor(window.innerHeight - top - below - Math.min(safe, 40));
+  }
   function size3D() {
     const w = Math.min(document.querySelector('.wrap').clientWidth, 560);
-    const h = Math.round(Math.max(380, Math.min(window.innerHeight - 300, w * 1.9)));
+    const h = Math.round(Math.max(300, Math.min(fitH(), w * 1.9)));
     g3.r.setSize(w, h); g3.cam.aspect = w / h; g3.cam.updateProjectionMatrix();
     g3.w = w; g3.h = h;
   }
@@ -1005,7 +1069,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     if (G3) { size3D(); return; }
     const tw = 2 * RAIL + W, th = 2 * RAIL + H;
     const maxW = Math.min(document.querySelector('.wrap').clientWidth, 560);
-    const maxH = Math.max(380, window.innerHeight - 315);
+    const maxH = Math.max(300, fitH());
     scale = Math.max(0.3, Math.min(maxW / tw, maxH / th));
     const dpr = window.devicePixelRatio || 1;
     cv.style.width = Math.round(tw * scale) + 'px'; cv.style.height = Math.round(th * scale) + 'px';
