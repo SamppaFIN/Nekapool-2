@@ -197,7 +197,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     <ul>
       <li><b>Flick:</b> pyyhkäise pöytää nopeasti, niin valkoinen lähtee. Mitä nopeampi pyyhkäisy, sitä kovempi lyönti. Lyö-nappi toimii myös.</li>
       <li><b>Tähtää</b> raahaamalla sormea pöydällä. Valkoinen lyödään sormea kohti. Hienosäädä nuolilla. Kepin takaa -kuvassa tähtäys kääntyy vetämällä sivuttain.</li>
-      <li><b>Kierre:</b> napauta valkoisen kuvasta, mihin kohtaan keppi osuu. Alapallo vetää valkoisen takaisin, yläkierre jatkaa eteenpäin ja sivukierre muuttaa kimmoketta valleista. Kun nostat kepin kulmaa ja lyöt sivuun, valkoinen kaartaa (massé).</li>
+      <li><b>Kierre:</b> napauta valkoisen kuvasta, mihin kohtaan keppi osuu. Alapallo vetää valkoisen takaisin, yläkierre jatkaa eteenpäin ja sivukierre muuttaa kimmoketta valleista. Kun nostat kepin kulmaa ja lyöt sivuun, valkoinen kaartaa (massé). <b>Valkoinen viiva</b> näyttää, minne valkoinen kierteen kanssa kulkee. Helpolla tasolla viiva on pisin ja kovalla lyhin.</li>
       <li><b>Kuvakulma</b> vaihtuu pöydän kulman napista: 3D, kepin takaa tai ylhäältä.</li>
       <li><b>Lyö ensin pienintä numeroa.</b> Muut pallot saa pussittaa samalla lyönnillä.</li>
       <li>Kun pussitat pallon sääntöjen mukaan, <b>jatkat vuoroa</b>.</li>
@@ -307,8 +307,8 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     // sivukierre valleissa: kimmoke kääntyy kierteen puolelle (kulkusuunnasta katsottuna)
     if (st && o.n === 0 && st.eng) {
       const s0 = Math.hypot(vx0, vy0) || 1, bx = Math.sign(vx0) !== Math.sign(o.vx) && o.x !== x0 && !(o.x < -19 || o.x > W + 19), by = Math.sign(vy0) !== Math.sign(o.vy) && o.y !== y0 && !(o.y < -19 || o.y > H + 19);
-      if (bx) { o.vy += st.eng * 0.45 * Math.abs(vx0) * (vx0 / s0); st.eng *= 0.5; }
-      if (by) { o.vx -= st.eng * 0.45 * Math.abs(vy0) * (vy0 / s0); st.eng *= 0.5; }
+      if (bx) { o.vy += st.eng * 0.65 * Math.abs(vx0) * (vx0 / s0); st.eng *= 0.5; }
+      if (by) { o.vx -= st.eng * 0.65 * Math.abs(vy0) * (vy0 / s0); st.eng *= 0.5; }
     }
   }
   function pot(st, o) { o.on = false; o.vx = o.vy = 0; st.pots.push(o.n); }
@@ -316,6 +316,10 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     const b = st.b;
     st.steps++;
     for (const o of b) {
+      if (o.n === 0 && o.on && st.sv && st.sv.left) {
+        const sv = st.sv, d = Math.sign(sv.left) * Math.min(Math.abs(sv.left), sv.rate * DT);
+        o.vx += sv.x * d; o.vy += sv.y * d; sv.left -= d; if (Math.abs(sv.left) < 1) sv.left = 0;
+      }
       if (!o.on || (o.vx === 0 && o.vy === 0)) continue;
       const s = Math.hypot(o.vx, o.vy), ns = s - (FRIC + ROLLK * s) * DT;
       if (ns < 4) { o.vx = o.vy = 0; } else { o.vx *= ns / s; o.vy *= ns / s; }
@@ -348,13 +352,14 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
         // kierre: ensimmäisen osuman jälkeen valkoinen jatkaa (jatko) tai palaa (veto) iskun suuntaan
         if (!st.spun && (p.n === 0 || q.n === 0)) {
           st.spun = true;
-          const c = p.n === 0 ? p : q, sgn = p.n === 0 ? 1 : -1;
-          c.vx += sgn * nx * vn * st.spin * 0.62; c.vy += sgn * ny * vn * st.spin * 0.62;
+          // pakki/jatko: valkoinen kaartaa osuman jälkeen taakse tai eteen (vaikutus kehittyy ~0,2 s:ssa)
+          const sgn = p.n === 0 ? 1 : -1, tot = vn * st.spin * 0.85;
+          st.sv = { x: sgn * nx, y: sgn * ny, left: tot, rate: Math.abs(tot) / 0.2 };
         }
       }
     }
   }
-  const moving = st => st.b.some(o => o.on && (o.vx !== 0 || o.vy !== 0));
+  const moving = st => (st.sv && st.sv.left && st.b[0].on) || st.b.some(o => o.on && (o.vx !== 0 || o.vy !== 0));
   function runToEnd(st) { while (moving(st) && st.steps < SIMCAP) step(st); return st; }
 
   /* ---------- säännöt ---------- */
@@ -948,7 +953,9 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     seg(4.2, 5.6, L4, L1 + L2 + L3, 0x1d1b1a, 0.35);
     tilt.rotation.z = 0.075;
 
-    Object.assign(g3, { r, scene, cam, meshes, aimLine, ghost, dirLine, ringT, ringH, kitchenM, cue, tilt, last: [], sink: [], camPos: new THREE.Vector3(0, 1600, 900), camLook: new THREE.Vector3(), ray: new THREE.Raycaster(), plane: new THREE.Plane(new THREE.Vector3(0, 1, 0), -R) });
+    const pathLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: C(0xffffff), transparent: true, opacity: 0.75 }));
+    scene.add(pathLine);
+    Object.assign(g3, { pathLine, r, scene, cam, meshes, aimLine, ghost, dirLine, ringT, ringH, kitchenM, cue, tilt, last: [], sink: [], camPos: new THREE.Vector3(0, 1600, 900), camLook: new THREE.Vector3(), ray: new THREE.Raycaster(), plane: new THREE.Plane(new THREE.Vector3(0, 1, 0), -R) });
     for (let n = 0; n <= 9; n++) { meshes[n].rotation.set(-Math.PI / 2 + (Math.random() - 0.5) * 0.5, 0, (Math.random() - 0.5) * 0.6); }
   }
 
@@ -961,6 +968,29 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     const vv = window.visualViewport ? window.visualViewport.height : window.innerHeight;
     const vh = Math.min(window.innerHeight, vv, document.documentElement.clientHeight || window.innerHeight);
     return Math.floor(vh - top - below - Math.min(safe, 40));
+  }
+  /* valkoisen ennustettu reitti: sama fysiikka etukäteen, näyttää kierteen vaikutuksen
+     (pakki, jatko, sivukierre valleista, massé). Pituus osuman jälkeen riippuu Clauden tasosta. */
+  let predKey = '', predPts = [];
+  function predictPath() {
+    const c = cueBall();
+    const key = [aim.toFixed(4), pow.value, hit.x.toFixed(2), hit.y.toFixed(2), $('elev').value, c.x.toFixed(1), c.y.toFixed(1), level].join();
+    if (key === predKey) return predPts;
+    predKey = key;
+    const b = clone(balls), st = newSim(b, aim, sliderPow(), spinFromHit(), hit.x, Number($('elev').value));
+    const LIM = [650, 420, 200][level];
+    const pts = [[b[0].x, b[0].y]];
+    let lx = b[0].x, ly = b[0].y, after = 0;
+    while (moving(st) && st.steps < SIMCAP) {
+      step(st);
+      const q = b[0];
+      if (!q.on) { pts.push([lx, ly]); break; }
+      const d = Math.hypot(q.x - lx, q.y - ly);
+      if (d > 5) { pts.push([q.x, q.y]); if (st.first !== null) after += d; lx = q.x; ly = q.y; }
+      if (after > LIM || pts.length > 400) break;
+    }
+    predPts = pts;
+    return pts;
   }
   function size3D() {
     const vw = Math.min(document.documentElement.clientWidth || window.innerWidth, window.innerWidth);
@@ -1037,6 +1067,14 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     const showAim = (showU || showC) && c.on;
     g3.aimLine.visible = g3.ghost.visible = g3.cue.visible = showAim;
     g3.dirLine.visible = false;
+    g3.pathLine.visible = false;
+    if (showU && c.on) {
+      const pts = predictPath();
+      if (g3.pathKey !== predKey) { g3.pathKey = predKey; g3.pathLine.geometry.setFromPoints(pts.map(q => new THREE.Vector3(X(q[0]), R * 0.3, Z(q[1])))); }
+      g3.pathLine.visible = pts.length > 1;
+      // massé: suora tähtäysviiva olisi harhaanjohtava, näytetään vain ennustettu kaari
+      if (Number($('elev').value) >= 15) g3.aimLine.visible = g3.ghost.visible = false;
+    }
     if (showAim) {
       const rc = rayCast(c, aim), gx = c.x + rc.dx * rc.t, gy = c.y + rc.dy * rc.t;
       g3.aimLine.material.color.copy(C(showU ? 0xffd23f : 0x19c3d1));
