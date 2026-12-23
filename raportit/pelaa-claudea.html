@@ -90,7 +90,7 @@ canvas { display: block; touch-action: none; border-radius: 14px; cursor: crossh
 .handrow.onTable .chip { min-height: 34px; padding: 2px 10px; }
 .hint { margin: 4px 0 0; font-size: 13px; line-height: 1.3; color: var(--muted); text-align: center; min-height: 1.3em; }
 
-.ctrl { display: grid; gap: 8px; margin-top: 6px; }
+.ctrl { display: grid; gap: 8px; margin-top: 6px; position: sticky; bottom: 0; z-index: 5; padding: 6px 0 calc(6px + env(safe-area-inset-bottom, 0px)); background: var(--bg); }
 .pwr { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
 .pwr label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); min-width: 7.5em; }
 .pwr label b { color: var(--fg); font-size: 16px; }
@@ -260,7 +260,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
 
   let balls = [], score = { u: 0, c: 0 }, turn = 'u', breaker = 'u', phase = 'aim';
   let inHand = false, kitchen = false, isBreak = false, aim = -Math.PI / 2, scale = 1;
-  let sim = null, shotInfo = null, claudeAim = null, dragging = null, handMode = 'move', lastPX = 0, stake = 1, offered = false;
+  let follow9 = null, sim = null, shotInfo = null, claudeAim = null, dragging = null, handMode = 'move', lastPX = 0, stake = 1, offered = false;
 
   function rackBalls() {
     const b = [{ n: 0, x: W / 2, y: 830, vx: 0, vy: 0, on: true }];
@@ -509,10 +509,17 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   function shoot(ang, power, sp, side, elev) {
     shotInfo = { who: turn, low0: lowestOf(balls), brk: isBreak };
     inHand = false; kitchen = false; isBreak = false; claudeAim = null;
+    // ysikamera: lasketaan etukäteen (fysiikka on deterministinen), meneekö ysi tällä lyönnillä pussiin
+    follow9 = null;
+    if (G3 && balls.some(o => o.n === 9 && o.on)) {
+      const pre = runToEnd(newSim(clone(balls), ang, power, sp, side, elev));
+      if (pre.pots.includes(9)) follow9 = { t: null, said: false };
+    }
     sim = newSim(balls, ang, power, sp, side, elev);
     phase = 'moving'; setHint();
   }
   function afterShot() {
+    follow9 = null;
     const j = judge(sim, shotInfo.low0), who = shotInfo.who, other = who === 'u' ? 'c' : 'u';
     sim = null; phase = 'aim';
     if (j.win) { rackWon(who); return; }
@@ -775,7 +782,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     showStats();
   }
   document.querySelectorAll('[data-lvl]').forEach(b => b.addEventListener('click', () => setLevel(Number(b.dataset.lvl))));
-  $('newBtn').addEventListener('click', () => { if (phase === 'moving' || phase === 'caim' || phase === 'think') return; $('offer').hidden = true; newMatch(); });
+  $('newBtn').addEventListener('click', () => { if (phase === 'moving' || phase === 'hold' || phase === 'caim' || phase === 'think') return; $('offer').hidden = true; newMatch(); });
 
   /* ---------- tilasto tällä laitteella ---------- */
   const LS_STATS = 'nekapool2:claude-tilasto';
@@ -950,11 +957,16 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     const top = $('tw').getBoundingClientRect().top + window.scrollY;
     const below = $('hint').offsetHeight + document.querySelector('.ctrl').offsetHeight + 22;
     const safe = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
-    return Math.floor(window.innerHeight - top - below - Math.min(safe, 40));
+    // puhelimissa käytetään pienintä luotettavaa korkeutta (osoitepalkit ja sovellusselaimet)
+    const vv = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    const vh = Math.min(window.innerHeight, vv, document.documentElement.clientHeight || window.innerHeight);
+    return Math.floor(vh - top - below - Math.min(safe, 40));
   }
   function size3D() {
-    const w = Math.min(document.querySelector('.wrap').clientWidth, 560);
-    const h = Math.round(Math.max(300, Math.min(fitH(), w * 1.9)));
+    const vw = Math.min(document.documentElement.clientWidth || window.innerWidth, window.innerWidth);
+    const w = Math.min(document.querySelector('.wrap').clientWidth, 560, vw - 24);
+    const h = Math.round(Math.max(260, Math.min(fitH(), w * 1.9)));
+    if (g3.w === w && g3.h === h) return;
     g3.r.setSize(w, h); g3.cam.aspect = w / h; g3.cam.updateProjectionMatrix();
     g3.w = w; g3.h = h;
   }
@@ -970,6 +982,16 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     if (view === 'cue' && c.on && !handMove && phase !== 'moving') {
       const dx = Math.cos(aim), dz = Math.sin(aim);
       return { pos: new THREE.Vector3(X(c.x) - dx * 330, 150, Z(c.y) - dz * 330), look: new THREE.Vector3(X(c.x) + dx * 260, 0, Z(c.y) + dz * 260), up: new THREE.Vector3(0, 1, 0) };
+    }
+    // ysi menossa: kamera seuraa ysiä ja jää katsomaan pussia
+    if (follow9 && (phase === 'moving' || phase === 'hold')) {
+      const n = balls.find(o => o.n === 9);
+      if (n.on && (n.vx || n.vy)) {
+        const sp = Math.hypot(n.vx, n.vy), dx = n.vx / sp, dz = n.vy / sp;
+        follow9.t = { pos: new THREE.Vector3(X(n.x) - dx * 170, 115, Z(n.y) - dz * 170), look: new THREE.Vector3(X(n.x) + dx * 40, 0, Z(n.y) + dz * 40), up: new THREE.Vector3(0, 1, 0) };
+        if (!follow9.said) { follow9.said = true; $('say').textContent = 'Ysi on matkalla…'; }
+      }
+      if (follow9.t) return follow9.t;
     }
     if (view === 'cue' && phase === 'moving' && g3.keep) return g3.keep;
     // viisto yleiskuva pelaajan päädystä
@@ -1077,6 +1099,11 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
   }
   window.addEventListener('resize', resize);
+  // puhelimen näkymän mitat asettuvat vasta latauksen jälkeen: lasketaan koko uudelleen
+  window.addEventListener('orientationchange', () => setTimeout(resize, 300));
+  window.addEventListener('load', resize);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
+  [250, 800, 2000].forEach(ms => setTimeout(resize, ms));
 
   function drawTable() {
     const tw = 2 * RAIL + W, th = 2 * RAIL + H;
@@ -1177,8 +1204,18 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   }
   function frame() {
     if (phase === 'moving' && sim) {
-      for (let i = 0; i < 8; i++) step(sim);
-      if (!moving(sim) || sim.steps > SIMCAP) { balls.forEach(o => { o.vx = o.vy = 0; }); afterShot(); }
+      // hidastus, kun seurattu ysi on pussin suulla
+      let n = 8;
+      if (follow9 && !reduce) {
+        const b9 = balls.find(o => o.n === 9);
+        if (b9.on && (b9.vx || b9.vy) && POCKETS.some(p => (b9.x - p.x) ** 2 + (b9.y - p.y) ** 2 < 110 * 110)) n = 2;
+      }
+      for (let i = 0; i < n; i++) step(sim);
+      if (!moving(sim) || sim.steps > SIMCAP) {
+        balls.forEach(o => { o.vx = o.vy = 0; });
+        // ysi meni: kamera jää hetkeksi pussille ennen tulosta
+        if (follow9 && follow9.t && !reduce) { phase = 'hold'; setTimeout(afterShot, 900); } else afterShot();
+      }
     }
     draw();
     requestAnimationFrame(frame);
@@ -1191,7 +1228,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   bindPointer(G3 ? g3.r.domElement : cv);
   resize(); setLevel(level); newMatch(); requestAnimationFrame(frame);
   // testejä varten
-  window.__peli = { ai: { decide, scoreShot, potShots, LEVELS, newSim, runToEnd, step }, get balls() { return balls; }, get phase() { return phase; }, get turn() { return turn; }, get score() { return score; }, get inHand() { return inHand; }, get aim() { return aim; }, set aim(a) { aim = a; }, get g3() { return G3; }, get stake() { return stake; }, _left(n) { balls.forEach(o => { if (o.n > 0 && o.n < 10 - n) o.on = false; }); }, setView, _hand() { turn = 'u'; phase = 'aim'; inHand = true; kitchen = false; isBreak = false; handMode = 'move'; setHint(); }, get cue() { return balls[0]; } };
+  window.__peli = { ai: { decide, scoreShot, potShots, LEVELS, newSim, runToEnd, step }, get balls() { return balls; }, get phase() { return phase; }, get turn() { return turn; }, get score() { return score; }, get inHand() { return inHand; }, get aim() { return aim; }, set aim(a) { aim = a; }, get g3() { return G3; }, get follow9() { return follow9; }, get stake() { return stake; }, _left(n) { balls.forEach(o => { if (o.n > 0 && o.n < 10 - n) o.on = false; }); }, setView, _hand() { turn = 'u'; phase = 'aim'; inHand = true; kitchen = false; isBreak = false; handMode = 'move'; setHint(); }, get cue() { return balls[0]; } };
 }
 </script>
 </body>
