@@ -88,6 +88,10 @@ canvas { display: block; touch-action: none; border-radius: 14px; cursor: crossh
 .spinPanel { position: absolute; left: 8px; right: 8px; top: 56px; z-index: 4; display: grid; gap: 10px; padding: 12px; background: rgba(27, 33, 43, .96); border: 2px solid var(--yellow); border-radius: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, .5); }
 .handrow.onTable { position: absolute; left: 50%; transform: translateX(-50%); top: 54px; z-index: 2; flex-wrap: nowrap; white-space: nowrap; padding: 4px 6px; background: rgba(11, 13, 17, .85); }
 .handrow.onTable .chip { min-height: 34px; padding: 2px 10px; }
+.lvlbar { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.lvlbar span { margin-right: 4px; color: var(--cyan); }
+.lvlbar .seg { min-height: 30px; padding: 2px 10px; border: 2px solid var(--line); border-radius: 999px; background: var(--panel); font-size: 12px; font-weight: 700; letter-spacing: .02em; text-transform: none; cursor: pointer; }
+.lvlbar .seg[aria-pressed=true] { border-color: var(--cyan); background: var(--cyan); color: var(--on); }
 .hint { margin: 4px 0 0; font-size: 13px; line-height: 1.3; color: var(--muted); text-align: center; min-height: 1.3em; }
 
 .ctrl { display: grid; gap: 8px; margin-top: 6px; position: sticky; bottom: 0; z-index: 5; padding: 6px 0 calc(6px + env(safe-area-inset-bottom, 0px)); background: var(--bg); }
@@ -179,6 +183,12 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
       <button class="fine" type="button" id="aimR" aria-label="Käännä tähtäystä oikealle">▶</button>
       <button class="shoot" type="button" id="shoot">Lyö</button>
     </div>
+    <div class="lvlbar" role="group" aria-label="Clauden taso">
+      <span>Claude</span>
+      <button class="seg" type="button" data-lvl="0" aria-pressed="false">Helppo</button>
+      <button class="seg" type="button" data-lvl="1" aria-pressed="true">Normaali</button>
+      <button class="seg" type="button" data-lvl="2" aria-pressed="false">Kova</button>
+    </div>
   </div>
 
   <section class="opts" aria-label="Asetukset">
@@ -260,7 +270,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
 
   let balls = [], score = { u: 0, c: 0 }, turn = 'u', breaker = 'u', phase = 'aim';
   let inHand = false, kitchen = false, isBreak = false, aim = -Math.PI / 2, scale = 1;
-  let follow9 = null, sim = null, shotInfo = null, claudeAim = null, dragging = null, handMode = 'move', lastPX = 0, stake = 1, offered = false;
+  let claudeCam = 'top', follow9 = null, sim = null, shotInfo = null, claudeAim = null, dragging = null, handMode = 'move', lastPX = 0, stake = 1, offered = false;
 
   function rackBalls() {
     const b = [{ n: 0, x: W / 2, y: 830, vx: 0, vy: 0, on: true }];
@@ -604,6 +614,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
 
   function claudeTurn() {
     if (turn !== 'c' || phase !== 'aim') return;
+    claudeCam = 'top';
     const ask = wantsDouble();
     if (ask) { offerDouble(ask); return; }
     phase = 'think'; say('think'); setHint();
@@ -630,6 +641,11 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
         shot = decide(balls, noise);
         // tähtäysvirhe lisätään vasta valinnan jälkeen
         shot = Object.assign({}, shot, { ang: shot.ang + gauss() * noise.aim * Math.PI / 180, power: Math.max(0.05, Math.min(1, shot.power * (1 + gauss() * noise.pow))) });
+      }
+      // pussiin menevä lyönti näytetään lyöjän kuvakulmasta (kepin takaa), muuten yläkuva
+      if (!isBreak) {
+        const b = clone(balls), low0 = lowestOf(b), j = judge(runToEnd(newSim(b, shot.ang, shot.power, shot.sp)), low0);
+        claudeCam = j.legalPot ? 'cue' : 'top';
       }
       // käännetään keppi näkyvästi oikeaan suuntaan ennen lyöntiä
       const from = aim, to = shot.ang, t0 = performance.now(), dur = reduce ? 0 : 750;
@@ -1005,11 +1021,13 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     const cam = g3.cam, tf = Math.tan(cam.fov * Math.PI / 360), TWm = W + 2 * RAIL + 30, THm = H + 2 * RAIL + 30;
     const c = cueBall();
     const handMove = inHand && turn === 'u' && handMode === 'move' && phase === 'aim';
-    if (view === 'top') {
+    // Clauden vuorolla oma kamera: yläkuva, tai kepin takaa kun lyönti menee pussiin
+    const vw = turn === 'c' && phase !== 'over' && phase !== 'aim' ? claudeCam : view;
+    if (vw === 'top') {
       const d = Math.max(THm / 2 / tf, TWm / 2 / (tf * cam.aspect)) * 1.02;
       return { pos: new THREE.Vector3(0, d, 0.001), look: new THREE.Vector3(0, 0, 0), up: new THREE.Vector3(0, 0, -1) };
     }
-    if (view === 'cue' && c.on && !handMove && phase !== 'moving') {
+    if (vw === 'cue' && c.on && !handMove && phase !== 'moving' && phase !== 'hold') {
       const dx = Math.cos(aim), dz = Math.sin(aim);
       return { pos: new THREE.Vector3(X(c.x) - dx * 330, 150, Z(c.y) - dz * 330), look: new THREE.Vector3(X(c.x) + dx * 260, 0, Z(c.y) + dz * 260), up: new THREE.Vector3(0, 1, 0) };
     }
@@ -1023,7 +1041,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
       }
       if (follow9.t) return follow9.t;
     }
-    if (view === 'cue' && phase === 'moving' && g3.keep) return g3.keep;
+    if (vw === 'cue' && (phase === 'moving' || phase === 'hold') && g3.keep) return g3.keep;
     // viisto yleiskuva pelaajan päädystä
     const el = 1.08; // kulma vaakatasosta (rad)
     const d = Math.max(THm * 0.53 / tf, TWm / 2 / (tf * cam.aspect)) * 0.98;
@@ -1032,7 +1050,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   function render3D() {
     const { cam, meshes } = g3;
     const t = camTarget();
-    if (phase !== 'moving') g3.keep = t;
+    if (phase !== 'moving' && phase !== 'hold') g3.keep = t;
     const k = g3.snap ? 1 : reduce ? 1 : 0.12; g3.snap = false;
     g3.camPos.lerp(t.pos, k); g3.camLook.lerp(t.look, k);
     cam.up.lerp(t.up, k).normalize();
@@ -1266,7 +1284,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   bindPointer(G3 ? g3.r.domElement : cv);
   resize(); setLevel(level); newMatch(); requestAnimationFrame(frame);
   // testejä varten
-  window.__peli = { ai: { decide, scoreShot, potShots, LEVELS, newSim, runToEnd, step }, get balls() { return balls; }, get phase() { return phase; }, get turn() { return turn; }, get score() { return score; }, get inHand() { return inHand; }, get aim() { return aim; }, set aim(a) { aim = a; }, get g3() { return G3; }, get follow9() { return follow9; }, get stake() { return stake; }, _left(n) { balls.forEach(o => { if (o.n > 0 && o.n < 10 - n) o.on = false; }); }, setView, _hand() { turn = 'u'; phase = 'aim'; inHand = true; kitchen = false; isBreak = false; handMode = 'move'; setHint(); }, get cue() { return balls[0]; } };
+  window.__peli = { ai: { decide, scoreShot, potShots, LEVELS, newSim, runToEnd, step }, get balls() { return balls; }, get phase() { return phase; }, get turn() { return turn; }, get score() { return score; }, get inHand() { return inHand; }, get aim() { return aim; }, set aim(a) { aim = a; }, get g3() { return G3; }, get claudeCam() { return claudeCam; }, get view() { return view; }, get follow9() { return follow9; }, get stake() { return stake; }, _left(n) { balls.forEach(o => { if (o.n > 0 && o.n < 10 - n) o.on = false; }); }, setView, _hand() { turn = 'u'; phase = 'aim'; inHand = true; kitchen = false; isBreak = false; handMode = 'move'; setHint(); }, get cue() { return balls[0]; } };
 }
 </script>
 </body>
