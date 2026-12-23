@@ -11,6 +11,7 @@ from pathlib import Path
 AIHE = "nekapool2-kassa-499563937e83"  # sama kuin js/kassa.js
 TIEDOSTO = Path(__file__).resolve().parent.parent / "data" / "kassa.json"
 TYYPIT = {"veto", "panos", "ratkaisu", "profiili"}
+POISTETUT = {"mwumjed3lrqqpz"}  # poistetut vedot, sama lista kuin js/kassa.js
 
 
 def hae():
@@ -35,10 +36,10 @@ def hae():
 
 def main():
     vanha = json.loads(TIEDOSTO.read_text(encoding="utf-8")) if TIEDOSTO.exists() else {"tapahtumat": []}
-    kaikki = {e["id"]: e for e in vanha.get("tapahtumat", [])}
+    kaikki = {e["id"]: e for e in vanha.get("tapahtumat", []) if e["id"] not in POISTETUT and e.get("veto") not in POISTETUT}
     uudet = 0
     for e in hae():
-        if e["id"] not in kaikki:
+        if e["id"] not in kaikki and e["id"] not in POISTETUT and e.get("veto") not in POISTETUT:
             kaikki[e["id"]] = e
             uudet += 1
     lista = sorted(kaikki.values(), key=lambda e: (e["t"], e["id"]))

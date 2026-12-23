@@ -37,6 +37,8 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  // poistetut vedot (myös selainten välimuistista): veto-id → true
+  var POISTETUT = { mwumjed3lrqqpz: true };
   function str(v, max) { return typeof v === 'string' ? v.trim().slice(0, max) : ''; }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
   function lsGet() { try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch (e) { return []; } }
@@ -59,6 +61,7 @@
     list.sort(function (a, b) { return a.t - b.t || (a.id < b.id ? -1 : 1); });
     list.forEach(function (e) {
       if (!known[e.kuka]) return;
+      if (POISTETUT[e.id] || POISTETUT[e.veto]) return;
       if (e.typ === 'profiili') {
         s.lempinimi[e.kuka] = str(e.lempinimi, 24);
       } else if (e.typ === 'veto') {
