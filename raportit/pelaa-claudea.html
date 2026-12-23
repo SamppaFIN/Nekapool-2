@@ -317,8 +317,11 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     // sivukierre valleissa: kimmoke kääntyy kierteen puolelle (kulkusuunnasta katsottuna)
     if (st && o.n === 0 && st.eng) {
       const s0 = Math.hypot(vx0, vy0) || 1, bx = Math.sign(vx0) !== Math.sign(o.vx) && o.x !== x0 && !(o.x < -19 || o.x > W + 19), by = Math.sign(vy0) !== Math.sign(o.vy) && o.y !== y0 && !(o.y < -19 || o.y > H + 19);
-      if (bx) { o.vy += st.eng * 0.65 * Math.abs(vx0) * (vx0 / s0); st.eng *= 0.5; }
-      if (by) { o.vx -= st.eng * 0.65 * Math.abs(vy0) * (vy0 / s0); st.eng *= 0.5; }
+      // pure riippuu sekä tulonopeudesta että vallin normaalinopeudesta: toimii myös loivissa kulmissa.
+      // Kulkusuuntaan oleva kierre antaa vauhtia ja avaa kulmaa, vastakierre jarruttaa ja jyrkentää.
+      const kick = n => st.eng * (0.55 * Math.abs(n) + 0.28 * s0);
+      if (bx) { o.vy += kick(vx0) * Math.sign(vx0); st.eng *= 0.6; }
+      if (by) { o.vx -= kick(vy0) * Math.sign(vy0); st.eng *= 0.6; }
     }
   }
   function pot(st, o) { o.on = false; o.vx = o.vy = 0; st.pots.push(o.n); }
@@ -496,7 +499,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     if (phase === 'aim' && turn === 'u') {
       const low = lowestOf(balls);
       t = inHand && handMode === 'move' ? (kitchen ? 'Aloitus: vedä valkoinen lähtöviivan taakse, sitten Tähtää.' : 'Pallo kädessä: vedä valkoinen mihin tahansa, sitten Tähtää.')
-        : (G3 && view === 'cue' ? 'Vedä sivuttain: tähtää. Pyyhkäise ylös: lyö. ' : 'Vedä: tähtää. Pyyhkäise nopeasti: lyö. ') + (isBreak ? 'Osu ensin ykköseen.' : 'Osu ensin palloon ' + low + '.');
+        : (G3 && view === 'cue' ? 'Vedä sivuttain: tähtää. Pyyhkäise ylös: lyö. ' : 'Napauta: tähtää. Vedä: hienosäädä. Pyyhkäise: lyö. ') + (isBreak ? 'Osu ensin ykköseen.' : 'Osu ensin palloon ' + low + '.');
     } else if (phase === 'offer') t = 'Claude odottaa vastaustasi.';
     else if (turn === 'c' && phase !== 'over') t = 'Clauden vuoro…';
     $('hint').textContent = t;
@@ -675,19 +678,36 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
       lastPX = e.clientX;
       const near = p && !behind && (p.x - c.x) ** 2 + (p.y - c.y) ** 2 < (4 * R) ** 2;
       dragging = inHand && (handMode === 'move' || near) ? 'cue' : behind ? 'turn' : 'aim';
+      lastA = p ? Math.atan2(p.y - c.y, p.x - c.x) : null; aimMoved = 0;
     }
-    if (dragging === 'turn') { aim += (e.clientX - lastPX) * 0.0025; lastPX = e.clientX; return; }
+    if (dragging === 'turn') { aim += (e.clientX - lastPX) * 0.0015; lastPX = e.clientX; return; }
     if (!p) return;
     if (dragging === 'cue') {
       const x = Math.max(R, Math.min(W - R, p.x)), y = Math.max(kitchen ? HEAD : R, Math.min(H - R, p.y));
       if (legalSpot(balls, x, y, kitchen)) { c.x = x; c.y = y; }
-    } else if (dragging === 'aim') {
-      if ((p.x - c.x) ** 2 + (p.y - c.y) ** 2 > 16) aim = Math.atan2(p.y - c.y, p.x - c.x);
+    } else if (dragging === 'aim' && !down) {
+      /* tarkka tähtäys: veto kääntää tähtäystä suhteellisesti, kolmasosa sormen kulmaliikkeestä.
+         Napautus (ilman vetoa) tähtää suoraan napautettuun kohtaan. */
+      if ((p.x - c.x) ** 2 + (p.y - c.y) ** 2 < (1.5 * R) ** 2) return;
+      const a = Math.atan2(p.y - c.y, p.x - c.x);
+      if (lastA !== null) {
+        const d = ((a - lastA + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+        aim += Math.max(-0.12, Math.min(0.12, d)) * 0.33; aimMoved += Math.abs(d);
+      }
+      lastA = a;
     }
   }
   /* flick: nopea pyyhkäisy pöydällä lyö. Pyyhkäisyn nopeus = voima.
      Jos pyyhkäisy on lähellä tähtäyssuuntaa (±25°), tarkka tähtäys säilyy; muuten lyödään pyyhkäisyn suuntaan. */
-  let fl = null;
+  let fl = null, lastA = null, aimMoved = 0;
+  // napautus pöytään: tähtää suoraan siihen kohtaan
+  function tapAim(e) {
+    const f = fl;
+    if (!f || f.mode !== 'aim' || phase !== 'aim' || turn !== 'u') return;
+    if (performance.now() - f.t0 > 350 || Math.hypot(e.clientX - f.x0, e.clientY - f.y0) > 8) return;
+    const p = toTable(e), c = cueBall();
+    if (p && (p.x - c.x) ** 2 + (p.y - c.y) ** 2 > (1.5 * R) ** 2) aim = Math.atan2(p.y - c.y, p.x - c.x);
+  }
   function flickEnd(e) {
     const f = fl; fl = null;
     if (!f || (f.mode === 'cue' && handMode === 'move') || phase !== 'aim' || turn !== 'u') return false;
@@ -725,7 +745,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
       if (fl) { fl.pts.push({ t: performance.now(), x: e.clientX, y: e.clientY }); if (fl.pts.length > 12) fl.pts.shift(); }
       if (dragging) pointer(e, false);
     });
-    el.addEventListener('pointerup', e => { dragging = null; flickEnd(e); });
+    el.addEventListener('pointerup', e => { dragging = null; tapAim(e); flickEnd(e); });
     el.addEventListener('pointercancel', () => { dragging = null; fl = null; });
   }
   $('hMove').addEventListener('click', () => { handMode = 'move'; setHint(); });
@@ -889,48 +909,79 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     scene.add(lamp, lamp.target);
     const fill = new THREE.DirectionalLight(0xbfd8ff, 0.25); fill.position.set(-400, 600, 900); scene.add(fill);
 
-    // kangas
-    const cloth = new THREE.Mesh(new THREE.PlaneGeometry(W + 40, H + 40), new THREE.MeshStandardMaterial({ color: C(0x0c5e45), roughness: 1 }));
-    cloth.rotation.x = -Math.PI / 2; cloth.position.y = -0.5; cloth.receiveShadow = true; scene.add(cloth);
-    const play = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ map: clothTexture(), roughness: 0.95 }));
+    // pussien näkyvät aukot (pöydän koordinaatit)
+    const VP = [
+      { x: -10, y: -10, r: 27 }, { x: W + 10, y: -10, r: 27 },
+      { x: -21, y: H / 2, r: 25 }, { x: W + 21, y: H / 2, r: 25 },
+      { x: -10, y: H + 10, r: 27 }, { x: W + 10, y: H + 10, r: 27 }
+    ];
+    const inHole = (x, y) => VP.some(q => (x - q.x) ** 2 + (y - q.y) ** 2 < q.r * q.r);
+    // tähtimäinen alue keskeltä: säteittäin ulos kunnes ehto ei enää päde
+    function starPoly(inside, n) {
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const a = i / n * Math.PI * 2, dx = Math.cos(a), dy = Math.sin(a);
+        let t = 0; while (t < 900 && inside(W / 2 + dx * (t + 0.5), H / 2 + dy * (t + 0.5))) t += 0.5;
+        pts.push(new THREE.Vector2(dx * t, -dy * t));
+      }
+      return pts;
+    }
+    const CW = 12, CH = 2 * R * 0.95, RW = RAIL + 10, TOP = CH + 4;
+    const inRect = (x, y, m) => x > -m && x < W + m && y > -m && y < H + m;
+    // kangas: koko alue vallien alle asti, pussien kohdalla reiät
+    const clothShape = new THREE.Shape(starPoly((x, y) => inRect(x, y, CW + 1) && !inHole(x, y), 1440));
+    const clothG = new THREE.ShapeGeometry(clothShape);
+    { const pos = clothG.attributes.position, uv = clothG.attributes.uv;
+      for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + W / 2) / W, (pos.getY(i) + H / 2) / H); }
+    const ctex = clothTexture(); ctex.wrapS = ctex.wrapT = THREE.ClampToEdgeWrapping;
+    const play = new THREE.Mesh(clothG, new THREE.MeshStandardMaterial({ map: ctex, roughness: 0.95 }));
     play.rotation.x = -Math.PI / 2; play.receiveShadow = true; scene.add(play);
 
-    // vallit ja puukehys
     const cushM = new THREE.MeshStandardMaterial({ color: C(0x0b5a42), roughness: 0.9 });
-    const woodM = new THREE.MeshStandardMaterial({ color: C(0x6b3d1c), roughness: 0.45, metalness: 0.05 });
+    const woodM = new THREE.MeshStandardMaterial({ color: C(0x6b3d1c), roughness: 0.42, metalness: 0.05 });
     const darkM = new THREE.MeshStandardMaterial({ color: C(0x3a200d), roughness: 0.6 });
-    const CH = 2 * R * 0.95, CW = 12, TOP = CH + 4;
+    const leatherM = new THREE.MeshStandardMaterial({ color: C(0x2b1a0f), roughness: 0.55, metalness: 0.1 });
     function box(w, h, d, x, y, z, m) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = true; b.receiveShadow = true; scene.add(b); return b; }
-    const cy = CH / 2;
-    // pitkät vallit (vasen ja oikea), pussien kohdalla aukot
-    [[48, H / 2 - 30], [H / 2 + 30, H - 48]].forEach(([a, b]) => {
-      box(CW, CH, b - a, X(-CW / 2), cy, Z((a + b) / 2), cushM);
-      box(CW, CH, b - a, X(W + CW / 2), cy, Z((a + b) / 2), cushM);
+    function extrude(pts, depth, m, bevel) {
+      const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts), { depth, bevelEnabled: !!bevel, bevelThickness: bevel || 0, bevelSize: bevel || 0, bevelSegments: 2, curveSegments: 24 });
+      const me = new THREE.Mesh(g, m); me.rotation.x = -Math.PI / 2; me.castShadow = true; me.receiveShadow = true; scene.add(me); return me;
+    }
+    const V2 = (x, y) => new THREE.Vector2(X(x), -Z(y));
+    // vallit viistetyin leuoin: kärki (nokka) lyhyempi kuin takareuna, kuten oikeassa pöydässä
+    const CJ = 1.0, SJ = 0.25; // kulma- ja sivupussin leuan viisteet
+    [[48, H / 2 - 30, CJ, SJ], [H / 2 + 30, H - 48, SJ, CJ]].forEach(([a, b, ja, jb]) => {
+      extrude([V2(0, a), V2(0, b), V2(-CW, b + CW * jb), V2(-CW, a - CW * ja)].reverse(), CH, cushM);
+      extrude([V2(W, a), V2(W + CW, a - CW * ja), V2(W + CW, b + CW * jb), V2(W, b)].reverse(), CH, cushM);
     });
-    box(W - 96, CH, CW, 0, cy, Z(-CW / 2), cushM);
-    box(W - 96, CH, CW, 0, cy, Z(H + CW / 2), cushM);
-    const RW = RAIL + 10;
-    box(RW, TOP, H + 2 * RW + 2 * CW, X(-CW - RW / 2), TOP / 2, 0, woodM);
-    box(RW, TOP, H + 2 * RW + 2 * CW, X(W + CW + RW / 2), TOP / 2, 0, woodM);
-    box(W + 2 * CW, TOP, RW, 0, TOP / 2, Z(-CW - RW / 2), woodM);
-    box(W + 2 * CW, TOP, RW, 0, TOP / 2, Z(H + CW + RW / 2), woodM);
-    // runko ja jalat
-    box(W + 2 * CW + 2 * RW, 60, H + 2 * CW + 2 * RW, 0, -32, 0, darkM);
+    extrude([V2(48, 0), V2(48 - CW * CJ, -CW), V2(W - 48 + CW * CJ, -CW), V2(W - 48, 0)], CH, cushM);
+    extrude([V2(48, H), V2(W - 48, H), V2(W - 48 + CW * CJ, H + CW), V2(48 - CW * CJ, H + CW)], CH, cushM);
+    // puukehys yhtenä kappaleena, pussien kohdalla pyöreät aukot
+    { const o = CW + RW, sh = new THREE.Shape([V2(-o, -o), V2(W + o, -o), V2(W + o, H + o), V2(-o, H + o)]);
+      sh.holes.push(new THREE.Path(starPoly((x, y) => inRect(x, y, CW) || inHole(x, y), 1440).reverse()));
+      const g = new THREE.ExtrudeGeometry(sh, { depth: TOP - 2, bevelEnabled: true, bevelThickness: 2, bevelSize: 1.5, bevelSegments: 3 });
+      const me = new THREE.Mesh(g, woodM); me.rotation.x = -Math.PI / 2; me.castShadow = true; me.receiveShadow = true; scene.add(me);
+      // helma ja pohja: pussit näkyvät syvinä aukkoina
+      const ow = W + 2 * o, oh = H + 2 * o;
+      box(ow, 58, 10, 0, -29, Z(-o + 5), darkM); box(ow, 58, 10, 0, -29, Z(H + o - 5), darkM);
+      box(10, 58, oh, X(-o + 5), -29, 0, darkM); box(10, 58, oh, X(W + o - 5), -29, 0, darkM);
+      box(ow, 6, oh, 0, -61, 0, darkM); }
+    // pussit: nahkavuorattu kuilu, tumma pohja ja nahkasuojus ulkoreunalla
+    VP.forEach(q => {
+      const liner = new THREE.Mesh(new THREE.CylinderGeometry(q.r, q.r * 0.82, TOP + 52, 32, 1, true), new THREE.MeshStandardMaterial({ color: C(0x120a05), roughness: 0.85, side: THREE.BackSide }));
+      liner.position.set(X(q.x), (TOP - 52) / 2, Z(q.y)); scene.add(liner);
+      const floor = new THREE.Mesh(new THREE.CircleGeometry(q.r * 0.82, 32), new THREE.MeshBasicMaterial({ color: C(0x050403) }));
+      floor.rotation.x = -Math.PI / 2; floor.position.set(X(q.x), -52, Z(q.y)); scene.add(floor);
+      const side = q.y === H / 2, arc = side ? Math.PI * 1.05 : Math.PI * 1.45;
+      const dx = q.x < 0 ? -1 : 1, dz = side ? 0 : (q.y < 0 ? -1 : 1), ac = Math.atan2(-dz, dx);
+      const cap = new THREE.Mesh(new THREE.TorusGeometry(q.r + 2, 3.2, 10, 40, arc), leatherM);
+      cap.rotation.set(-Math.PI / 2, 0, ac - arc / 2); cap.position.set(X(q.x), TOP + 0.5, Z(q.y)); cap.castShadow = true; scene.add(cap);
+    });
     // timantit
     const dM = new THREE.MeshStandardMaterial({ color: C(0xffd23f), roughness: 0.3, metalness: 0.4 });
     const dG = new THREE.OctahedronGeometry(3.4, 0);
     function dia(x, z) { const d = new THREE.Mesh(dG, dM); d.scale.set(1, 0.4, 1); d.position.set(x, TOP + 0.6, z); scene.add(d); }
     [1, 2, 3].forEach(i => { dia(X(W * i / 4), Z(-CW - RW / 2)); dia(X(W * i / 4), Z(H + CW + RW / 2)); });
     [1, 2, 3, 5, 6, 7].forEach(i => { dia(X(-CW - RW / 2), Z(H * i / 8)); dia(X(W + CW + RW / 2), Z(H * i / 8)); });
-    // pussit: mustat aukot puukehyksen läpi
-    const holeM = new THREE.MeshBasicMaterial({ color: C(0x030304) });
-    POCKETS.forEach(p => {
-      const h = new THREE.Mesh(new THREE.CylinderGeometry(p.r - 1, p.r - 4, TOP + 1.2, 28), holeM);
-      h.position.set(X(p.x), (TOP + 1.2) / 2 - 0.5, Z(p.y)); scene.add(h);
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(p.r - 1, 2.2, 8, 28), new THREE.MeshStandardMaterial({ color: C(0x1c1c1c), roughness: 0.4, metalness: 0.6 }));
-      rim.rotation.x = Math.PI / 2; rim.position.set(X(p.x), TOP + 0.8, Z(p.y)); scene.add(rim);
-    });
-
     // pallot
     const bG = new THREE.SphereGeometry(R, 40, 28);
     const meshes = [];
@@ -971,7 +1022,9 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
 
     const pathLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: C(0xffffff), transparent: true, opacity: 0.75 }));
     scene.add(pathLine);
-    Object.assign(g3, { pathLine, r, scene, cam, meshes, aimLine, ghost, dirLine, ringT, ringH, kitchenM, cue, tilt, last: [], sink: [], camPos: new THREE.Vector3(0, 1600, 900), camLook: new THREE.Vector3(), ray: new THREE.Raycaster(), plane: new THREE.Plane(new THREE.Vector3(0, 1, 0), -R) });
+    const objLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineDashedMaterial({ color: C(0xffd23f), dashSize: 8, gapSize: 6, transparent: true, opacity: 0.85 }));
+    scene.add(objLine);
+    Object.assign(g3, { objLine, vp: VP, pathLine, r, scene, cam, meshes, aimLine, ghost, dirLine, ringT, ringH, kitchenM, cue, tilt, last: [], sink: [], camPos: new THREE.Vector3(0, 1600, 900), camLook: new THREE.Vector3(), ray: new THREE.Raycaster(), plane: new THREE.Plane(new THREE.Vector3(0, 1, 0), -R) });
     for (let n = 0; n <= 9; n++) { meshes[n].rotation.set(-Math.PI / 2 + (Math.random() - 0.5) * 0.5, 0, (Math.random() - 0.5) * 0.6); }
   }
 
@@ -987,7 +1040,7 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
   }
   /* valkoisen ennustettu reitti: sama fysiikka etukäteen, näyttää kierteen vaikutuksen
      (pakki, jatko, sivukierre valleista, massé). Pituus osuman jälkeen riippuu Clauden tasosta. */
-  let predKey = '', predPts = [];
+  let predKey = '', predPts = [], predObj = [];
   function predictPath() {
     const c = cueBall();
     const key = [aim.toFixed(4), pow.value, hit.x.toFixed(2), hit.y.toFixed(2), $('elev').value, c.x.toFixed(1), c.y.toFixed(1), level].join();
@@ -996,15 +1049,25 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     const b = clone(balls), st = newSim(b, aim, sliderPow(), spinFromHit(), hit.x, Number($('elev').value));
     const LIM = [650, 420, 200][level];
     const pts = [[b[0].x, b[0].y]];
-    let lx = b[0].x, ly = b[0].y, after = 0;
+    let lx = b[0].x, ly = b[0].y, after = 0, ob = null, opts = [];
     while (moving(st) && st.steps < SIMCAP) {
       step(st);
+      if (st.first !== null && !ob) { ob = b.find(o => o.n === st.first); if (ob) opts.push([ob.x, ob.y]); }
+      if (ob && opts.length < 300) {
+        const l = opts[opts.length - 1];
+        if (!ob.on) { if (!ob.done) { ob.done = 1; const q = POCKETS.reduce((m, k) => ((k.x - l[0]) ** 2 + (k.y - l[1]) ** 2 < (m.x - l[0]) ** 2 + (m.y - l[1]) ** 2 ? k : m)); opts.push([q.x, q.y]); } }
+        else if (Math.hypot(ob.x - l[0], ob.y - l[1]) > 5) opts.push([ob.x, ob.y]);
+      }
       const q = b[0];
       if (!q.on) { pts.push([lx, ly]); break; }
       const d = Math.hypot(q.x - lx, q.y - ly);
       if (d > 5) { pts.push([q.x, q.y]); if (st.first !== null) after += d; lx = q.x; ly = q.y; }
       if (after > LIM || pts.length > 400) break;
     }
+    // kohdepallon reitti: pussiin asti tai rajattu pituus tason mukaan
+    const OL = [900, 520, 260][level]; let ol = 0; const objPts = [];
+    for (let i = 0; i < opts.length; i++) { if (i) ol += Math.hypot(opts[i][0] - opts[i - 1][0], opts[i][1] - opts[i - 1][1]); objPts.push(opts[i]); if (ol > OL) break; }
+    predObj = objPts;
     predPts = pts;
     return pts;
   }
@@ -1070,11 +1133,17 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
         }
         m.position.set(X(o.x), R, Z(o.y)); m.scale.setScalar(1); m.visible = true;
       } else if (L && L.on) {
-        g3.sink[o.n] = now; // juuri pussiin: upotus
+        // juuri pussiin: pallo vierii aukon keskelle ja putoaa kuiluun
+        const q = g3.vp.reduce((a, b) => ((b.x - o.x) ** 2 + (b.y - o.y) ** 2 < (a.x - o.x) ** 2 + (a.y - o.y) ** 2 ? b : a));
+        g3.sink[o.n] = { t: now, x0: m.position.x, z0: m.position.z, x1: X(q.x), z1: Z(q.y) };
       }
       if (!o.on) {
         const s0 = g3.sink[o.n];
-        if (s0 && now - s0 < 320 && !reduce) { const f = (now - s0) / 320; m.position.y = R - f * 2.4 * R; m.scale.setScalar(1 - f * 0.5); m.visible = true; }
+        if (s0 && now - s0.t < 520 && !reduce) {
+          const f = (now - s0.t) / 520, k = Math.min(1, f * 2.2);
+          m.position.set(s0.x0 + (s0.x1 - s0.x0) * k, R - Math.max(0, f - 0.15) ** 2 * 5.5 * R, s0.z0 + (s0.z1 - s0.z0) * k);
+          m.scale.setScalar(1); m.visible = true;
+        }
         else m.visible = false;
       }
       g3.last[o.n] = { on: o.on };
@@ -1085,11 +1154,14 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--orange); back
     const showAim = (showU || showC) && c.on;
     g3.aimLine.visible = g3.ghost.visible = g3.cue.visible = showAim;
     g3.dirLine.visible = false;
-    g3.pathLine.visible = false;
+    g3.pathLine.visible = false; g3.objLine.visible = false;
     if (showU && c.on) {
       const pts = predictPath();
       if (g3.pathKey !== predKey) { g3.pathKey = predKey; g3.pathLine.geometry.setFromPoints(pts.map(q => new THREE.Vector3(X(q[0]), R * 0.3, Z(q[1])))); }
       g3.pathLine.visible = pts.length > 1;
+      if (g3.objKey !== predKey) { g3.objKey = predKey; g3.objLine.geometry.setFromPoints(predObj.map(q => new THREE.Vector3(X(q[0]), R * 0.3, Z(q[1])))); g3.objLine.computeLineDistances(); }
+      g3.objLine.visible = predObj.length > 1;
+      g3.dirLine.visible = false;
       // massé: suora tähtäysviiva olisi harhaanjohtava, näytetään vain ennustettu kaari
       if (Number($('elev').value) >= 15) g3.aimLine.visible = g3.ghost.visible = false;
     }
