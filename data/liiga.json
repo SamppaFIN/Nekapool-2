@@ -1,9 +1,9 @@
 {
- "paivitetty": "2026-12-22T23:10:44+00:00",
+ "paivitetty": "2026-12-24T01:29:50+00:00",
  "joukkue": "Nekapool 2",
  "sarja": "3divari2026",
  "sarjataulukko": {
-  "otsikko": "3. divisioonan  sarjataulukko 22.12.2026",
+  "otsikko": "3. divisioonan  sarjataulukko 23.12.2026",
   "rivit": [
    {
     "sija": 1,
@@ -164,15 +164,15 @@
    {
     "sija": 13,
     "joukkue": "Nekala Pool",
-    "o": 12,
+    "o": 13,
     "v": 2,
-    "t": 8,
+    "t": 9,
     "h": 2,
-    "pp": 24,
-    "pm": 24,
-    "ep": 130,
-    "em": 133,
-    "p": 14
+    "pp": 26,
+    "pm": 26,
+    "ep": 143,
+    "em": 144,
+    "p": 15
    },
    {
     "sija": 14,
@@ -281,15 +281,15 @@
    {
     "sija": 22,
     "joukkue": "Jamo Racing",
-    "o": 11,
+    "o": 12,
     "v": 0,
-    "t": 2,
+    "t": 3,
     "h": 9,
-    "pp": 12,
-    "pm": 32,
-    "ep": 86,
-    "em": 150,
-    "p": 2
+    "pp": 14,
+    "pm": 34,
+    "ep": 97,
+    "em": 163,
+    "p": 3
    }
   ]
  },
