@@ -1,5 +1,5 @@
 {
- "paivitetty": "2026-12-29T23:41:47+00:00",
+ "paivitetty": "2026-12-30T06:35:19+00:00",
  "joukkue": "Nekapool 2",
  "sarja": "3divari2026",
  "sarjataulukko": {
@@ -20,6 +20,19 @@
    },
    {
     "sija": 2,
+    "joukkue": "Pub Kivitasku 3",
+    "o": 13,
+    "v": 9,
+    "t": 2,
+    "h": 2,
+    "pp": 36,
+    "pm": 16,
+    "ep": 170,
+    "em": 108,
+    "p": 29
+   },
+   {
+    "sija": 3,
     "joukkue": "Pispalan Köö",
     "o": 14,
     "v": 9,
@@ -32,7 +45,7 @@
     "p": 29
    },
    {
-    "sija": 3,
+    "sija": 4,
     "joukkue": "Pub Kivitasku 2",
     "o": 14,
     "v": 8,
@@ -43,19 +56,6 @@
     "ep": 175,
     "em": 128,
     "p": 29
-   },
-   {
-    "sija": 4,
-    "joukkue": "Pub Kivitasku 3",
-    "o": 12,
-    "v": 9,
-    "t": 1,
-    "h": 2,
-    "pp": 34,
-    "pm": 14,
-    "ep": 157,
-    "em": 98,
-    "p": 28
    },
    {
     "sija": 5,
@@ -72,6 +72,19 @@
    },
    {
     "sija": 6,
+    "joukkue": "Pool Room Poolers",
+    "o": 14,
+    "v": 8,
+    "t": 3,
+    "h": 3,
+    "pp": 33,
+    "pm": 23,
+    "ep": 173,
+    "em": 146,
+    "p": 27
+   },
+   {
+    "sija": 7,
     "joukkue": "Akateeminen Breikki",
     "o": 14,
     "v": 7,
@@ -84,7 +97,7 @@
     "p": 27
    },
    {
-    "sija": 7,
+    "sija": 8,
     "joukkue": "ByP Backyard Pool",
     "o": 14,
     "v": 7,
@@ -95,19 +108,6 @@
     "ep": 170,
     "em": 150,
     "p": 27
-   },
-   {
-    "sija": 8,
-    "joukkue": "Pool Room Poolers",
-    "o": 13,
-    "v": 8,
-    "t": 2,
-    "h": 3,
-    "pp": 31,
-    "pm": 21,
-    "ep": 163,
-    "em": 133,
-    "p": 26
    },
    {
     "sija": 9,
@@ -335,7 +335,7 @@
    "p": 15
   },
   {
-   "ranking": 55,
+   "ranking": 54,
    "nimi": "Berglund John",
    "o": 11,
    "v": 5,
