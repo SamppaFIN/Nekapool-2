@@ -386,13 +386,13 @@ h3 { margin: 0; font-family: var(--font-poster); font-weight: 400; font-size: 28
 /* ===== alanavigaatio ===== */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-  display: grid; grid-template-columns: repeat(6, 1fr);
+  display: grid; grid-template-columns: repeat(7, 1fr);
   height: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px);
   background: rgba(8, 7, 10, 0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border-top: 2px solid var(--pink);
 }
 .tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); text-decoration: none;
-  font-family: var(--font-cond); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; position: relative; }
+  font-family: var(--font-cond); font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; position: relative; min-width: 0; }
 .tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tabbar a[data-sec="live"] svg circle { fill: currentColor; }
 .tabbar a.on { color: var(--gold); }
@@ -577,3 +577,14 @@ h3 { margin: 0; font-family: var(--font-poster); font-weight: 400; font-size: 28
 .g-row.dragging .g-grip { cursor: grabbing; background: var(--pink-deep); color: #fff; border-style: solid; }
 .p-games.sorting { -webkit-user-select: none; user-select: none; }
 .p-games.sorting .g-row:not(.dragging) { transition: background-color 0.4s; opacity: 0.85; }
+
+/* välilehdet: näkyvissä vain valitun osion sisältö */
+main > section[hidden], header.hero[hidden] { display: none !important; }
+.more-btn { display: block; width: 100%; max-width: 560px; margin: 14px auto 0; padding: 12px 14px; cursor: pointer;
+  background: transparent; color: var(--gold); border: 2px dashed var(--gold); border-radius: 10px;
+  font-family: var(--font-cond); font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.more-btn:active { transform: translate(2px, 2px); }
+.quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 560px; margin: 16px auto 0; }
+.quick a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; color: var(--fg); text-decoration: none; text-align: center;
+  background: rgba(255, 255, 255, 0.06); border: 2px solid var(--line); border-radius: 10px; font-family: var(--font-cond); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.quick a b { font-family: var(--font-poster); font-weight: 400; font-size: 22px; line-height: 1; color: var(--gold); letter-spacing: 0.02em; }

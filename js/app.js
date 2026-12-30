@@ -61,21 +61,32 @@
     }
   });
 
-  /* aktiivinen välilehti alanavigaatiossa */
-  (function () {
-    var links = document.querySelectorAll('.tabbar a');
-    if (!window.IntersectionObserver) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        Array.prototype.forEach.call(links, function (a) {
-          a.classList.toggle('on', a.getAttribute('data-sec') === en.target.id);
-          if (a.getAttribute('data-sec') === en.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Array.prototype.forEach.call(document.querySelectorAll('main > section'), function (sec) { io.observe(sec); });
-  })();
+  /* Välilehdet: alanavigaatio näyttää kerrallaan yhden osion, jottei sivu ole kilometrin pituinen.
+     Koti = hero, live ja uusimmat uutiset. Osoite (#pelaajat jne.) säilyy, joten linkit ja takaisin-nappi toimivat. */
+  var RYHMAT = {
+    koti: ['live', 'uutiset'], live: ['live'], uutiset: ['uutiset', 'historia'], historia: ['uutiset', 'historia'],
+    sarjataulukko: ['sarjataulukko'], pelaajat: ['pelaajat'], vedot: ['vedot'], ohjelma: ['ohjelma']
+  };
+  function naytaValilehti(scroll) {
+    var id = (location.hash || '').replace('#', '') || 'koti';
+    if (!RYHMAT[id]) id = 'koti';
+    var nayta = RYHMAT[id];
+    Array.prototype.forEach.call(document.querySelectorAll('main > section'), function (sec) { sec.hidden = nayta.indexOf(sec.id) < 0; });
+    var hero = document.querySelector('header.hero');
+    if (hero) hero.hidden = id !== 'koti';
+    var tab = id === 'historia' ? 'uutiset' : id;
+    Array.prototype.forEach.call(document.querySelectorAll('.tabbar a'), function (a) {
+      var on = a.getAttribute('data-sec') === tab;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (scroll) {
+      if (id === 'historia') { var h = document.getElementById('historia'); if (h) h.scrollIntoView({ block: 'start' }); }
+      else window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener('hashchange', function () { naytaValilehti(true); });
+  naytaValilehti(false);
 
   /* =====================================================================
    * LIVE-PÖYTÄKIRJA
@@ -808,6 +819,15 @@
     if (!pelaajat.length) box.appendChild(el('p', 'note', 'Tilastoja ei vielä ole.'));
   }
 
+  /* kodin pikalinkit: sija, paras ranking ja seuraava ottelu */
+  function pikalinkit() {
+    var oma = liiga.sarjataulukko.rivit.filter(function (r) { return r.joukkue === ME; })[0];
+    if (oma) $('qSija').textContent = oma.sija + '.';
+    var paras = liiga.pelaajat.slice().sort(function (a, b) { return (a.ranking || 999) - (b.ranking || 999); })[0];
+    if (paras) $('qPelaajat').textContent = '#' + paras.ranking;
+    var seur = seuraavaOttelu();
+    if (seur) $('qSeur').textContent = fmtDate(seur.pvm);
+  }
   function renderOhjelma() {
     var ol = $('fixtures');
     ol.textContent = '';
@@ -924,8 +944,9 @@
     ol.textContent = '';
     list.filter(function (u) { return /^raportit\//.test(u.linkki || ''); })
       .sort(function (a, b) { return a.pvm < b.pvm ? 1 : -1; })
-      .forEach(function (u) {
+      .forEach(function (u, i) {
         var li = el('li', 'arch');
+        if (i >= 5) { li.hidden = true; li.classList.add('old'); }
         var a = el('a');
         a.href = u.linkki;
         var d = el('span', 'arch-date', fmtDate(u.pvm, true));
@@ -935,8 +956,18 @@
         li.appendChild(a);
         ol.appendChild(li);
       });
+    var vanhat = ol.querySelectorAll('li.old');
+    var vanhaNappi = document.getElementById('archMore');
+    if (vanhaNappi) vanhaNappi.remove();
+    if (vanhat.length) {
+      var more = el('button', 'more-btn', 'Näytä kaikki raportit · ' + vanhat.length + ' lisää');
+      more.type = 'button'; more.id = 'archMore';
+      more.addEventListener('click', function () { Array.prototype.forEach.call(vanhat, function (li) { li.hidden = false; }); more.remove(); });
+      ol.parentNode.insertBefore(more, ol.nextSibling);
+    }
   }
 
+  var uutisetAuki = false;
   function renderUutiset(list) {
     var kaikki = list.slice(); // arkistoon myös heron nostona oleva tuore uutinen
     var box = $('news');
@@ -952,8 +983,10 @@
       setTimeout(function () { $('breaking').hidden = true; renderUutiset(list.concat([tuore])); },
         Math.max(1000, HERO_MS - (Date.now() - Date.parse(tuore.julkaistu))));
     }
+    var NAYTA = 5;
     list.forEach(function (u, i) {
       var card = el('article', 'news-card');
+      if (i >= NAYTA && !uutisetAuki) { card.hidden = true; card.classList.add('old'); }
       card.style.setProperty('--c', UUTISVARIT[u.vari] || COLORS[i % 4]);
       var body = el('div', 'news-body');
       var tyyppi = { raportti: 'Otteluraportti', aanestys: 'Äänestys', uutinen: 'Uutinen', ennakko: 'Ennakko', lelu: 'Stressilelu' }[u.tyyppi] || 'Uutinen';
@@ -976,6 +1009,16 @@
       }
     });
     if (!list.length) box.appendChild(el('p', 'note', 'Ei uutisia vielä.'));
+    if (list.length > NAYTA && !uutisetAuki) {
+      var more = el('button', 'more-btn', 'Uutisarkisto · ' + (list.length - NAYTA) + ' vanhempaa uutista');
+      more.type = 'button';
+      more.addEventListener('click', function () {
+        uutisetAuki = true;
+        Array.prototype.forEach.call(box.querySelectorAll('.news-card.old'), function (c) { c.hidden = false; });
+        more.remove();
+      });
+      box.appendChild(more);
+    }
     renderArkisto(kaikki);
   }
 
@@ -997,6 +1040,7 @@
       window.NekaLiiga = { pelaaja: function (n) { return liiga.pelaajat.filter(function (p) { return p.nimi === n; })[0] || null; } };
       renderTaulukko();
       renderPelaajat();
+      pikalinkit();
       if (window.Kassa) window.Kassa.render();
       renderOhjelma();
     })
