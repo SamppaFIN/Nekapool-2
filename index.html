@@ -6,6 +6,12 @@
   <title>Nekapool 2</title>
   <meta name="description" content="Nekapool 2 – Pirkanmaan Poolin 3. divisioonan joukkue. Live-pöytäkirja, sarjataulukko, tilastot ja uutiset.">
   <meta name="theme-color" content="#08070a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Nekapool 2">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nekapool 2">
   <meta property="og:title" content="🎱 Nekapool 2 – World tour 2026–27">
@@ -50,6 +56,11 @@
       <span class="join-txt"><b>Pelaa Claudea vastaan</b>9-pallo 3D:nä, race to 4. Kierteet, massé, pallo kädessä – ja Claude kysyy, tuplataanko panos.</span>
       <span class="join-go" aria-hidden="true">→</span>
     </a>
+    <button class="install-banner" id="installBanner" type="button" hidden>
+      <img class="install-ico" src="img/ikoni-192.png" alt="" width="44" height="44">
+      <span class="join-txt"><b>Asenna puhelimeen</b><span id="installSub">Nekapool 2 omaksi sovellukseksi kotinäytölle.</span></span>
+      <span class="join-go" aria-hidden="true">↓</span>
+    </button>
     <button class="join-banner" id="joinBanner" type="button" data-open-login>
       <span class="join-coin" aria-hidden="true">🪙</span>
       <span class="join-txt"><b>Liity koodilla vetoon!</b> Sulla odottaa 100 kumikolikkoa ja salainen lempinimi.</span>
@@ -313,11 +324,24 @@
     <button class="btn btn-ghost" id="logoutBtn" type="button">Kirjaudu ulos</button>
   </div>
 </dialog>
+<dialog class="dlg" id="installDlg" aria-labelledby="installTitle">
+  <button class="dlg-x" id="installClose" type="button" aria-label="Sulje">✕</button>
+  <p class="sec-kick">Nekapool 2</p>
+  <h2 class="dlg-h" id="installTitle">Asenna iPhoneen</h2>
+  <ol class="ios-steps">
+    <li>Avaa tämä sivu <b>Safarissa</b>.</li>
+    <li>Paina alapalkin <b>Jaa</b>-nappia (neliö, josta nuoli osoittaa ylös).</li>
+    <li>Valitse <b>Lisää Koti-valikkoon</b> ja paina <b>Lisää</b>.</li>
+  </ol>
+  <p>Nekapool 2 aukeaa sen jälkeen kotinäytöltä omana sovelluksenaan ilman selaimen palkkeja.</p>
+  <button class="btn btn-rock" id="installOk" type="button">Selvä</button>
+</dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="js/live.js?v=__VERSIO__"></script>
 <script src="js/auth.js?v=__VERSIO__"></script>
 <script src="js/kassa.js?v=__VERSIO__"></script>
 <script src="js/app.js?v=__VERSIO__"></script>
+<script src="js/asenna.js?v=__VERSIO__"></script>
 </body>
 </html>

@@ -449,6 +449,18 @@ h3 { margin: 0; font-family: var(--font-poster); font-weight: 400; font-size: 28
   box-shadow: inset -3px -4px 8px rgba(0, 0, 0, 0.3); animation: roll 3s ease-in-out infinite; }
 @keyframes roll { 50% { transform: translateX(6px) rotate(40deg); } }
 
+/* asennus puhelimeen */
+.install-banner {
+  display: flex; align-items: center; gap: 12px; width: 100%; max-width: 560px; margin: 16px auto 0; padding: 12px 14px; text-align: left; cursor: pointer;
+  background: var(--panel, #15131a); color: var(--fg); border: 2px solid var(--pink); border-radius: 10px; box-shadow: 4px 4px 0 var(--gold);
+  font: 500 15px/1.35 var(--font-body);
+}
+.install-banner:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--gold); }
+.install-banner .join-txt b { color: var(--pink); }
+.install-ico { flex: none; width: 44px; height: 44px; border-radius: 10px; }
+.ios-steps { margin: 0 0 16px; padding-left: 22px; line-height: 1.6; }
+.ios-steps b { color: var(--gold); }
+
 /* liittymisilmoitus */
 .join-banner {
   display: flex; align-items: center; gap: 12px; width: 100%; max-width: 560px; margin: 16px auto 0; padding: 12px 14px; text-align: left; cursor: pointer;

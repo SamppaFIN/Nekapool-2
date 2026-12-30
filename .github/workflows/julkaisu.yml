@@ -68,7 +68,7 @@ jobs:
       - name: Kokoa sivusto
         run: |
           mkdir -p _site
-          cp -r index.html css js data img raportit _site/
+          cp -r index.html manifest.webmanifest sw.js css js data img raportit _site/
           # välimuistin ohitus: jokainen julkaisu saa omat tiedostoversiot
           sed -i "s/__VERSIO__/${GITHUB_SHA::8}/g" _site/index.html
 
