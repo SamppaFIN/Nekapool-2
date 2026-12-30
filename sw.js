@@ -2,7 +2,7 @@
  * Verkko ensin: tulokset, pöytäkirja ja vetokassa ovat aina tuoreita.
  * Jos verkkoa ei ole, näytetään viimeksi ladattu versio välimuistista.
  * Muiden palvelimien pyyntöihin (live-palvelin, fontit, three.js) ei kosketa. */
-var CACHE = 'nekapool2-v1';
+var CACHE = 'nekapool2-v2';
 var PERUS = ['./', 'index.html', 'manifest.webmanifest', 'img/ikoni-192.png', 'img/ikoni-512.png'];
 
 self.addEventListener('install', function (e) {

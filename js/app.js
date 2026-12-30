@@ -86,6 +86,18 @@
     }
   }
   window.addEventListener('hashchange', function () { naytaValilehti(true); });
+  window.addEventListener('popstate', function () { naytaValilehti(false); });
+  window.addEventListener('pageshow', function () { naytaValilehti(false); });
+  // välilehtien ja pikalinkkien painallus vaihtaa näkymän suoraan (ei pelkän hashchange-tapahtuman varassa)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!RYHMAT[id]) return;
+    e.preventDefault();
+    if (location.hash !== '#' + id) { try { history.pushState(null, '', '#' + id); } catch (er) { location.hash = id; } }
+    naytaValilehti(true);
+  });
   naytaValilehti(false);
 
   /* =====================================================================
