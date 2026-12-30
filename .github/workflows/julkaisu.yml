@@ -5,7 +5,7 @@ name: Julkaisu
 on:
   push:
   schedule:
-    # Kolmen tunnin välein ympäri vuorokauden (vetokassan tapahtumat ehtivät talteen ennen kuin ntfy.sh unohtaa ne).
+    # Kolmen tunnin välein ympäri vuorokauden (vetokassan tapahtumat ehtivät talteen ennen kuin ntfy unohtaa ne).
     - cron: "17 */3 * * *"
   workflow_dispatch:
 
@@ -39,7 +39,7 @@ jobs:
         run: python scripts/paivita_data.py
 
       - name: Tallenna vetokassan tapahtumat
-        # ntfy.sh säilyttää viestejä vain ~12 h, joten ne kopioidaan pysyvästi repoon.
+        # ntfy säilyttää viestejä vain ~12 h, joten ne kopioidaan pysyvästi repoon.
         continue-on-error: true
         run: python scripts/tallenna_kassa.py
 

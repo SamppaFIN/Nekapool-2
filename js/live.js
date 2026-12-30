@@ -1,11 +1,11 @@
 /* Live-pöytäkirjan jakaminen katsojien kesken.
  *
  * GitHub Pages on pelkkä staattinen palvelin, joten reaaliaikainen tila kulkee
- * ilmaisen ntfy.sh-palvelun kautta (ei tunnuksia, CORS sallittu):
- *   - tallennus:  POST https://ntfy.sh/<aihe>  (viestinä koko pöytäkirja JSONina)
- *   - kuuntelu:   EventSource https://ntfy.sh/<aihe>/sse
- *   - avaus:      GET  https://ntfy.sh/<aihe>/json?poll=1&since=12h  (viimeisin tila)
- * ntfy.sh säilyttää viestejä noin 12 tuntia, mikä riittää yhden ottelupäivän ajan.
+ * ilmaisen ntfy-palvelun (ntfy.adminforge.de) kautta (ei tunnuksia, CORS sallittu):
+ *   - tallennus:  POST https://ntfy.adminforge.de/<aihe>  (viestinä koko pöytäkirja JSONina)
+ *   - kuuntelu:   EventSource https://ntfy.adminforge.de/<aihe>/sse
+ *   - avaus:      GET  https://ntfy.adminforge.de/<aihe>/json?poll=1&since=12h  (viimeisin tila)
+ * ntfy säilyttää viestejä noin 12 tuntia, mikä riittää yhden ottelupäivän ajan.
  * Lisäksi viimeisin tila tallennetaan selaimen localStorageen.
  *
  * Aiheen nimen voi vaihtaa alla; kuka tahansa joka tietää nimen voi kirjoittaa
@@ -13,7 +13,7 @@
 (function () {
   'use strict';
 
-  var PALVELIN = 'https://ntfy.sh';
+  var PALVELIN = 'https://ntfy.adminforge.de'; // ntfy.sh estää selainten lähetykset (403) joulukuusta 2026
   var OLETUSAIHE = 'nekapool2-poytakirja-3d8b64e2a2e5';
   var LS_OLETUS = 'nekapool2:live';
 

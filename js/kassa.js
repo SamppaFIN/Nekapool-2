@@ -1,10 +1,10 @@
 /* Vetokassa ja profiilit.
  *
  * Jokainen tapahtuma (uusi veto, panos, ratkaisu, lempinimi) on oma viestinsä
- * ntfy.sh-aiheessa. Saldot ja vedot lasketaan tapahtumista, joten kahden
+ * ntfy-aiheessa (ntfy.adminforge.de). Saldot ja vedot lasketaan tapahtumista, joten kahden
  * puhelimen yhtäaikaiset panokset eivät kumoa toisiaan.
  *
- * ntfy.sh säilyttää viestejä noin 12 h. Pysyvä kopio tallentuu repoon
+ * ntfy säilyttää viestejä noin 12 h. Pysyvä kopio tallentuu repoon
  * (data/kassa.json), jonka GitHub Actions päivittää muutaman tunnin välein
  * (scripts/tallenna_kassa.py). Sivu yhdistää molemmat lähteet.
  *
@@ -16,7 +16,7 @@
 (function () {
   'use strict';
 
-  var PALVELIN = 'https://ntfy.sh';
+  var PALVELIN = 'https://ntfy.adminforge.de'; // ntfy.sh estää selainten lähetykset (403) joulukuusta 2026
   var AIHE = 'nekapool2-kassa-499563937e83';
   var LS_KEY = 'nekapool2:kassa';
   var EHDOTUKSET = [

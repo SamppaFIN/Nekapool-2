@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Tallentaa vetokassan tapahtumat ntfy.sh:sta pysyvästi tiedostoon data/kassa.json.
+"""Tallentaa vetokassan tapahtumat ntfy-palvelimelta (ntfy.adminforge.de) pysyvästi tiedostoon data/kassa.json.
 
-ntfy.sh säilyttää viestejä vain noin 12 tuntia, joten GitHub Actions ajaa tämän
+ntfy säilyttää viestejä vain noin 12 tuntia, joten GitHub Actions ajaa tämän
 muutaman tunnin välein. Uudet tapahtumat yhdistetään aiempiin tunnisteen perusteella;
 mitään ei poisteta. Sivu (js/kassa.js) laskee saldot tapahtumista."""
 import json
@@ -15,7 +15,7 @@ POISTETUT = {"mwumjed3lrqqpz"}  # poistetut vedot, sama lista kuin js/kassa.js
 
 
 def hae():
-    req = urllib.request.Request(f"https://ntfy.sh/{AIHE}/json?poll=1&since=all",
+    req = urllib.request.Request(f"https://ntfy.adminforge.de/{AIHE}/json?poll=1&since=all",
                                  headers={"User-Agent": "Nekapool2-kotisivu/1.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
         rivit = r.read().decode("utf-8").splitlines()
