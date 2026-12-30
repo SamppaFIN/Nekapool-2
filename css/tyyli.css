@@ -371,9 +371,9 @@ h3 { margin: 0; font-family: var(--font-poster); font-weight: 400; font-size: 28
 .fx-res { font-family: var(--font-poster); font-size: 28px; line-height: 1; text-align: right; white-space: nowrap; }
 .fx-res small { display: block; font-family: var(--font-cond); font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 3px; }
 .fx-res a { color: inherit; text-decoration: none; }
-.fx.win .fx-res a { color: var(--green); }
-.fx.loss .fx-res a { color: var(--pink); }
-.fx.draw .fx-res a { color: var(--gold); }
+.fx.win .fx-res a, .fx.win .fx-res > span { color: var(--green); }
+.fx.loss .fx-res a, .fx.loss .fx-res > span { color: var(--pink); }
+.fx.draw .fx-res a, .fx.draw .fx-res > span { color: var(--gold); }
 /* pelatut keikat yliviivattu kuin kiertuepaidan selässä */
 .fx.win .fx-teams > div:last-child, .fx.loss .fx-teams > div:last-child, .fx.draw .fx-teams > div:last-child { text-decoration: line-through; text-decoration-color: var(--pink); text-decoration-thickness: 3px; }
 .fx.next { background: linear-gradient(90deg, rgba(255, 45, 117, 0.25), transparent); border-bottom-color: var(--pink); padding-left: 8px; }

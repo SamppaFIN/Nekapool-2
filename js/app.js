@@ -829,12 +829,17 @@
         var my = koti ? o.pelit[0] : o.pelit[1], their = koti ? o.pelit[1] : o.pelit[0];
         var me = koti ? o.erat[0] : o.erat[1], te = koti ? o.erat[1] : o.erat[0];
         li.classList.add(my > their ? 'win' : my < their ? 'loss' : 'draw');
-        var a = el('a', null, my + '–' + their);
-        a.href = o.linkki || '#';
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.title = 'Ottelutilastot pirkanmaanpool.fi:ssä';
-        res.appendChild(a);
+        if (o.linkki) {
+          var a = el('a', null, my + '–' + their);
+          a.href = o.linkki;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.title = 'Ottelutilastot pirkanmaanpool.fi:ssä';
+          res.appendChild(a);
+        } else {
+          // tulos illan pöytäkirjasta, liiton tulos tulee myöhemmin
+          res.appendChild(el('span', null, my + '–' + their)).title = 'Tulos pöytäkirjasta';
+        }
         res.appendChild(el('small', null, 'erät ' + me + '–' + te));
       } else if (o === seur) {
         li.classList.add('next');

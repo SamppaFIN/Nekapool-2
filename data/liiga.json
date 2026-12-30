@@ -1,5 +1,5 @@
 {
- "paivitetty": "2026-12-30T18:46:53+00:00",
+ "paivitetty": "2026-12-30T19:31:59+00:00",
  "joukkue": "Nekapool 2",
  "sarja": "3divari2026",
  "sarjataulukko": {
@@ -984,9 +984,50 @@
    "pvm": "2026-12-30",
    "koti": "Pub Kivitasku 1",
    "vieras": "Nekapool 2",
-   "pelit": null,
-   "erat": null,
-   "linkki": null
+   "pelit": [
+    1,
+    3
+   ],
+   "erat": [
+    10,
+    12
+   ],
+   "linkki": null,
+   "pelit_erittely": [
+    {
+     "koti": "Kukkonen Jere",
+     "vieras": "Karppanen Toni",
+     "tulos": [
+      1,
+      4
+     ]
+    },
+    {
+     "koti": "Vuorio Juuso",
+     "vieras": "Berglund John",
+     "tulos": [
+      4,
+      0
+     ]
+    },
+    {
+     "koti": "Laine Werneri",
+     "vieras": "Salmi Mikko",
+     "tulos": [
+      3,
+      4
+     ]
+    },
+    {
+     "koti": "Laine Viljami",
+     "vieras": "Räisänen Sami",
+     "tulos": [
+      2,
+      4
+     ]
+    }
+   ],
+   "lahde": "pöytäkirja"
   },
   {
    "pvm": "2027-01-07",

@@ -115,6 +115,13 @@ def main():
                 o["pelit_erittely"] = ottelun_pelit(o["linkki"])
             except Exception as e:  # yksittäisen ottelusivun virhe ei kaada koko päivitystä
                 print(f"Varoitus: {o['linkki']}: {e}", file=sys.stderr)
+    # pöytäkirjasta kirjatut tulokset täyttävät aukon, kunnes liitto julkaisee ottelun tuloksen
+    kasin = DATA / "tulokset_kasin.json"
+    if kasin.exists():
+        for k in json.loads(kasin.read_text(encoding="utf-8")).get("ottelut", []):
+            for o in ottelut:
+                if o["pvm"] == k["pvm"] and o["koti"] == k["koti"] and o["vieras"] == k["vieras"] and not o["pelit"]:
+                    o.update({"pelit": k["pelit"], "erat": k["erat"], "pelit_erittely": k.get("pelit_erittely", []), "lahde": "pöytäkirja"})
     data = {
         "paivitetty": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "joukkue": JOUKKUE, "sarja": SARJA,
